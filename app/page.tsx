@@ -99,7 +99,7 @@ export default function Home() {
             <div className={styles.heroPhoto}>
               <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
             </div>
-            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Diagnostic gratuit</figcaption>
+            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Diagnostic 180° offert</figcaption>
           </figure>
         </div>
       </section>
@@ -161,12 +161,12 @@ export default function Home() {
       <section className={styles.contact} aria-labelledby="contact-title">
         <div className={`container ${styles.contactLayout}`}>
           <div>
-            <p className={styles.eyebrow}><ClipboardCheck aria-hidden="true" size={19} /> Diagnostic gratuit</p>
+            <p className={styles.eyebrow}><ClipboardCheck aria-hidden="true" size={19} /> Diagnostic 180° offert</p>
             <h2 id="contact-title">Faisons le point<br /><span>sur votre entreprise.</span></h2>
             <p>Un projet à lancer ou une difficulté à résoudre ? Décrivez votre situation pour identifier vos priorités et cadrer les premières actions avec LIDA.</p>
           </div>
           <div className={styles.contactActions}>
-            <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon diagnostic gratuit</Link>
+            <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon Diagnostic 180° offert</Link>
             <WhatsAppButton message={whatsappMessages.general} label="Échanger sur WhatsApp" className={styles.whatsapp} />
             <a className={styles.phoneLink} href={`tel:${PHONE_LINK}`}><PhoneCall aria-hidden="true" size={17} />{PHONE_DISPLAY}</a>
           </div>
