@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Laptop2, MapPin } from "lucide-react";
-import { ClientLogoCarousel } from "@/app/_components/ClientLogoCarousel";
+import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
@@ -88,7 +88,7 @@ export default function Home() {
             <figcaption><MapPin aria-hidden="true" size={16} /> Marrakech · Accompagnement au Maroc</figcaption>
           </figure>
         </div>
-        <ClientLogoCarousel />
+        <HomeClientReferences />
       </section>
 
       <section className={styles.services} id="expertises" aria-labelledby="services-title">

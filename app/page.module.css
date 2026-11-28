@@ -173,45 +173,21 @@
   font-weight: 700;
 }
 
-.logoCarousel {
-  display: flex;
+.referenceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.logoViewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
-}
-
-.logoTrack {
-  display: flex;
-  width: max-content;
-  animation: client-logos 38s linear infinite;
-}
-
-.logoGroup {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 32px;
+  gap: 18px 24px;
   margin: 0;
-  padding: 0 32px 0 0;
+  padding: 0;
   list-style: none;
 }
 
-.logoGroup li {
+.referenceGrid li {
   display: grid;
-  flex: 0 0 150px;
   place-items: center;
+  min-width: 0;
   height: 76px;
-}
-
-.logoGroup .logoWide {
-  flex-basis: 190px;
 }
 
 .references img {
@@ -223,36 +199,6 @@
 
 .logoWide img {
   width: 190px;
-}
-
-.logoViewport:hover .logoTrack,
-.logoViewport:focus-within .logoTrack,
-.logoTrack[data-paused="true"] {
-  animation-play-state: paused;
-}
-
-.logoToggle {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--home-blue);
-  background: white;
-  border: 1px solid #d5dfeb;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.logoToggle:hover {
-  background: #edf3fa;
-}
-
-@keyframes client-logos {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .services {
@@ -773,18 +719,13 @@
     content: " ";
   }
 
-  .logoGroup {
-    gap: 20px;
-    padding-right: 20px;
+  .referenceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
-  .logoGroup li {
-    flex-basis: 120px;
+  .referenceGrid li {
     height: 64px;
-  }
-
-  .logoGroup .logoWide {
-    flex-basis: 160px;
   }
 
   .references img {
@@ -835,21 +776,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logoTrack {
-    animation: none;
-  }
-
-  .logoViewport {
-    overflow-x: auto;
-    mask-image: none;
-    scrollbar-width: thin;
-  }
-
-  .logoGroup[aria-hidden="true"],
-  .logoToggle {
-    display: none;
-  }
-
   .serviceCard,
   .serviceImage img,
   .serviceBody h3,
