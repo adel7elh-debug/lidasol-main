@@ -4,14 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SERVICE_CATEGORIES } from "@/app/_lib/site";
 
-const serviceLinks = [
-  ["Digitalisation & automatisation", "/digitalisation"],
-  ["Conseil & accompagnement", "/conseil-accompagnement"],
-  ["Pilotage & organisation", "/gestion-organisation"],
-  ["Accompagnement ISO", "/iso"],
-  ["Formations professionnelles", "/formation"],
-] as const;
+const serviceLinks = SERVICE_CATEGORIES.map(({ title, href }) => [title, href] as const);
 
 const aboutLinks = [
   ["À propos de LIDA", "/a-propos"],
@@ -63,7 +58,7 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
 }) {
   return (
     <details
-      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) ? "is-active" : ""}`}
+      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) || currentPath.startsWith("/conseil-accompagnement") || currentPath.startsWith("/accompagnement-iso") ? "is-active" : ""}`}
       open={isOpen}
       onMouseEnter={() => onOpen(label)}
       onMouseLeave={onScheduleClose}

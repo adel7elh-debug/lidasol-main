@@ -595,7 +595,7 @@ const digitalParent = parentPage({
 });
 
 const pilotageParent = parentPage({
-  path: "gestion-organisation", eyebrow: "Pilotage & organisation", title: "Mieux décider, mieux agir et mieux suivre les résultats.",
+  path: "gestion-organisation", eyebrow: "Organisation & gestion", title: "Mieux décider, mieux agir et mieux suivre les résultats.",
   description: "Nous structurons le fonctionnement de votre entreprise et mettons en place les outils nécessaires pour mieux décider, agir et suivre les résultats.",
   image: "/photos/services/pilotage.webp", imageAlt: "Analyse d’indicateurs pour le pilotage d’une entreprise",
   problems: ["Rôles mal définis", "Procédures peu appliquées", "Risques non maîtrisés", "ISO difficile à maintenir"],
@@ -607,6 +607,7 @@ const pilotageParent = parentPage({
   related: [{ label: "Digitalisation", href: "/digitalisation" }, { label: "Accompagnement ISO", href: "/accompagnement-iso" }],
   children: [
     { label: "Diagnostic organisationnel", description: "Établir un état de départ, mesurer les écarts et ordonner la feuille de route.", href: "/gestion-organisation/diagnostic-organisationnel-iso" },
+    { label: "Gestion administrative, comptable et fiscale", description: "Organiser vos pièces, préparer vos dossiers et suivre vos échéances avec vos interlocuteurs spécialisés.", href: "/conseil-accompagnement" },
     { label: "Processus & responsabilités", description: "Représenter les flux réels et préciser qui prépare, décide, valide et contrôle.", href: "/gestion-organisation/processus-responsabilites" },
     { label: "Tableaux de bord & KPI", description: "Choisir les indicateurs utiles et installer des revues qui débouchent sur des décisions tracées.", href: "/gestion-organisation/tableaux-de-bord-kpi" },
     { label: "Audit interne & préparation à la certification", description: "Vérifier l’application du système, analyser les écarts et préparer l’audit indépendant.", href: "/gestion-organisation/audit-interne-certification" },

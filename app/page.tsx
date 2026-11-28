@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ClipboardCheck, MessageCircle, PhoneCall, UsersRound } from "lucide-react";
+import { ClipboardCheck, MessageCircle, PhoneCall, UsersRound } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
@@ -26,42 +26,37 @@ const services = [
     image: "/photos/services/digitalisation.webp",
     imageAlt: "Équipe travaillant sur des outils numériques en entreprise",
     title: "Digitalisation & automatisation",
-    text: "Reliez vos outils et automatisez vos suivis pour limiter les ressaisies.",
-    items: ["Intégration ERP et outils de gestion", "Automatisation des tâches et relances", "Tableaux de bord et classement numérique"],
+    text: "Des outils connectés pour simplifier vos ventes, votre stock et vos tâches répétitives.",
+    example: "Un tableau de bord actualisé automatiquement.",
     links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
-  },
-  {
-    image: "/photos/services/documents.webp",
-    imageAlt: "Travail sur des documents et dossiers administratifs",
-    title: "Gestion administrative & comptable",
-    text: "Organisez vos pièces et vos échéances, en lien avec vos interlocuteurs spécialisés.",
-    items: ["Préparation des dossiers comptables", "Calendrier des échéances fiscales", "Suivi des dossiers administratifs et juridiques"],
-    links: [{ href: "/conseil-accompagnement", label: "Découvrir cet accompagnement" }],
   },
   {
     image: "/photos/services/pilotage.webp",
     imageAlt: "Analyse de documents et d’indicateurs de gestion en équipe",
-    title: "Organisation & pilotage",
-    text: "Structurez le fonctionnement de votre entreprise et le suivi de vos décisions.",
-    items: ["Organigrammes et fiches de poste", "Procédures et responsabilités", "Indicateurs et plans d’action"],
-    links: [{ href: "/gestion-organisation", label: "Voir l’organisation et le pilotage" }],
+    title: "Organisation & gestion",
+    text: "Des responsabilités claires et un suivi fiable de vos dossiers et de vos échéances.",
+    example: "Un organigramme, des procédures et un calendrier de suivi.",
+    links: [
+      { href: "/gestion-organisation", label: "Organisation et pilotage" },
+      { href: "/conseil-accompagnement", label: "Suivi comptable et fiscal" },
+    ],
   },
   {
     image: "/photos/iso.jpg",
     imagePosition: "center top",
     imageAlt: "Inspection sur le terrain avec une fiche de contrôle",
     title: "Préparation à la certification ISO",
-    text: "Préparez votre entreprise à la certification ISO 9001, 14001 ou 45001.",
-    items: ["Diagnostic initial et analyse des écarts", "Documentation et accompagnement des équipes", "Audit interne et préparation à l’audit"],
-    links: [{ href: "/iso", label: "Découvrir l’accompagnement ISO" }],
+    text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
+    example: "Un diagnostic, un plan d’action et un audit interne.",
+    links: [{ href: "/iso", label: "Découvrir l’accompagnement" }],
   },
   {
     image: "/photos/formation.jpg",
     imageAlt: "Atelier de formation professionnelle avec les participants",
     title: "Formation des équipes",
-    text: "Développez les compétences de vos équipes avec des ateliers adaptés à leur travail.",
-    items: ["Excel, analyse de données et IA", "Gestion administrative et comptable", "ISO, qualité et sécurité au travail"],
-    links: [{ href: "/formation", label: "Voir les formations" }],
+    text: "Des ateliers pratiques pour développer les compétences utiles au quotidien.",
+    example: "Excel, IA appliquée, gestion administrative et ISO.",
+    links: [{ href: "/formation", label: "Explorer les formations" }],
   },
 ];
 
@@ -115,20 +110,18 @@ export default function Home() {
               <p className={styles.eyebrow}>Nos services</p>
               <h2 id="services-title">Des solutions concrètes<br />pour votre entreprise.</h2>
             </div>
-            <p>Des prestations concrètes pour vos outils, vos dossiers, votre organisation et vos équipes.</p>
+            <p>Choisissez votre besoin.<br />Découvrez comment nous pouvons vous accompagner.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ image, imageAlt, imagePosition, title, text, items, links }) => (
+            {services.map(({ image, imageAlt, imagePosition, title, text, example, links }) => (
               <article className={styles.serviceCard} key={title}>
                 <div className={styles.serviceImage}>
-                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: imagePosition }} />
+                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" style={{ objectPosition: imagePosition }} />
                 </div>
                 <div className={styles.serviceBody}>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  <ul className={styles.serviceItems}>
-                    {items.map(item => <li key={item}><Check aria-hidden="true" size={16} /><span>{item}</span></li>)}
-                  </ul>
+                  <div className={styles.serviceExample}><span>En pratique</span><p>{example}</p></div>
                   <div className={styles.serviceLinks}>
                     {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
                   </div>
