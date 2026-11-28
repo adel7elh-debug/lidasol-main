@@ -42,9 +42,9 @@ const services = [
     ],
   },
   {
-    image: "/photos/services/documentation.webp",
-    imagePosition: "center",
-    imageAlt: "Vérification d’une liste de contrôle pour préparer un audit ISO",
+    image: "/photos/services/iso-9001-maroc.webp",
+    imagePosition: "center 25%",
+    imageAlt: "ISO 9001 et management de la qualité en entreprise",
     title: "Préparation à la certification ISO",
     text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
     example: "Un diagnostic, un plan d’action et un audit interne.",
