@@ -31,8 +31,9 @@ const services = [
     links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
   },
   {
-    image: "/photos/services/pilotage.webp",
-    imageAlt: "Analyse de documents et d’indicateurs de gestion en équipe",
+    image: "/photos/services/organisation-gestion-reunion.webp",
+    imagePosition: "center 35%",
+    imageAlt: "Réunion d’équipe autour de l’organisation et des indicateurs de gestion",
     title: "Organisation & gestion",
     text: "Des responsabilités claires et un suivi fiable de vos dossiers et de vos échéances.",
     example: "Un organigramme, des procédures et un calendrier de suivi.",
