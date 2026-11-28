@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, GraduationCap, Laptop2, MapPin, Network, ShieldCheck } from "lucide-react";
+import { Check, Laptop2, MapPin } from "lucide-react";
 import { ClientLogoCarousel } from "@/app/_components/ClientLogoCarousel";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
@@ -23,14 +23,16 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    icon: Laptop2,
+    image: "/photos/services/digitalisation.webp",
+    imageAlt: "Équipe travaillant sur des outils numériques en entreprise",
     title: "Digitalisation & automatisation",
     text: "Des outils connectés pour simplifier vos ventes, votre stock et vos tâches répétitives.",
     example: "Un tableau de bord actualisé automatiquement.",
     links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
   },
   {
-    icon: Network,
+    image: "/photos/services/pilotage.webp",
+    imageAlt: "Analyse de documents et d’indicateurs de gestion en équipe",
     title: "Organisation & gestion",
     text: "Des responsabilités claires et un suivi fiable de vos dossiers et de vos échéances.",
     example: "Un organigramme, des procédures et un calendrier de suivi.",
@@ -40,14 +42,16 @@ const services = [
     ],
   },
   {
-    icon: ShieldCheck,
+    image: "/photos/iso.jpg",
+    imageAlt: "Inspection sur le terrain avec une fiche de contrôle",
     title: "Préparation à la certification ISO",
     text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
     example: "Un diagnostic, un plan d’action et un audit interne.",
     links: [{ href: "/iso", label: "Découvrir l’accompagnement" }],
   },
   {
-    icon: GraduationCap,
+    image: "/photos/formation.jpg",
+    imageAlt: "Atelier de formation professionnelle avec les participants",
     title: "Formation des équipes",
     text: "Des ateliers pratiques pour développer les compétences utiles au quotidien.",
     example: "Excel, IA appliquée, gestion administrative et ISO.",
@@ -97,14 +101,18 @@ export default function Home() {
             <p>Choisissez votre besoin.<br />Découvrez comment nous pouvons vous accompagner.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ icon: Icon, title, text, example, links }) => (
+            {services.map(({ image, imageAlt, title, text, example, links }) => (
               <article className={styles.serviceCard} key={title}>
-                <span className={styles.serviceIcon}><Icon aria-hidden="true" size={27} strokeWidth={1.6} /></span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <div className={styles.serviceExample}><span>En pratique</span><p>{example}</p></div>
-                <div className={styles.serviceLinks}>
-                  {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+                <div className={styles.serviceImage}>
+                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                </div>
+                <div className={styles.serviceBody}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <div className={styles.serviceExample}><span>En pratique</span><p>{example}</p></div>
+                  <div className={styles.serviceLinks}>
+                    {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+                  </div>
                 </div>
               </article>
             ))}

@@ -283,40 +283,60 @@
 }
 
 .serviceCard {
+  --card-background: #fafbfd;
+  --card-heading: var(--home-navy);
+  --card-copy: var(--home-muted);
+  --card-link: var(--home-blue);
+  --card-line: #dce5ef;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 26px 22px 18px;
+  overflow: hidden;
   border: 1px solid #dae3ef;
   border-radius: 10px;
-  background: #fafbfd;
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  background: var(--card-background);
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 
-.serviceIcon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 20px;
-  border: 1px solid #d9e4f0;
-  border-radius: 10px;
-  color: var(--home-blue);
-  background: white;
+.serviceImage {
+  position: relative;
+  height: 160px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #e4eaf2;
+}
+
+.serviceImage img {
+  object-fit: cover;
+  transition: filter .35s ease, transform .45s ease;
+}
+
+.serviceBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 22px 18px;
+}
+
+.serviceBody h3,
+.serviceBody p,
+.serviceBody a,
+.serviceExample > span {
+  transition: color .25s ease;
 }
 
 .serviceCard h3 {
   min-height: 2.44em;
   margin-bottom: 14px;
-  color: var(--home-navy);
+  color: var(--card-heading);
   font-size: 1.3125rem;
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -.025em;
 }
 
-.serviceCard > p {
-  color: var(--home-muted);
+.serviceBody > p {
+  color: var(--card-copy);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -325,19 +345,19 @@
   margin-top: 20px;
   margin-bottom: 14px;
   padding-top: 15px;
-  border-top: 1px solid #dce5ef;
+  border-top: 1px solid var(--card-line);
 }
 
 .serviceExample > span {
   display: block;
   margin-bottom: 5px;
-  color: var(--home-navy);
+  color: var(--card-heading);
   font-weight: 700;
   font-size: .875rem;
 }
 
 .serviceExample p {
-  color: var(--home-muted);
+  color: var(--card-copy);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -353,7 +373,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--home-blue);
+  color: var(--card-link);
   font-weight: 700;
   font-size: .875rem;
   text-decoration: underline;
@@ -365,33 +385,14 @@
   text-decoration-color: currentColor;
 }
 
-.serviceCard:first-child {
-  background: var(--home-navy);
+.serviceCard:hover,
+.serviceCard:focus-within {
+  --card-background: var(--home-navy);
+  --card-heading: white;
+  --card-copy: #d1ddea;
+  --card-link: #f1cc76;
+  --card-line: #344c69;
   border-color: var(--home-navy);
-}
-
-.serviceCard:first-child .serviceIcon {
-  color: #f1cc76;
-  background: #183658;
-  border-color: #3c526e;
-}
-
-.serviceCard:first-child h3,
-.serviceCard:first-child .serviceExample > span {
-  color: white;
-}
-
-.serviceCard:first-child p {
-  color: #d1ddea;
-}
-
-.serviceCard:first-child .serviceExample {
-  border-color: #344c69;
-}
-
-.serviceCard:first-child a {
-  color: #f1cc76;
-  text-decoration-color: #7c714f;
 }
 
 .example {
@@ -618,8 +619,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .serviceImage img {
+    filter: grayscale(1);
+  }
+
+  .serviceCard:hover .serviceImage img,
+  .serviceCard:focus-within .serviceImage img {
+    filter: grayscale(0);
+    transform: scale(1.045);
+  }
+
   .serviceCard:hover {
-    border-color: #9aafc9;
     box-shadow: 0 16px 30px -16px rgba(10, 35, 70, .2);
     transform: translateY(-4px);
   }
@@ -638,29 +648,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .serviceCard {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 18px;
-  }
-
-  .serviceIcon {
-    grid-row: span 2;
-    margin: 0;
-  }
-
   .serviceCard h3 {
     min-height: 0;
-  }
-
-  .serviceCard > p,
-  .serviceExample,
-  .serviceLinks {
-    grid-column: 2;
-  }
-
-  .serviceLinks {
-    align-self: end;
   }
 
   .exampleLayout {
@@ -818,28 +807,8 @@
     gap: 14px;
   }
 
-  .serviceCard {
-    padding: 24px 20px 12px;
-    column-gap: 16px;
-  }
-
-  .serviceIcon {
-    grid-row: auto;
-  }
-
-  .serviceCard h3 {
-    align-self: center;
-    margin-bottom: 0;
-  }
-
-  .serviceCard > p,
-  .serviceExample,
-  .serviceLinks {
-    grid-column: 1 / -1;
-  }
-
-  .serviceCard > p {
-    margin-top: 16px;
+  .serviceBody {
+    padding: 22px 20px 12px;
   }
 
   .serviceExample {
@@ -882,12 +851,19 @@
   }
 
   .serviceCard,
+  .serviceImage img,
+  .serviceBody h3,
+  .serviceBody p,
+  .serviceBody a,
+  .serviceExample > span,
   .home .button,
   .secondaryLink {
     transition: none;
   }
 
   .serviceCard:hover,
+  .serviceCard:hover .serviceImage img,
+  .serviceCard:focus-within .serviceImage img,
   .home .button:hover {
     transform: none;
   }
