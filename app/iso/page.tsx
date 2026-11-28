@@ -27,11 +27,11 @@ import { CONTACT_EMAIL, createWhatsAppUrl, PHONE_DISPLAY, SITE_URL, whatsappMess
 import styles from "./iso.module.css";
 
 export const metadata: Metadata = {
-  title: "Guide sectoriel ISO 9001, ISO 14001 & ISO 45001",
+  title: "Guide sectoriel ISO 9001 & ISO 45001",
   description: "Explorez les bénéfices des normes ISO pour 23 secteurs et identifiez les premières actions pour structurer votre organisation avec LIDA.",
   alternates: { canonical: "/iso" },
   openGraph: {
-    title: "Guide sectoriel ISO 9001, ISO 14001 & ISO 45001 | LIDA",
+    title: "Guide sectoriel ISO 9001 & ISO 45001 | LIDA",
     description: "Un guide interactif pour comprendre, prioriser et préparer votre démarche ISO selon votre secteur.",
     url: "/iso",
     images: [{ url: "/photos/services/diagnostic-iso.webp", width: 1200, height: 800, alt: "Équipe réunie autour d’un diagnostic ISO" }],
@@ -44,12 +44,6 @@ const standards = [
     title: "Management de la qualité",
     text: "Satisfaction client, approche processus, réduction des non-conformités et amélioration continue.",
     icon: ClipboardCheck,
-  },
-  {
-    label: "ISO 14001",
-    title: "Management environnemental",
-    text: "Maîtrise des impacts environnementaux, conformité réglementaire, réduction des déchets et utilisation responsable des ressources.",
-    icon: Leaf,
   },
   {
     label: "ISO 45001",
@@ -105,7 +99,7 @@ const improvedSituation = [
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Accompagnement ISO 9001, ISO 14001 et ISO 45001",
+  name: "Accompagnement ISO 9001 et ISO 45001",
   description: "Diagnostic, construction du système de management, déploiement, audit interne et préparation à la certification ISO.",
   provider: {
     "@type": "ProfessionalService",
@@ -114,7 +108,7 @@ const serviceSchema = {
     areaServed: { "@type": "Country", name: "Maroc" },
   },
   url: `${SITE_URL}/iso`,
-  serviceType: ["ISO 9001", "ISO 14001", "ISO 45001", "QHSE"],
+  serviceType: ["ISO 9001", "ISO 45001", "QHSE"],
 };
 
 export default function IsoPage() {
@@ -135,10 +129,10 @@ export default function IsoPage() {
         <div className={`container ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
             <p className={styles.heroLabel}>Guide interactif ISO</p>
-            <h1>Guide sectoriel ISO 9001, ISO 14001 &amp; ISO 45001</h1>
+            <h1>Guide sectoriel ISO 9001 &amp; ISO 45001</h1>
             <p>Choisissez votre secteur, découvrez les bénéfices des normes ISO et identifiez les premières actions à mettre en place pour structurer durablement votre organisation.</p>
             <div className={styles.heroActions}>
-              <a className={styles.goldButton} href={createWhatsAppUrl(whatsappMessages.iso)} target="_blank" rel="noreferrer">Demander un diagnostic gratuit <ArrowRight aria-hidden="true" /></a>
+              <a className={styles.goldButton} href={createWhatsAppUrl(whatsappMessages.iso)} target="_blank" rel="noreferrer">Demander un Diagnostic 180° offert <ArrowRight aria-hidden="true" /></a>
               <a className={styles.ghostButton} href="#guide-sectoriel">Explorer les secteurs</a>
             </div>
           </div>

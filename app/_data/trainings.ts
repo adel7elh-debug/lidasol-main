@@ -217,11 +217,10 @@ export const trainings: TrainingData[] = [
     seoTitle: "Formation QHSE au Maroc",
     seoDescription: "Formation QHSE au Maroc : risques, prévention, indicateurs, incidents, audits et amélioration continue.",
   },
-  ...(["9001", "14001", "45001"] as const).map((code): TrainingData => {
-    const labels = { "9001": "management de la qualité", "14001": "management environnemental", "45001": "management de la santé et sécurité au travail" };
+  ...(["9001", "45001"] as const).map((code): TrainingData => {
+    const labels = { "9001": "management de la qualité", "45001": "management de la santé et sécurité au travail" };
     const topics = {
       "9001": ["Contexte et parties intéressées", "Approche processus", "Satisfaction client", "Non-conformités et amélioration"],
-      "14001": ["Aspects environnementaux", "Obligations de conformité", "Perspective cycle de vie", "Urgences environnementales"],
       "45001": ["Dangers et risques SST", "Consultation des travailleurs", "Maîtrise opérationnelle", "Incidents et urgences"],
     };
     return {
@@ -236,9 +235,7 @@ export const trainings: TrainingData[] = [
       image: `/photos/trainings/iso-${code}.webp`,
       imageAlt: code === "9001"
         ? "Espace professionnel structuré pour une formation ISO 9001"
-        : code === "45001"
-          ? "Professionnel portant un casque pour une formation ISO 45001 en sécurité au travail"
-          : "Installation industrielle pour une formation ISO 14001 en management environnemental",
+        : "Professionnel portant un casque pour une formation ISO 45001 en sécurité au travail",
       why: ["Comprendre le référentiel", "Participer au projet de certification", "Préparer les preuves", "Contribuer aux audits et améliorations"],
       objectives: ["Lire la structure de la norme", "Interpréter les exigences", "Identifier les preuves attendues", "Construire un plan d’application"],
       program: [{ title: "Fondamentaux", items: ["Principes de management", "Structure de la norme", "Vocabulaire", "Rôles"] }, { title: `Exigences ISO ${code}`, items: topics[code] }, { title: "Mise en œuvre", items: ["Diagnostic", "Documentation utile", "Indicateurs", "Plan d’action"] }, { title: "Évaluation", items: ["Audit interne", "Écarts", "Actions correctives", "Revue de direction"] }],

@@ -47,7 +47,7 @@ const services = [
     imagePosition: "center 25%",
     imageAlt: "ISO 9001 et management de la qualité en entreprise",
     title: "Préparation à la certification ISO",
-    text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
+    text: "Un accompagnement pour préparer votre certification ISO 9001 ou ISO 45001.",
     example: "Un diagnostic, un plan d’action et un audit interne.",
     links: [{ href: "/iso", label: "Découvrir l’accompagnement" }],
   },

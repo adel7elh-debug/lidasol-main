@@ -217,14 +217,6 @@ const practicalCases: Record<string, PracticalCase> = {
     deliverables: ["Diagnostic ISO 9001", "Cartographie et fiches processus", "Registre des non-conformités et actions"],
     result: "Le système qualité relie les exigences aux pratiques et fournit des preuves organisées pour l’évaluation par un organisme indépendant.",
   },
-  "accompagnement-iso/iso-14001": {
-    context: illustrativeContext,
-    situation: "Un site de production souhaite structurer ISO 14001 mais suit séparément déchets, consommations et obligations environnementales.",
-    problem: "Les aspects significatifs ne sont pas hiérarchisés et le plan d’action ne relie pas clairement impacts, conformité et responsabilités.",
-    solution: "LIDA aide à identifier les aspects environnementaux, organiser la veille de conformité et construire les contrôles et indicateurs adaptés au site.",
-    deliverables: ["Analyse environnementale", "Registre des obligations", "Programme de maîtrise et d’amélioration"],
-    result: "L’organisation dispose d’un système environnemental documenté et pilotable avant l’évaluation de certification indépendante.",
-  },
   "accompagnement-iso/iso-45001": {
     context: illustrativeContext,
     situation: "Une entreprise avec atelier et interventions extérieures souhaite préparer ISO 45001 à partir de pratiques de sécurité déjà présentes mais peu coordonnées.",
@@ -410,7 +402,7 @@ const pilotageDetails = [
     path: "gestion-organisation/diagnostic-organisationnel-iso",
     eyebrow: "Pilotage & organisation · Diagnostic ISO",
     title: "Identifier les blocages organisationnels et les écarts ISO prioritaires.",
-    description: "Le diagnostic croise organisation, processus, risques, documentation et exigences ISO 9001, 14001 ou 45001 selon votre objectif.",
+    description: "Le diagnostic croise organisation, processus, risques, documentation et exigences ISO 9001 ou ISO 45001 selon votre objectif.",
     image: "/photos/services/diagnostic-iso.webp",
     imageAlt: "Réunion de diagnostic organisationnel et ISO",
     problems: ["Dysfonctionnements inexpliqués", "Projet ISO sans départ clair", "Risques peu hiérarchisés", "Actions dispersées"],
@@ -421,7 +413,7 @@ const pilotageDetails = [
     primaryLabel: "Demander le diagnostic 180° offert",
     whatsappMessage: whatsappMessages.diagnostic,
     seoTitle: "Diagnostic organisationnel et ISO au Maroc",
-    seoDescription: "Diagnostic organisationnel et analyse des écarts ISO 9001, 14001 ou 45001 pour les PME.",
+    seoDescription: "Diagnostic organisationnel et analyse des écarts ISO 9001 ou ISO 45001 pour les PME.",
   }),
   detail({
     path: "gestion-organisation/processus-responsabilites",
@@ -506,10 +498,10 @@ const pilotageDetails = [
     primaryLabel: "Planifier un audit interne",
     whatsappMessage: whatsappMessages.iso,
     seoTitle: "Audit interne ISO et préparation certification au Maroc",
-    seoDescription: "Audit interne ISO 9001, 14001 et 45001, traitement des écarts et audit blanc au Maroc.",
+    seoDescription: "Audit interne ISO 9001 et ISO 45001, traitement des écarts et audit blanc au Maroc.",
     faq: [
       { question: "LIDA délivre-t-elle la certification ?", answer: "Non. La certification est délivrée par un organisme indépendant." },
-      { question: "Pouvez-vous auditer un système intégré ?", answer: "Oui. Le programme peut combiner ISO 9001, ISO 14001 et ISO 45001 selon le périmètre." },
+      { question: "Pouvez-vous auditer un système intégré ?", answer: "Oui. Le programme peut combiner ISO 9001 et ISO 45001 selon le périmètre." },
       { question: "Que se passe-t-il après l’audit ?", answer: "Les écarts deviennent des actions avec responsables, délais et vérification d’efficacité." },
     ],
   }),
@@ -619,32 +611,30 @@ const pilotageParent = parentPage({
 
 const isoParent = parentPage({
   path: "accompagnement-iso", eyebrow: "Pilotage & organisation · ISO", title: "Préparer votre certification avec un système utile au terrain.",
-  description: "Du diagnostic à l’audit blanc, LIDA accompagne vos équipes sur ISO 9001, ISO 14001 et ISO 45001.",
+  description: "Du diagnostic à l’audit blanc, LIDA accompagne vos équipes sur ISO 9001 et ISO 45001.",
   image: "/photos/services/accompagnement-iso.webp", imageAlt: "Équipe en réunion pour préparer une certification ISO",
   problems: ["Exigences difficiles", "Documentation déconnectée", "Échéance de certification", "Équipes peu sensibilisées"],
   objectives: ["Évaluer les écarts", "Déployer le système", "Former les acteurs", "Préparer la certification"],
   deliverables: ["Rapport d’écarts", "Plan d’action", "Documentation", "Audit interne et audit blanc"],
   benefits: ["Projet maîtrisé", "Équipes impliquées", "Documents utiles", "Certification préparée"],
   audience: ["PME", "Industries", "Services", "Organisations certifiées ou en préparation"],
-  examples: ["ISO 9001", "ISO 14001", "ISO 45001"],
+  examples: ["ISO 9001", "ISO 45001"],
   faq: [
     { question: "LIDA délivre-t-elle la certification ?", answer: "Non. La certification est délivrée par un organisme certificateur indépendant." },
-    { question: "Quelles normes accompagnez-vous ?", answer: "ISO 9001, ISO 14001 et ISO 45001, séparément ou dans un système intégré QSE." },
+    { question: "Quelles normes accompagnez-vous ?", answer: "ISO 9001 et ISO 45001, séparément ou dans un système intégré QSE." },
     { question: "Combien de temps faut-il ?", answer: "Le diagnostic initial permet de définir un calendrier selon la taille et la maturité de l’organisation." },
   ],
   related: [{ label: "Diagnostic organisationnel & ISO", href: "/gestion-organisation/diagnostic-organisationnel-iso" }, { label: "Audit interne", href: "/gestion-organisation/audit-interne-certification" }],
   children: [
     { label: "ISO 9001 · Qualité", description: "Relier satisfaction client, processus, indicateurs et traitement des non-conformités.", href: "/accompagnement-iso/iso-9001" },
-    { label: "ISO 14001 · Environnement", description: "Structurer aspects environnementaux, conformité, maîtrise opérationnelle et amélioration.", href: "/accompagnement-iso/iso-14001" },
     { label: "ISO 45001 · Santé et sécurité", description: "Organiser l’évaluation des risques SST, la prévention et la participation des travailleurs.", href: "/accompagnement-iso/iso-45001" },
   ],
   primaryLabel: "Demander un diagnostic ISO", whatsappMessage: whatsappMessages.iso,
-  seoTitle: "Accompagnement ISO 9001 14001 45001 au Maroc", seoDescription: "Diagnostic, documentation, formation et audit interne ISO au Maroc.",
+  seoTitle: "Accompagnement ISO 9001 et ISO 45001 au Maroc", seoDescription: "Diagnostic, documentation, formation et audit interne ISO au Maroc.",
 });
 
 const standards = [
   { code: "9001", name: "qualité", purpose: "la satisfaction client et la maîtrise des processus", image: "/photos/services/iso-9001.webp", alt: "Espace de travail structuré pour un système qualité ISO 9001", benefits: ["Satisfaction client", "Processus maîtrisés", "Écarts traités", "Amélioration continue"] },
-  { code: "14001", name: "environnement", purpose: "les impacts environnementaux et les obligations de conformité", image: "/photos/services/iso-14001.webp", alt: "Installations énergétiques au coucher du soleil pour ISO 14001", benefits: ["Impacts priorisés", "Obligations suivies", "Consommations maîtrisées", "Performance mesurée"] },
   { code: "45001", name: "santé et sécurité", purpose: "les risques SST et la prévention des accidents", image: "/photos/services/iso-45001.webp", alt: "Professionnel équipé pour la sécurité au travail ISO 45001", benefits: ["Risques SST évalués", "Prévention suivie", "Travailleurs consultés", "Culture sécurité"] },
 ] as const;
 
@@ -665,7 +655,7 @@ const isoPages = standards.map((standard) => detail({
   seoTitle: "Accompagnement ISO " + standard.code + " au Maroc", seoDescription: "Diagnostic, plan d’action, documentation et audit interne ISO " + standard.code + " au Maroc.",
   faq: [
     { question: "LIDA délivre-t-elle le certificat ?", answer: "Non. La certification est réalisée par un organisme indépendant." },
-    { question: "Peut-on intégrer plusieurs normes ?", answer: "Oui. ISO 9001, 14001 et 45001 peuvent être organisées dans un système intégré." },
+    { question: "Peut-on intégrer plusieurs normes ?", answer: "Oui. ISO 9001 et ISO 45001 peuvent être organisées dans un système intégré." },
     { question: "Comment démarrer ?", answer: "Un diagnostic initial mesure les écarts et définit le plan d’action." },
   ],
 }));

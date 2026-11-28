@@ -7,7 +7,7 @@ const consultantHighlights = [
   "Directeur Administratif et Financier (DAF)",
   "Formateur professionnel à l’OFPPT et à l’IIPM",
   "Professeur universitaire à la FIEP (France)",
-  "Auditeur ISO 9001, ISO 14001 et ISO 45001",
+  "Auditeur ISO 9001 et ISO 45001",
   "Ingénieur en Management Environnemental",
 ] as const;
 

@@ -13,7 +13,6 @@ import {
   GraduationCap,
   HardHat,
   HeartPulse,
-  Leaf,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -40,7 +39,6 @@ const groupedSectors = Object.entries(groupIcons).map(([group, Icon]) => ({
 
 const standardBlocks = [
   { key: "iso9001", label: "ISO 9001", title: "Qualité", icon: ClipboardCheck },
-  { key: "iso14001", label: "ISO 14001", title: "Environnement", icon: Leaf },
   { key: "iso45001", label: "ISO 45001", title: "Santé & sécurité", icon: ShieldCheck },
 ] as const;
 

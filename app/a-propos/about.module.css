@@ -1,4 +1,6 @@
 .about :global(.page-hero) {
+  position: relative;
+  overflow: hidden;
   padding: 28px 0 48px;
 }
 

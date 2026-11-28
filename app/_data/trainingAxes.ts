@@ -48,9 +48,9 @@ export const trainingAxes: TrainingAxis[] = [
     skills: ["Interpréter une exigence ISO", "Évaluer risques et preuves", "Structurer un plan d’amélioration"],
     image: "/photos/training-axes/iso-qse.webp",
     imageAlt: "Équipe en atelier de formation ISO et QSE",
-    trainingSlugs: ["qhse", "iso-9001", "iso-14001", "iso-45001", "amelioration-continue"],
+    trainingSlugs: ["qhse", "iso-9001", "iso-45001", "amelioration-continue"],
     seoTitle: "Formations ISO et QSE au Maroc",
-    seoDescription: "Formations LIDA en ISO 9001, ISO 14001, ISO 45001, QHSE, risques, audit interne et amélioration continue.",
+    seoDescription: "Formations LIDA en ISO 9001, ISO 45001, QHSE, risques, audit interne et amélioration continue.",
   },
   {
     slug: "axe-excel-analyse-donnees",

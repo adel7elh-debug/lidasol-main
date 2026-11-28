@@ -37,7 +37,7 @@ const trainingAreas = [
     title: "ISO et QSE",
     description: "Ces formations facilitent la compréhension et l'application concrète des systèmes de management, pour des équipes qui doivent vivre le système au quotidien — pas seulement le connaître en théorie.",
     listLabel: "Les thèmes peuvent concerner :",
-    items: ["ISO 9001 (qualité), ISO 14001 (environnement) et ISO 45001 (santé-sécurité)", "Approche processus et cartographie des activités", "Gestion des risques et opportunités", "Documentation du système de management", "Construction et suivi des indicateurs et objectifs", "Réalisation d'audits internes", "Traitement des non-conformités et actions correctives", "Préparation opérationnelle à l'audit de certification"],
+    items: ["ISO 9001 (qualité) et ISO 45001 (santé-sécurité)", "Approche processus et cartographie des activités", "Gestion des risques et opportunités", "Documentation du système de management", "Construction et suivi des indicateurs et objectifs", "Réalisation d'audits internes", "Traitement des non-conformités et actions correctives", "Préparation opérationnelle à l'audit de certification"],
     image: "/photos/training-axes/iso-qse.webp",
     imageAlt: "Équipe en atelier de formation ISO et QSE",
     href: "/formation/axe-iso-qse",

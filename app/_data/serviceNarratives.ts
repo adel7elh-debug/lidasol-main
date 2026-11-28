@@ -169,13 +169,13 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
     deliverables: ["Cartographie des flux", "Cahier des besoins fonctionnels", "Plan d'automatisation priorisé", "Procédures et circuits de validation", "Tableaux de bord automatisés", "Scénarios de test", "Guides d'utilisation", "Plan de déploiement"],
     ctaTitle: "Besoin de simplifier vos opérations ?",
     ctaText: "Présentez-nous les tâches, fichiers ou outils qui ralentissent votre activité aujourd'hui. Un premier diagnostic permet d'identifier les améliorations les plus utiles pour votre entreprise.",
-    ctaLabel: "Demander un diagnostic gratuit",
+    ctaLabel: "Demander un Diagnostic 180° offert",
   },
 
   "gestion-organisation": {
     heroTitle: "Structurez votre organisation et transformez vos indicateurs en véritables décisions",
     heroDescription: "Quand les responsabilités ne sont pas clairement attribuées, que les procédures existantes ne correspondent plus au fonctionnement réel du terrain, ou que les indicateurs suivis en réunion ne débouchent sur aucune action, l'entreprise perd en efficacité, en visibilité et, à terme, en capacité à se développer sereinement.",
-    lead: ["LIDA structure vos processus, clarifie les responsabilités et met en place des outils de pilotage adaptés à votre taille — qu'il s'agisse d'un premier cadrage organisationnel ou d'une préparation à la certification ISO 9001, 14001 ou 45001."],
+    lead: ["LIDA structure vos processus, clarifie les responsabilités et met en place des outils de pilotage adaptés à votre taille — qu'il s'agisse d'un premier cadrage organisationnel ou d'une préparation à la certification ISO 9001 ou ISO 45001."],
     sections: [
       {
         title: "Diagnostic organisationnel",
@@ -212,7 +212,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
         outcome: "L'objectif est de maintenir un système réellement utile au pilotage quotidien de l'entreprise — pas uniquement un dispositif réactivé chaque année à l'approche de l'audit.",
       },
     ],
-    tracking: { title: "Référentiels accompagnés", items: ["ISO 9001 — Management de la qualité", "ISO 14001 — Management environnemental", "ISO 45001 — Santé et sécurité au travail"] },
+    tracking: { title: "Référentiels accompagnés", items: ["ISO 9001 — Management de la qualité", "ISO 45001 — Santé et sécurité au travail"] },
     deliverables: ["Rapport de diagnostic organisationnel", "Cartographie des processus", "Matrice des responsabilités (RACI)", "Procédures et documents opérationnels", "Registre des risques", "Tableau de bord et fiches KPI", "Programme et rapport d'audit interne", "Plan d'action priorisé", "Support de revue de direction"],
     notice: { title: "Certification", text: "La décision finale de certification reste exclusivement du ressort de l'organisme certificateur indépendant." },
     ctaTitle: "Besoin de structurer ou d'améliorer votre organisation ?",

@@ -239,14 +239,6 @@ const isoOffers: Record<string, ServiceOfferDetail> = {
     visual: { kind: "workflow", kicker: "Aperçu illustratif", title: "Boucle qualité ISO 9001", items: [{ label: "Attentes client", value: "Identifiées" }, { label: "Processus", value: "Pilotés" }, { label: "Écarts", value: "Traités" }, { label: "Amélioration", value: "Suivie" }] },
     ctaTitle: "Préparez votre projet ISO 9001.", ctaText: "Recevez un cadrage du périmètre, des écarts à évaluer et des étapes de préparation."
   }),
-  "14001": offer({
-    inputs: ["Activités, sites et flux", "Consommations, déchets et incidents", "Obligations environnementales déjà suivies"],
-    included: ["Analyse des aspects environnementaux", "Organisation de la conformité et de la maîtrise", "Audit interne et préparation des équipes"],
-    excluded: ["Délivrance de la certification", "Étude réglementaire spécialisée non prévue", "Garantie de conformité par un tiers"],
-    steps: [{ title: "Délimiter le système", text: "Identifier activités, sites, parties intéressées et enjeux environnementaux." }, { title: "Hiérarchiser les aspects", text: "Évaluer impacts, obligations, situations normales et urgences." }, { title: "Organiser la maîtrise", text: "Définir contrôles, responsabilités, objectifs, preuves et indicateurs." }, { title: "Vérifier la préparation", text: "Auditer l’application et traiter les écarts avant l’évaluation indépendante." }],
-    visual: { kind: "matrix", kicker: "Aperçu illustratif", title: "Analyse environnementale", items: [{ label: "Énergie", value: "À mesurer" }, { label: "Déchets", value: "Filière suivie" }, { label: "Urgence", value: "Réponse testée" }, { label: "Conformité", value: "À vérifier" }] },
-    ctaTitle: "Cadrez votre projet ISO 14001.", ctaText: "Précisez les sites, activités et enjeux pour recevoir une proposition de diagnostic."
-  }),
   "45001": offer({
     inputs: ["Activités et postes de travail", "Risques, incidents et mesures existantes", "Périmètre de certification envisagé"],
     included: ["Diagnostic des exigences ISO 45001", "Évaluation des risques et organisation de la prévention", "Audit interne et préparation des équipes"],
