@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Laptop2, MapPin } from "lucide-react";
+import { Check, ClipboardCheck, Laptop2 } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
@@ -85,7 +85,7 @@ export default function Home() {
             <div className={styles.heroPhoto}>
               <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
             </div>
-            <figcaption><MapPin aria-hidden="true" size={16} /> Marrakech · Accompagnement au Maroc</figcaption>
+            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Diagnostic gratuit</figcaption>
           </figure>
         </div>
       </section>
