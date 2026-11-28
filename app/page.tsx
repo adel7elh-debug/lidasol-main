@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Check, ClipboardCheck, MessageCircle, PhoneCall, UsersRound } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
-import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
+import { PHONE_DISPLAY, PHONE_LINK, SERVICE_NAVIGATION, whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
 
 const description = "LIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
@@ -21,49 +21,43 @@ export const metadata: Metadata = {
   },
 };
 
-const services = [
-  {
-    image: "/photos/services/digitalisation.webp",
-    imageAlt: "Équipe travaillant sur des outils numériques en entreprise",
-    title: "Digitalisation & automatisation",
-    text: "Reliez vos outils et automatisez vos suivis pour limiter les ressaisies.",
-    items: ["Intégration ERP et outils de gestion", "Automatisation des tâches et relances", "Tableaux de bord et classement numérique"],
-    links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
-  },
-  {
-    image: "/photos/services/documents.webp",
-    imageAlt: "Travail sur des documents et dossiers administratifs",
-    title: "Gestion administrative & comptable",
-    text: "Organisez vos pièces et vos échéances, en lien avec vos interlocuteurs spécialisés.",
-    items: ["Préparation des dossiers comptables", "Calendrier des échéances fiscales", "Suivi des dossiers administratifs et juridiques"],
-    links: [{ href: "/conseil-accompagnement", label: "Découvrir cet accompagnement" }],
-  },
-  {
+const serviceContent = {
+  "/gestion-organisation": {
     image: "/photos/services/pilotage.webp",
     imageAlt: "Analyse de documents et d’indicateurs de gestion en équipe",
-    title: "Organisation & pilotage",
-    text: "Structurez le fonctionnement de votre entreprise et le suivi de vos décisions.",
-    items: ["Organigrammes et fiches de poste", "Procédures et responsabilités", "Indicateurs et plans d’action"],
-    links: [{ href: "/gestion-organisation", label: "Voir l’organisation et le pilotage" }],
+    imagePosition: "center",
+    text: "Définir les rôles, les procédures et les indicateurs qui structurent votre entreprise.",
+    items: ["Organigrammes et responsabilités", "Procédures et circuits de validation", "Définition des indicateurs et objectifs"],
   },
-  {
+  "/conseil-accompagnement": {
+    image: "/photos/services/documents.webp",
+    imageAlt: "Travail sur des documents et dossiers administratifs",
+    imagePosition: "center",
+    text: "Centraliser vos pièces et préparer vos dossiers administratifs, comptables et fiscaux.",
+    items: ["Organisation des pièces comptables", "Préparation des échéances fiscales", "Classement et suivi des contrats"],
+  },
+  "/digitalisation": {
+    image: "/photos/services/digitalisation.webp",
+    imageAlt: "Équipe travaillant sur des outils numériques en entreprise",
+    imagePosition: "center",
+    text: "Configurer les outils et automatiser les suivis de votre gestion quotidienne.",
+    items: ["Paramétrage et intégration des outils", "Automatisation des données et relances", "Tableaux de bord actualisés"],
+  },
+  "/iso": {
     image: "/photos/iso.jpg",
-    imagePosition: "center top",
     imageAlt: "Inspection sur le terrain avec une fiche de contrôle",
-    title: "Préparation à la certification ISO",
-    text: "Préparez votre entreprise à la certification ISO 9001, 14001 ou 45001.",
-    items: ["Diagnostic initial et analyse des écarts", "Documentation et accompagnement des équipes", "Audit interne et préparation à l’audit"],
-    links: [{ href: "/iso", label: "Découvrir l’accompagnement ISO" }],
+    imagePosition: "center top",
+    text: "Construire votre système de management et préparer l’audit de certification.",
+    items: ["ISO 9001, ISO 14001 et ISO 45001", "Diagnostic et documentation du système", "Audit interne et préparation à la certification"],
   },
-  {
+  "/formation": {
     image: "/photos/formation.jpg",
     imageAlt: "Atelier de formation professionnelle avec les participants",
-    title: "Formation des équipes",
-    text: "Développez les compétences de vos équipes avec des ateliers adaptés à leur travail.",
-    items: ["Excel, analyse de données et IA", "Gestion administrative et comptable", "ISO, qualité et sécurité au travail"],
-    links: [{ href: "/formation", label: "Voir les formations" }],
+    imagePosition: "center",
+    text: "Transmettre les compétences utiles pour appliquer vos méthodes et utiliser vos outils.",
+    items: ["Excel, analyse de données et IA", "Gestion administrative et comptable", "ISO et méthodes de management"],
   },
-];
+};
 
 const approachSteps = [
   {
@@ -115,26 +109,28 @@ export default function Home() {
               <p className={styles.eyebrow}>Nos services</p>
               <h2 id="services-title">Des solutions concrètes<br />pour votre entreprise.</h2>
             </div>
-            <p>Des prestations concrètes pour vos outils, vos dossiers, votre organisation et vos équipes.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ image, imageAlt, imagePosition, title, text, items, links }) => (
-              <article className={styles.serviceCard} key={title}>
-                <div className={styles.serviceImage}>
-                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: imagePosition }} />
-                </div>
-                <div className={styles.serviceBody}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <ul className={styles.serviceItems}>
-                    {items.map(item => <li key={item}><Check aria-hidden="true" size={16} /><span>{item}</span></li>)}
-                  </ul>
-                  <div className={styles.serviceLinks}>
-                    {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+            {SERVICE_NAVIGATION.map(({ title, href }) => {
+              const { image, imageAlt, imagePosition, text, items } = serviceContent[href];
+              return (
+                <article className={styles.serviceCard} key={href}>
+                  <div className={styles.serviceImage}>
+                    <Image src={image} alt={imageAlt} fill sizes="(max-width: 800px) 100vw, 240px" style={{ objectPosition: imagePosition }} />
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className={styles.serviceBody}>
+                    <div className={styles.serviceSummary}>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                    <ul className={styles.serviceItems}>
+                      {items.map(item => <li key={item}><Check aria-hidden="true" size={16} /><span>{item}</span></li>)}
+                    </ul>
+                    <Link className={styles.serviceLink} href={href} aria-label={`Voir la prestation ${title}`}>Voir la prestation</Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,5 +1,7 @@
-import { whatsappMessages } from "@/app/_lib/site";
+import { SERVICE_NAVIGATION, whatsappMessages } from "@/app/_lib/site";
 import { serviceOffers, type ServiceOfferDetail } from "@/app/_data/serviceOffers";
+
+const serviceTitles: Record<string, string> = Object.fromEntries(SERVICE_NAVIGATION.map(({ title, href }) => [href, title]));
 
 export type LinkItem = { label: string; href: string };
 export type ServiceChild = { label: string; description: string; href?: string };
@@ -251,7 +253,7 @@ function detail(seed: DetailSeed): ServicePageData {
 const conseilDetails = [
   detail({
     path: "conseil-accompagnement/conseil-comptable",
-    eyebrow: "Conseil & accompagnement · Organisation comptable",
+    eyebrow: serviceTitles["/conseil-accompagnement"] + " · Organisation comptable",
     title: "Fiabiliser votre organisation comptable avant chaque échéance.",
     description: "LIDA organise les pièces, les flux et les contrôles nécessaires pour faciliter le suivi comptable et les échanges avec votre professionnel comptable.",
     image: photos.accounting,
@@ -273,7 +275,7 @@ const conseilDetails = [
   }),
   detail({
     path: "conseil-accompagnement/conseil-fiscal",
-    eyebrow: "Conseil & accompagnement · Échéances fiscales",
+    eyebrow: serviceTitles["/conseil-accompagnement"] + " · Échéances fiscales",
     title: "Anticiper vos obligations fiscales avec une organisation claire.",
     description: "LIDA vous aide à préparer les informations, suivre le calendrier fiscal et coordonner les points nécessitant un professionnel habilité.",
     image: photos.fiscal,
@@ -295,7 +297,7 @@ const conseilDetails = [
   }),
   detail({
     path: "conseil-accompagnement/conseil-juridique",
-    eyebrow: "Conseil & accompagnement · Dossiers juridiques",
+    eyebrow: serviceTitles["/conseil-accompagnement"] + " · Dossiers juridiques",
     title: "Préparer vos dossiers juridiques et sécuriser leur suivi.",
     description: "LIDA structure les documents, les échéances et les demandes juridiques, puis coordonne si nécessaire un professionnel du droit habilité.",
     image: photos.legal,
@@ -408,7 +410,7 @@ const digitalDetails = [
 const pilotageDetails = [
   detail({
     path: "gestion-organisation/diagnostic-organisationnel-iso",
-    eyebrow: "Pilotage & organisation · Diagnostic ISO",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Diagnostic ISO",
     title: "Identifier les blocages organisationnels et les écarts ISO prioritaires.",
     description: "Le diagnostic croise organisation, processus, risques, documentation et exigences ISO 9001, 14001 ou 45001 selon votre objectif.",
     image: "/photos/services/diagnostic-iso.webp",
@@ -425,7 +427,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/processus-responsabilites",
-    eyebrow: "Pilotage & organisation · Processus",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Processus",
     title: "Clarifier les processus, les rôles et les décisions.",
     description: "Nous cartographions le fonctionnement réel, clarifions les interfaces et attribuons les responsabilités nécessaires.",
     image: photos.process,
@@ -442,7 +444,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/documentation-conformite",
-    eyebrow: "Pilotage & organisation · Conformité",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Conformité",
     title: "Construire une documentation utile, maîtrisée et conforme.",
     description: "Nous organisons les procédures, preuves et règles documentaires nécessaires au fonctionnement, à la conformité et aux audits.",
     image: "/photos/services/documentation.webp",
@@ -459,7 +461,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/risques-maitrise-operationnelle",
-    eyebrow: "Pilotage & organisation · Risques",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Risques",
     title: "Prévenir les incidents et sécuriser les opérations critiques.",
     description: "Nous identifions les risques, évaluons leurs impacts et mettons en place des mesures de maîtrise suivies.",
     image: "/photos/services/risques.webp",
@@ -476,7 +478,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/tableaux-de-bord-kpi",
-    eyebrow: "Pilotage & organisation · KPI",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · KPI",
     title: "Piloter les résultats avec peu d’indicateurs, mais les bons.",
     description: "Nous relions objectifs, KPI, responsabilités et plans d’action dans des routines de pilotage simples.",
     image: "/photos/services/kpi.webp",
@@ -493,7 +495,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/audit-interne-certification",
-    eyebrow: "Pilotage & organisation · Audit interne",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Audit interne",
     title: "Vérifier le système et préparer la certification sans surprise.",
     description: "Nous réalisons l’audit interne, accompagnons le traitement des écarts et préparons vos équipes à l’audit de certification.",
     image: "/photos/services/audit-interne.webp",
@@ -515,7 +517,7 @@ const pilotageDetails = [
   }),
   detail({
     path: "gestion-organisation/pilotage-iso-qse-smq-externalise",
-    eyebrow: "Pilotage & organisation · Management externalisé",
+    eyebrow: serviceTitles["/gestion-organisation"] + " · Management externalisé",
     title: "Maintenir votre système ISO ou QSE actif toute l’année.",
     description: "LIDA appuie le pilotage de votre SMQ ou système QSE : calendrier, indicateurs, audits, actions et revues.",
     image: photos.management,
@@ -548,7 +550,7 @@ function parentPage(seed: Omit<ServicePageData, "steps" | "practicalCase">): Ser
 }
 
 const conseilParent = parentPage({
-  path: "conseil-accompagnement", eyebrow: "Conseil & accompagnement", title: "Mieux préparer et suivre les obligations de votre entreprise.",
+  path: "conseil-accompagnement", eyebrow: serviceTitles["/conseil-accompagnement"], title: "Mieux préparer et suivre les obligations de votre entreprise.",
   description: "Nous vous aidons à préparer, organiser et suivre vos obligations administratives, comptables, fiscales et juridiques.",
   image: "/photos/services/conseil.webp", imageAlt: "Réunion de conseil et d’accompagnement d’une PME",
   problems: ["Échéances difficiles à suivre", "Documents dispersés", "Informations incomplètes", "Interlocuteurs multiples"],
@@ -573,7 +575,7 @@ const conseilParent = parentPage({
 });
 
 const digitalParent = parentPage({
-  path: "digitalisation", eyebrow: "Digitalisation & automatisation", title: "Digitaliser ce qui ralentit réellement votre activité.",
+  path: "digitalisation", eyebrow: serviceTitles["/digitalisation"], title: "Digitaliser ce qui ralentit réellement votre activité.",
   description: "Nous digitalisons et automatisons les tâches qui ralentissent réellement votre activité.",
   image: "/photos/services/digitalisation.webp", imageAlt: "Équipe collaborant avec des outils numériques en entreprise",
   problems: ["Saisies multiples", "Fichiers dispersés", "Reporting chronophage", "Outils déconnectés"],
@@ -595,7 +597,7 @@ const digitalParent = parentPage({
 });
 
 const pilotageParent = parentPage({
-  path: "gestion-organisation", eyebrow: "Pilotage & organisation", title: "Mieux décider, mieux agir et mieux suivre les résultats.",
+  path: "gestion-organisation", eyebrow: serviceTitles["/gestion-organisation"], title: "Mieux décider, mieux agir et mieux suivre les résultats.",
   description: "Nous structurons le fonctionnement de votre entreprise et mettons en place les outils nécessaires pour mieux décider, agir et suivre les résultats.",
   image: "/photos/services/pilotage.webp", imageAlt: "Analyse d’indicateurs pour le pilotage d’une entreprise",
   problems: ["Rôles mal définis", "Procédures peu appliquées", "Risques non maîtrisés", "ISO difficile à maintenir"],
@@ -617,7 +619,7 @@ const pilotageParent = parentPage({
 });
 
 const isoParent = parentPage({
-  path: "accompagnement-iso", eyebrow: "Pilotage & organisation · ISO", title: "Préparer votre certification avec un système utile au terrain.",
+  path: "accompagnement-iso", eyebrow: serviceTitles["/iso"], title: "Préparer votre certification avec un système utile au terrain.",
   description: "Du diagnostic à l’audit blanc, LIDA accompagne vos équipes sur ISO 9001, ISO 14001 et ISO 45001.",
   image: "/photos/services/accompagnement-iso.webp", imageAlt: "Équipe en réunion pour préparer une certification ISO",
   problems: ["Exigences difficiles", "Documentation déconnectée", "Échéance de certification", "Équipes peu sensibilisées"],
@@ -649,7 +651,7 @@ const standards = [
 
 const isoPages = standards.map((standard) => detail({
   path: "accompagnement-iso/iso-" + standard.code,
-  eyebrow: "Pilotage & organisation · ISO " + standard.code,
+  eyebrow: serviceTitles["/iso"] + " · ISO " + standard.code,
   title: "Faire de l’ISO " + standard.code + " un système de management vivant.",
   description: "LIDA accompagne votre entreprise pour structurer " + standard.purpose + ", du diagnostic à l’audit blanc.",
   image: standard.image, imageAlt: standard.alt,
