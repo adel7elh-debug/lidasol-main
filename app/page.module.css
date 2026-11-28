@@ -246,6 +246,7 @@
 }
 
 .serviceCard h3 {
+  min-height: 2.44em;
   margin-bottom: 14px;
   color: var(--home-navy);
   font-size: 1.3125rem;
@@ -588,6 +589,10 @@
     margin: 0;
   }
 
+  .serviceCard h3 {
+    min-height: 0;
+  }
+
   .serviceCard > p,
   .serviceExample,
   .serviceLinks {
@@ -744,6 +749,25 @@
     column-gap: 16px;
   }
 
+  .serviceIcon {
+    grid-row: auto;
+  }
+
+  .serviceCard h3 {
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .serviceCard > p,
+  .serviceExample,
+  .serviceLinks {
+    grid-column: 1 / -1;
+  }
+
+  .serviceCard > p {
+    margin-top: 16px;
+  }
+
   .serviceExample {
     margin-top: 14px;
     margin-bottom: 10px;
@@ -759,7 +783,11 @@
 
   .exampleTable th,
   .exampleTable td {
-    padding-inline: 10px;
+    padding: 12px 6px;
+  }
+
+  .exampleTable {
+    white-space: normal;
   }
 }
 
