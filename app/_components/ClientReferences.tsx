@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const clientReferences: ReadonlyArray<{ name: string; logo: string; wide?: boolean }> = [
+export const clientReferences: ReadonlyArray<{ name: string; logo: string; wide?: boolean }> = [
   { name: "Dalal Luxury Car", logo: "/references/dalal-luxury-car.png" },
   { name: "Easywave", logo: "/references/easywave.png" },
   { name: "Electropro Services", logo: "/references/electropro-services.png" },

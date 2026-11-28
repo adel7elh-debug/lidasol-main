@@ -154,7 +154,7 @@
 
 .references {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   align-items: center;
   gap: 32px;
   margin-top: 38px;
@@ -173,26 +173,86 @@
   font-weight: 700;
 }
 
-.references ul {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.logoCarousel {
+  display: flex;
   align-items: center;
-  justify-items: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 24px;
-}
-
-.references li {
+  gap: 12px;
   min-width: 0;
 }
 
+.logoViewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+.logoTrack {
+  display: flex;
+  width: max-content;
+  animation: client-logos 38s linear infinite;
+}
+
+.logoGroup {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0 32px 0 0;
+  list-style: none;
+}
+
+.logoGroup li {
+  display: grid;
+  flex: 0 0 150px;
+  place-items: center;
+  height: 76px;
+}
+
+.logoGroup .logoWide {
+  flex-basis: 190px;
+}
+
 .references img {
-  width: 130px;
-  height: 58px;
+  width: 150px;
+  height: 72px;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+.logoWide img {
+  width: 190px;
+}
+
+.logoViewport:hover .logoTrack,
+.logoViewport:focus-within .logoTrack,
+.logoTrack[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.logoToggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--home-blue);
+  background: white;
+  border: 1px solid #d5dfeb;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.logoToggle:hover {
+  background: #edf3fa;
+}
+
+@keyframes client-logos {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .services {
@@ -724,13 +784,27 @@
     content: " ";
   }
 
-  .references ul {
-    gap: 16px;
+  .logoGroup {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .logoGroup li {
+    flex-basis: 120px;
+    height: 64px;
+  }
+
+  .logoGroup .logoWide {
+    flex-basis: 160px;
   }
 
   .references img {
-    width: 110px;
-    height: 44px;
+    width: 120px;
+    height: 60px;
+  }
+
+  .logoWide img {
+    width: 160px;
   }
 
   .services,
@@ -792,6 +866,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logoTrack {
+    animation: none;
+  }
+
+  .logoViewport {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .logoGroup[aria-hidden="true"],
+  .logoToggle {
+    display: none;
+  }
+
   .serviceCard,
   .home .button,
   .secondaryLink {

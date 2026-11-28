@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, GraduationCap, Laptop2, MapPin, Network, ShieldCheck } from "lucide-react";
+import { ClientLogoCarousel } from "@/app/_components/ClientLogoCarousel";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
@@ -54,13 +55,6 @@ const services = [
   },
 ];
 
-const references = [
-  { name: "Dalal Luxury Car", logo: "/references/dalal-luxury-car.png" },
-  { name: "FZ Concept", logo: "/references/fz-concept.png" },
-  { name: "Let’s Go 12 Car Rental", logo: "/references/letsgo12-car-rental.png" },
-  { name: "ZT Style", logo: "/references/zt-style.webp" },
-];
-
 const commercialExample = [
   { document: "Devis D-024", status: "À valider", action: "Relancer le client" },
   { document: "Commande C-018", status: "Confirmée", action: "Préparer la livraison" },
@@ -90,14 +84,7 @@ export default function Home() {
             <figcaption><MapPin aria-hidden="true" size={16} /> Marrakech · Accompagnement au Maroc</figcaption>
           </figure>
         </div>
-        <div className={`container ${styles.references}`}>
-          <p>Ils nous font<br /><strong>confiance</strong></p>
-          <ul aria-label="Quelques entreprises accompagnées par LIDA">
-            {references.map(({ name, logo }) => (
-              <li key={logo}><Image src={logo} alt={name} width={150} height={68} sizes="(max-width: 700px) 120px, 150px" /></li>
-            ))}
-          </ul>
-        </div>
+        <ClientLogoCarousel />
       </section>
 
       <section className={styles.services} id="expertises" aria-labelledby="services-title">
