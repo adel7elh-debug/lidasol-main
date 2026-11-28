@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { GraduationCap, Laptop2, Network, ShieldCheck } from "lucide-react";
-import { CTASection } from "@/app/_components/CTASection";
+import { Check, GraduationCap, Laptop2, MapPin, Network, ShieldCheck } from "lucide-react";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
+import styles from "./page.module.css";
 
 const description = "LIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
 
@@ -24,72 +24,100 @@ const services = [
   {
     icon: Laptop2,
     title: "Digitalisation & automatisation",
-    text: "Simplifiez le suivi de vos ventes, de votre stock et de vos dossiers.",
-    example: "Un tableau de bord des ventes qui se met à jour automatiquement.",
-    links: [{ href: "/digitalisation", label: "Voir les solutions de digitalisation" }],
+    text: "Des outils connectés pour simplifier vos ventes, votre stock et vos tâches répétitives.",
+    example: "Un tableau de bord actualisé automatiquement.",
+    links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
   },
   {
     icon: Network,
-    title: "Organisation & gestion d’entreprise",
-    text: "Clarifiez les responsabilités et suivez vos dossiers et vos échéances.",
-    example: "Un organigramme, des procédures et un calendrier de suivi administratif, comptable et fiscal.",
+    title: "Organisation & gestion",
+    text: "Des responsabilités claires et un suivi fiable de vos dossiers et de vos échéances.",
+    example: "Un organigramme, des procédures et un calendrier de suivi.",
     links: [
-      { href: "/gestion-organisation", label: "Processus et indicateurs" },
+      { href: "/gestion-organisation", label: "Organisation et pilotage" },
       { href: "/conseil-accompagnement", label: "Suivi comptable et fiscal" },
     ],
   },
   {
     icon: ShieldCheck,
     title: "Préparation à la certification ISO",
-    text: "Préparez votre entreprise aux audits ISO 9001, 14001 ou 45001.",
-    example: "Un diagnostic des écarts, un plan d’action et un audit interne.",
-    links: [{ href: "/iso", label: "Voir l’accompagnement ISO" }],
+    text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
+    example: "Un diagnostic, un plan d’action et un audit interne.",
+    links: [{ href: "/iso", label: "Découvrir l’accompagnement" }],
   },
   {
     icon: GraduationCap,
     title: "Formation des équipes",
-    text: "Formez vos équipes à partir de leurs tâches et outils du quotidien.",
-    example: "Un atelier Excel, IA appliquée, gestion administrative ou ISO.",
-    links: [{ href: "/formation", label: "Voir les formations" }],
+    text: "Des ateliers pratiques pour développer les compétences utiles au quotidien.",
+    example: "Excel, IA appliquée, gestion administrative et ISO.",
+    links: [{ href: "/formation", label: "Explorer les formations" }],
   },
+];
+
+const references = [
+  { name: "Dalal Luxury Car", logo: "/references/dalal-luxury-car.png" },
+  { name: "FZ Concept", logo: "/references/fz-concept.png" },
+  { name: "Let’s Go 12 Car Rental", logo: "/references/letsgo12-car-rental.png" },
+  { name: "ZT Style", logo: "/references/zt-style.webp" },
+];
+
+const commercialExample = [
+  { document: "Devis D-024", status: "À valider", action: "Relancer le client" },
+  { document: "Commande C-018", status: "Confirmée", action: "Préparer la livraison" },
+  { document: "Facture F-012", status: "À régler", action: "Suivre l’échéance" },
 ];
 
 const contactHref = "/contact#diagnostic-form";
 
 export default function Home() {
   return (
-    <main>
-      <section className="home-hero">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="container home-hero-layout">
-          <div className="home-hero-copy">
-            <h1>Organisez votre entreprise, <em>automatisez votre gestion</em> et préparez votre certification ISO.</h1>
-            <p className="hero-lead">LIDA accompagne les TPE et PME au Maroc pour structurer leur gestion, mettre en place des outils adaptés et former leurs équipes.</p>
-            <div className="hero-actions">
-              <Link className="button button-gold" href={contactHref}>Parler de mon projet</Link>
-              <WhatsAppButton message={whatsappMessages.general} label="WhatsApp" />
+    <main className={styles.home}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={`container ${styles.heroLayout}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Conseil aux TPE & PME · Maroc</p>
+            <h1 id="home-title">Une gestion claire.<br />Une entreprise<br /><span>qui avance.</span></h1>
+            <p className={styles.heroLead}>Organisation, digitalisation, certification ISO et formation. LIDA vous accompagne du diagnostic à la mise en place.</p>
+            <div className={styles.heroActions}>
+              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Parler de mon projet</Link>
+              <a className={styles.secondaryLink} href="#expertises">Découvrir nos services</a>
             </div>
           </div>
-          <div className="home-hero-visual">
-            <Image src="/photos/conseil.jpg" alt="Accompagnement d’une entreprise par LIDA" fill priority sizes="(max-width: 900px) 100vw, 46vw" />
-          </div>
+          <figure className={styles.heroVisual}>
+            <div className={styles.heroPhoto}>
+              <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
+            </div>
+            <figcaption><MapPin aria-hidden="true" size={16} /> Marrakech · Accompagnement au Maroc</figcaption>
+          </figure>
+        </div>
+        <div className={`container ${styles.references}`}>
+          <p>Ils nous font<br /><strong>confiance</strong></p>
+          <ul aria-label="Quelques entreprises accompagnées par LIDA">
+            {references.map(({ name, logo }) => (
+              <li key={logo}><Image src={logo} alt={name} width={150} height={68} sizes="(max-width: 700px) 120px, 150px" /></li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section light-section home-services" id="expertises">
+      <section className={styles.services} id="expertises" aria-labelledby="services-title">
         <div className="container">
-          <div className="section-heading"><h2>Nos services</h2></div>
-          <div className="home-expertise-grid">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>Nos services</p>
+              <h2 id="services-title">Des solutions concrètes<br />pour votre entreprise.</h2>
+            </div>
+            <p>Choisissez votre besoin.<br />Découvrez comment nous pouvons vous accompagner.</p>
+          </div>
+          <div className={styles.serviceGrid}>
             {services.map(({ icon: Icon, title, text, example, links }) => (
-              <article key={title}>
-                <div className="expertise-card-body">
-                  <span className="expertise-icon"><Icon aria-hidden="true" size={23} /></span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <p><strong>Exemple.</strong> {example}</p>
-                  <div className="home-service-links">
-                    {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-                  </div>
+              <article className={styles.serviceCard} key={title}>
+                <span className={styles.serviceIcon}><Icon aria-hidden="true" size={27} strokeWidth={1.6} /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <div className={styles.serviceExample}><span>En pratique</span><p>{example}</p></div>
+                <div className={styles.serviceLinks}>
+                  {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
                 </div>
               </article>
             ))}
@@ -97,26 +125,51 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section home-example">
-        <div className="container split-copy">
-          <div>
-            <p className="eyebrow eyebrow-dark"><span /> Exemple de mission</p>
-            <h2>Simplifier le passage du devis à la facture</h2>
+      <section className={styles.example} aria-labelledby="example-title">
+        <div className={`container ${styles.exampleLayout}`}>
+          <div className={styles.exampleCopy}>
+            <p className={styles.eyebrow}>Exemple de mission</p>
+            <h2 id="example-title">Du devis à la facture,<br /><span>retrouvez le fil.</span></h2>
+            <p>Vos informations sont réparties entre plusieurs fichiers ? Nous définissons un circuit commun pour suivre chaque dossier et sa prochaine action.</p>
+            <ul className={styles.deliverables}>
+              {["Cartographie des étapes", "Cahier des besoins", "Scénarios de test"].map(item => <li key={item}><Check aria-hidden="true" size={16} />{item}</li>)}
+            </ul>
+            <Link className={styles.secondaryLink} href="/realisations">Voir les exemples de missions</Link>
           </div>
-          <div>
-            <p>Dans cet exemple, une PME ressaisit les mêmes données dans trois outils. LIDA définit le circuit entre devis, commandes et factures, puis livre une cartographie des étapes, un cahier des besoins et des scénarios de test.</p>
-            <Link className="text-link text-link-blue" href="/realisations">Voir les exemples de missions</Link>
+          <div className={styles.examplePanel}>
+            <div className={styles.panelHeading}>
+              <div><span className={styles.panelIcon}><Laptop2 aria-hidden="true" size={20} /></span><h3>Suivi commercial</h3></div>
+              <span>Exemple illustratif</span>
+            </div>
+            <div className={styles.exampleTableWrap}>
+              <table className={styles.exampleTable}>
+                <caption className={styles.srOnly}>Exemple de centralisation de trois dossiers commerciaux et de leur prochaine action</caption>
+                <thead><tr><th scope="col">Dossier</th><th scope="col">État</th><th scope="col">Prochaine action</th></tr></thead>
+                <tbody>
+                  {commercialExample.map(({ document, status, action }) => (
+                    <tr key={document}><th scope="row">{document}</th><td><span className={styles.documentStatus}>{status}</span></td><td>{action}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={styles.panelFooter}><Check aria-hidden="true" size={16} /> Un point de suivi pour chaque dossier.</p>
           </div>
         </div>
       </section>
 
-      <CTASection
-        title="Vous avez un projet ou un problème de gestion à résoudre ?"
-        text="Un premier échange pour comprendre votre besoin et identifier les premières actions."
-        primaryLabel="Parler de mon projet"
-        primaryHref={contactHref}
-        whatsappMessage={whatsappMessages.general}
-      />
+      <section className={styles.contact} aria-labelledby="contact-title">
+        <div className={`container ${styles.contactLayout}`}>
+          <div>
+            <p className={styles.eyebrow}>Parlons de votre projet</p>
+            <h2 id="contact-title">La prochaine étape<br />commence par un échange.</h2>
+            <p>Présentez-nous votre besoin. Nous vous aidons à définir les premières actions.</p>
+          </div>
+          <div className={styles.contactActions}>
+            <Link className={`button button-blue ${styles.button}`} href={contactHref}>Parler de mon projet</Link>
+            <WhatsAppButton message={whatsappMessages.general} label="Échanger sur WhatsApp" className={styles.whatsapp} />
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
