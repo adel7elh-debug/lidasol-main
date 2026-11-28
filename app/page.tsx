@@ -42,9 +42,9 @@ const services = [
     ],
   },
   {
-    image: "/photos/iso.jpg",
-    imagePosition: "center top",
-    imageAlt: "Inspection sur le terrain avec une fiche de contrôle",
+    image: "/photos/services/documentation.webp",
+    imagePosition: "center",
+    imageAlt: "Vérification d’une liste de contrôle pour préparer un audit ISO",
     title: "Préparation à la certification ISO",
     text: "Un accompagnement pour préparer votre certification ISO 9001, 14001 ou 45001.",
     example: "Un diagnostic, un plan d’action et un audit interne.",
