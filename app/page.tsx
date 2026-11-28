@@ -48,6 +48,7 @@ const services = [
   },
   {
     image: "/photos/iso.jpg",
+    imagePosition: "center top",
     imageAlt: "Inspection sur le terrain avec une fiche de contrôle",
     title: "Préparation à la certification ISO",
     text: "Préparez votre entreprise à la certification ISO 9001, 14001 ou 45001.",
@@ -117,10 +118,10 @@ export default function Home() {
             <p>Des prestations concrètes pour vos outils, vos dossiers, votre organisation et vos équipes.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ image, imageAlt, title, text, items, links }) => (
+            {services.map(({ image, imageAlt, imagePosition, title, text, items, links }) => (
               <article className={styles.serviceCard} key={title}>
                 <div className={styles.serviceImage}>
-                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" />
+                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: imagePosition }} />
                 </div>
                 <div className={styles.serviceBody}>
                   <h3>{title}</h3>
