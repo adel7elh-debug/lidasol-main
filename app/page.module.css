@@ -173,28 +173,28 @@
 
 .references {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   align-items: center;
-  gap: 32px;
-  padding-block: 36px;
+  gap: 40px;
+  padding-block: 52px;
 }
 
-.references > p {
+.referenceIntro h2 span {
+  color: var(--home-blue);
+}
+
+.referenceIntro p {
+  margin-top: 18px;
   color: var(--home-muted);
-  font-size: .875rem;
-  line-height: 1.5;
-}
-
-.references strong {
-  color: var(--home-navy);
-  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .referenceGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  gap: 18px 24px;
+  align-items: stretch;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -203,8 +203,23 @@
 .referenceGrid li {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 8px;
   min-width: 0;
-  height: 76px;
+  min-height: 144px;
+  padding: 14px 10px;
+  background: #f7f9fc;
+  border: 1px solid #e0e7f0;
+  border-radius: 10px;
+}
+
+.referenceGrid li > span {
+  max-width: 100%;
+  color: var(--home-navy);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .references img {
@@ -441,25 +456,40 @@
 }
 
 .contact {
-  background: linear-gradient(100deg, #f4f7fb, white 72%);
-  padding-block: 64px;
+  background: #f4f7fb;
+  padding-block: 48px;
 }
 
 .contactLayout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 48px;
+  padding: 42px 46px;
+  color: white;
+  background: var(--home-navy);
+  border-radius: 16px;
 }
 
 .contactLayout > div:first-child {
-  max-width: 700px;
+  min-width: 0;
+}
+
+.contact .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold-light);
+}
+
+.contact h2 span {
+  color: var(--gold-light);
 }
 
 .contactLayout p:not(.eyebrow) {
   margin-top: 16px;
   max-width: 530px;
-  color: var(--home-muted);
+  color: #c7d6e8;
   line-height: 1.7;
   font-size: 1rem;
 }
@@ -467,19 +497,53 @@
 .contactActions {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  color: var(--home-navy);
+  background: white;
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
 }
 
 .contactActions .button {
   width: 100%;
+  padding: 12px 18px;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .contactActions .whatsapp {
-  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
   color: #235d48;
-  font-size: .875rem;
+  border: 1px solid #cfe2d8;
+  border-radius: 6px;
+  font-size: .9375rem;
+}
+
+.contactActions .whatsapp:hover {
+  background: #f0f8f3;
+}
+
+.phoneLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--home-navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.phoneLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -500,6 +564,15 @@
 }
 
 @media (max-width: 1100px) {
+  .references {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .referenceIntro p {
+    max-width: 560px;
+  }
+
   .heroLayout {
     gap: 28px;
   }
@@ -560,19 +633,9 @@
 
   .contactLayout {
     align-items: start;
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .contactActions {
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-  }
-
-  .contactActions .button {
-    width: auto;
+    padding: 32px;
   }
 }
 
@@ -614,15 +677,8 @@
 
   .references {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .references > p br {
-    display: none;
-  }
-
-  .references > p strong::before {
-    content: " ";
+    gap: 24px;
+    padding-block: 40px;
   }
 
   .referenceGrid {
@@ -631,7 +687,8 @@
   }
 
   .referenceGrid li {
-    height: 64px;
+    min-height: 124px;
+    padding: 12px 8px;
   }
 
   .references img {
@@ -641,6 +698,14 @@
 
   .logoWide img {
     width: 160px;
+  }
+
+  .contactLayout {
+    padding: 28px 22px;
+  }
+
+  .contactActions {
+    padding: 18px;
   }
 
   .services,

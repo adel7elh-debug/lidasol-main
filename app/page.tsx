@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ClipboardCheck, MessageCircle, UsersRound } from "lucide-react";
+import { ClipboardCheck, MessageCircle, PhoneCall, UsersRound } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
-import { whatsappMessages } from "@/app/_lib/site";
+import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
 
 const description = "LIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
@@ -159,13 +159,14 @@ export default function Home() {
       <section className={styles.contact} aria-labelledby="contact-title">
         <div className={`container ${styles.contactLayout}`}>
           <div>
-            <p className={styles.eyebrow}>Parlons de votre projet</p>
-            <h2 id="contact-title">La prochaine étape<br />commence par un échange.</h2>
-            <p>Présentez-nous votre besoin. Nous vous aidons à définir les premières actions.</p>
+            <p className={styles.eyebrow}><ClipboardCheck aria-hidden="true" size={19} /> Diagnostic gratuit</p>
+            <h2 id="contact-title">Faisons le point<br /><span>sur votre entreprise.</span></h2>
+            <p>Un projet à lancer ou une difficulté à résoudre ? Décrivez votre situation pour identifier vos priorités et cadrer les premières actions avec LIDA.</p>
           </div>
           <div className={styles.contactActions}>
-            <Link className={`button button-blue ${styles.button}`} href={contactHref}>Parler de mon projet</Link>
+            <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon diagnostic gratuit</Link>
             <WhatsAppButton message={whatsappMessages.general} label="Échanger sur WhatsApp" className={styles.whatsapp} />
+            <a className={styles.phoneLink} href={`tel:${PHONE_LINK}`}><PhoneCall aria-hidden="true" size={17} />{PHONE_DISPLAY}</a>
           </div>
         </div>
       </section>
