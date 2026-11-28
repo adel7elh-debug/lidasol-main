@@ -31,7 +31,7 @@
 
 .hero {
   position: relative;
-  padding-top: 54px;
+  padding-block: 54px;
   background: linear-gradient(110deg, #edf3f9 0%, #f8fafc 58%, #e5eef8 100%);
   border-bottom: 1px solid #e1e8f1;
 }
@@ -152,14 +152,17 @@
   color: #edc779;
 }
 
+.clientSection {
+  background: white;
+  border-bottom: 1px solid #d9e2ed;
+}
+
 .references {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
   align-items: center;
   gap: 32px;
-  margin-top: 38px;
-  padding-block: 20px;
-  border-top: 1px solid #d9e2ed;
+  padding-block: 36px;
 }
 
 .references > p {
@@ -609,7 +612,7 @@
 
 @media (max-width: 800px) {
   .hero {
-    padding-top: 32px;
+    padding-block: 32px;
   }
 
   .heroLayout {
@@ -708,7 +711,6 @@
   .references {
     grid-template-columns: 1fr;
     gap: 16px;
-    margin-top: 26px;
   }
 
   .references > p br {

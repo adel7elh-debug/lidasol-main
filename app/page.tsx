@@ -88,7 +88,6 @@ export default function Home() {
             <figcaption><MapPin aria-hidden="true" size={16} /> Marrakech · Accompagnement au Maroc</figcaption>
           </figure>
         </div>
-        <HomeClientReferences />
       </section>
 
       <section className={styles.services} id="expertises" aria-labelledby="services-title">
@@ -150,6 +149,10 @@ export default function Home() {
             <p className={styles.panelFooter}><Check aria-hidden="true" size={16} /> Un point de suivi pour chaque dossier.</p>
           </div>
         </div>
+      </section>
+
+      <section className={styles.clientSection} aria-label="Références clients">
+        <HomeClientReferences />
       </section>
 
       <section className={styles.contact} aria-labelledby="contact-title">
