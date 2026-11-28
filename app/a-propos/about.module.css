@@ -1,0 +1,187 @@
+.about :global(.page-hero) {
+  padding: 28px 0 48px;
+}
+
+.about :global(.breadcrumbs) {
+  margin-bottom: 28px;
+}
+
+.about :global(.page-hero-layout) {
+  gap: 48px;
+}
+
+.about :global(.page-hero h1) {
+  font-size: clamp(2.25rem, 4vw, 3.3rem);
+  line-height: 1.08;
+}
+
+.about :global(.hero-lead) {
+  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.about :global(.hero-actions) {
+  margin-top: 24px;
+}
+
+.about :global(.page-hero-image) {
+  min-height: 300px;
+}
+
+.presentation {
+  padding-block: 56px;
+  color: var(--ink);
+  background: white;
+}
+
+.presentationLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.identity img {
+  flex-shrink: 0;
+  width: 100px;
+  height: 143px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.identity :global(.eyebrow),
+.approach > :global(.eyebrow) {
+  margin-bottom: 12px;
+}
+
+.profile h2,
+.approach h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.profile > p,
+.principles p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: .9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.approach {
+  padding-left: 40px;
+  border-left: 1px solid var(--line);
+}
+
+.principles {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principles li {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+
+.principles svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--blue);
+}
+
+.principles h3 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.about :global(.cta-section) {
+  padding-block: 44px;
+}
+
+.about :global(.cta-layout h2) {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.about :global(.cta-layout p:not(.eyebrow)) {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+@media (max-width: 930px) {
+  .about :global(.page-hero-layout) {
+    gap: 28px;
+  }
+
+  .about :global(.page-hero-image) {
+    min-height: 220px;
+  }
+
+  .presentationLayout {
+    gap: 32px;
+  }
+
+  .identity {
+    gap: 16px;
+  }
+
+  .approach {
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about :global(.page-hero) {
+    padding-bottom: 32px;
+  }
+
+  .about :global(.page-hero h1) {
+    font-size: 2.25rem;
+  }
+
+  .presentation {
+    padding-block: 36px;
+  }
+
+  .presentationLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .identity img {
+    width: 80px;
+    height: 114px;
+  }
+
+  .approach {
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

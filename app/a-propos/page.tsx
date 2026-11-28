@@ -1,35 +1,71 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Check } from "lucide-react";
 import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
-import { SiteConsultant } from "@/app/_components/SiteConsultant";
 import { whatsappMessages } from "@/app/_lib/site";
+import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "À propos de LIDA Solutions & Consulting",
-  description: "Un cabinet de conseil proche du terrain et orienté résultats pour les entreprises marocaines.",
+  description: "LIDA accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation.",
   alternates: { canonical: "/a-propos" },
   openGraph: { title: "À propos de LIDA Solutions & Consulting", description: "Un cabinet de conseil proche du terrain et orienté résultats.", url: "/a-propos", images: [{ url: "/photos/pages/a-propos.webp", alt: "À propos de LIDA Solutions & Consulting" }] },
 };
 
-const values = [
-  { title: "Clarté", text: "Rendre les enjeux compréhensibles avant de recommander une solution. Un dirigeant doit pouvoir comprendre pourquoi une action est prioritaire, pas seulement qu'elle l'est." },
-  { title: "Proximité", text: "Construire avec les dirigeants et les équipes, au plus près du terrain — pas depuis un rapport rédigé à distance du fonctionnement réel de l'entreprise." },
-  { title: "Utilité", text: "Produire des outils et des décisions qui améliorent réellement le travail quotidien, pas des livrables destinés à rester classés." },
-  { title: "Progression", text: "Mesurer, apprendre et renforcer ce qui fonctionne dans la durée — une organisation se construit par itérations, pas en une seule intervention." },
+const principles = [
+  { title: "Comprendre", text: "Identifier vos priorités et les difficultés du terrain." },
+  { title: "Mettre en place", text: "Construire les outils et les méthodes adaptés à votre activité." },
+  { title: "Transmettre", text: "Accompagner vos équipes pour une utilisation au quotidien." },
 ];
 
 export default function AboutPage() {
   return (
-    <main>
-      <PageHero eyebrow="À propos" title="Un cabinet de conseil proche du terrain et orienté résultats" description="LIDA Solutions & Consulting accompagne les entreprises marocaines pour structurer leur organisation, digitaliser leurs pratiques, sécuriser leurs obligations comptables, fiscales et juridiques, préparer leurs certifications ISO et développer les compétences de leurs équipes." image="/photos/pages/a-propos.webp" imageAlt="Équipe d’entreprise travaillant avec LIDA Solutions & Consulting" breadcrumbs={[{ label: "À propos", href: "/a-propos" }]} primaryLabel="Découvrir notre méthode" primaryHref="/a-propos/methodologie" whatsappMessage={whatsappMessages.general} />
+    <main className={styles.about}>
+      <PageHero
+        eyebrow="À propos de LIDA"
+        title="Du conseil à l’action, avec vos équipes."
+        description="LIDA Solutions & Consulting accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation."
+        image="/photos/pages/a-propos.webp"
+        imageAlt="Équipe d’entreprise au travail"
+        breadcrumbs={[{ label: "À propos", href: "/a-propos" }]}
+        primaryLabel="Découvrir notre méthode"
+        primaryHref="/a-propos/methodologie"
+        whatsappMessage={whatsappMessages.general}
+        showWhatsApp={false}
+      />
 
-      <section className="section"><div className="container two-column-sections about-pillars"><article><p className="eyebrow eyebrow-dark"><span /> Vision</p><h2>Des entreprises mieux structurées, capables de progresser avec autonomie</h2><p>LIDA défend une approche où les méthodes, les normes et les outils numériques restent au service du travail réel et des décisions — jamais l’inverse. Une organisation n’a pas besoin de plus de procédures ; elle a besoin des bonnes procédures, appliquées par les bonnes personnes, au bon moment.</p></article><article><p className="eyebrow eyebrow-dark"><span /> Mission</p><h2>Transformer les enjeux de votre entreprise en systèmes simples et applicables</h2><p>Diagnostic, feuille de route, déploiement, formation et mesure : chaque intervention vise une amélioration visible, mesurable et durable — pas un rapport de recommandations qui reste sans suite une fois la mission terminée.</p></article></div></section>
+      <section className={styles.presentation} aria-label="Votre consultant et notre approche">
+        <div className={`container ${styles.presentationLayout}`}>
+          <article className={styles.profile}>
+            <div className={styles.identity}>
+              <Image src="/photos/pages/adel-el-haddioui.webp" alt="Adel El Haddioui" width={100} height={143} sizes="100px" />
+              <div>
+                <p className="eyebrow eyebrow-dark">Votre consultant</p>
+                <h2>Adel El Haddioui</h2>
+              </div>
+            </div>
+            <p>Adel El Haddioui intervient en gestion, finance et formation pour relier vos besoins aux actions à mettre en place.</p>
+            <Link href="/a-propos/adel-el-haddioui" className={styles.profileLink}>En savoir plus sur votre consultant</Link>
+          </article>
 
-      <section className="section light-section"><div className="container"><div className="section-heading split-heading"><div><p className="eyebrow eyebrow-dark"><span /> Nos valeurs</p><h2>Une exigence professionnelle sans complexité inutile</h2></div><p>Clarté, proximité, utilité et progression guident la façon dont chaque intervention est cadrée et conduite.</p></div><div className="value-card-grid">{values.map((value, index) => <article key={value.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{value.title}</h3><p>{value.text}</p></article>)}</div></div></section>
+          <div className={styles.approach}>
+            <p className="eyebrow eyebrow-dark">Notre engagement</p>
+            <h2>Une approche simple et concrète.</h2>
+            <ul className={styles.principles}>
+              {principles.map(({ title, text }) => (
+                <li key={title}>
+                  <Check size={19} aria-hidden="true" />
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
-      <SiteConsultant />
-
-      <CTASection title="Construisons une intervention adaptée à votre réalité" text="Présentez votre besoin et vos priorités lors d'un premier échange. Aucune proposition standardisée : le périmètre de la mission est défini à partir de votre contexte, pas d'un catalogue de prestations figées." primaryLabel="Contacter LIDA" primaryHref="/contact" whatsappMessage={whatsappMessages.general} />
+      <CTASection title="Parlons de votre entreprise." text="Un premier échange pour identifier vos priorités." primaryLabel="Diagnostic 180° offert" primaryHref="/contact#diagnostic-form" whatsappMessage={whatsappMessages.diagnostic} />
     </main>
   );
 }
