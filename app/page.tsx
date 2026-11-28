@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ClipboardCheck, Laptop2 } from "lucide-react";
+import { ClipboardCheck, MessageCircle, UsersRound } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { whatsappMessages } from "@/app/_lib/site";
@@ -59,10 +59,22 @@ const services = [
   },
 ];
 
-const commercialExample = [
-  { document: "Devis D-024", status: "À valider", action: "Relancer le client" },
-  { document: "Commande C-018", status: "Confirmée", action: "Préparer la livraison" },
-  { document: "Facture F-012", status: "À régler", action: "Suivre l’échéance" },
+const approachSteps = [
+  {
+    icon: MessageCircle,
+    title: "Un échange pour comprendre",
+    text: "Nous identifions votre besoin et vos priorités.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Un plan d’action adapté",
+    text: "Vous connaissez les actions, les livrables et les étapes.",
+  },
+  {
+    icon: UsersRound,
+    title: "Une mise en place accompagnée",
+    text: "Nous déployons la solution avec votre équipe.",
+  },
 ];
 
 const contactHref = "/contact#diagnostic-form";
@@ -119,34 +131,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.example} aria-labelledby="example-title">
-        <div className={`container ${styles.exampleLayout}`}>
-          <div className={styles.exampleCopy}>
-            <p className={styles.eyebrow}>Exemple de mission</p>
-            <h2 id="example-title">Du devis à la facture,<br /><span>retrouvez le fil.</span></h2>
-            <p>Vos informations sont réparties entre plusieurs fichiers ? Nous définissons un circuit commun pour suivre chaque dossier et sa prochaine action.</p>
-            <ul className={styles.deliverables}>
-              {["Cartographie des étapes", "Cahier des besoins", "Scénarios de test"].map(item => <li key={item}><Check aria-hidden="true" size={16} />{item}</li>)}
-            </ul>
-            <Link className={styles.secondaryLink} href="/realisations">Voir les exemples de missions</Link>
+      <section className={styles.approach} id="accompagnement" aria-labelledby="approach-title">
+        <div className={`container ${styles.approachLayout}`}>
+          <div className={styles.approachPhoto}>
+            <Image src="/photos/pages/consultant.webp" alt="Équipe échangeant autour d’un ordinateur pendant une séance de travail" fill sizes="(max-width: 800px) 100vw, 42vw" />
           </div>
-          <div className={styles.examplePanel}>
-            <div className={styles.panelHeading}>
-              <div><span className={styles.panelIcon}><Laptop2 aria-hidden="true" size={20} /></span><h3>Suivi commercial</h3></div>
-              <span>Exemple illustratif</span>
-            </div>
-            <div className={styles.exampleTableWrap}>
-              <table className={styles.exampleTable}>
-                <caption className={styles.srOnly}>Exemple de centralisation de trois dossiers commerciaux et de leur prochaine action</caption>
-                <thead><tr><th scope="col">Dossier</th><th scope="col">État</th><th scope="col">Prochaine action</th></tr></thead>
-                <tbody>
-                  {commercialExample.map(({ document, status, action }) => (
-                    <tr key={document}><th scope="row">{document}</th><td><span className={styles.documentStatus}>{status}</span></td><td>{action}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className={styles.panelFooter}><Check aria-hidden="true" size={16} /> Un point de suivi pour chaque dossier.</p>
+          <div className={styles.approachCopy}>
+            <p className={styles.eyebrow}>Comment nous travaillons</p>
+            <h2 id="approach-title">Votre projet, accompagné<br /><span>à chaque étape.</span></h2>
+            <ul className={styles.approachSteps}>
+              {approachSteps.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <span className={styles.approachIcon}><Icon aria-hidden="true" size={21} strokeWidth={1.6} /></span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
+            <Link className={styles.secondaryLink} href="/a-propos/methodologie">Découvrir notre méthode</Link>
           </div>
         </div>
       </section>
