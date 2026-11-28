@@ -32,8 +32,8 @@
 .hero {
   position: relative;
   padding-block: 54px;
-  background: #4169e1;
-  border-bottom: 1px solid #4169e1;
+  background: var(--home-navy);
+  border-bottom: 1px solid var(--home-navy);
 }
 
 .hero .eyebrow {
