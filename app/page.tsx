@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    image: "/photos/services/digitalisation.webp",
-    imageAlt: "Équipe travaillant sur des outils numériques en entreprise",
+    image: "/photos/services/digitalisation-automatisation-connectee.webp",
+    imageAlt: "Outils numériques connectés et automatisation de la gestion d’entreprise",
     title: "Digitalisation & automatisation",
     text: "Des outils connectés pour simplifier vos ventes, votre stock et vos tâches répétitives.",
     example: "Un tableau de bord actualisé automatiquement.",
