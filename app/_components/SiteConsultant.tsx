@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const consultantHighlights = [
+export const consultantHighlights = [
   "Manager et Responsable de Site au sein d’une entreprise européenne",
   "Directeur Administratif et Financier (DAF)",
   "Formateur professionnel à l’OFPPT et à l’IIPM",

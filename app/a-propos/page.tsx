@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
+import { consultantHighlights } from "@/app/_components/SiteConsultant";
 import { whatsappMessages } from "@/app/_lib/site";
 import styles from "./about.module.css";
 
@@ -46,7 +47,12 @@ export default function AboutPage() {
                 <h2>Adel El Haddioui</h2>
               </div>
             </div>
-            <p>Adel El Haddioui intervient en gestion, finance et formation pour relier vos besoins aux actions à mettre en place.</p>
+            <p>Professionnel de la comptabilité, de la finance, de la gestion administrative et du management, disposant de <strong>plus de 10 ans d’expérience</strong> dans la formation professionnelle.</p>
+            <ul className={styles.profileHighlights}>
+              {consultantHighlights.map((highlight) => (
+                <li key={highlight}><Check size={18} aria-hidden="true" /><span>{highlight}</span></li>
+              ))}
+            </ul>
             <Link href="/a-propos/adel-el-haddioui" className={styles.profileLink}>En savoir plus sur votre consultant</Link>
           </article>
 
