@@ -6,14 +6,6 @@ export const WHATSAPP_NUMBER = "212663667848";
 export const CONTACT_EMAIL = "contact@lidasol.com";
 export const LOCATION = "Marrakech, Maroc";
 
-export const SERVICE_NAVIGATION = [
-  { title: "Organisation & pilotage", href: "/gestion-organisation" },
-  { title: "Gestion administrative & comptable", href: "/conseil-accompagnement" },
-  { title: "Digitalisation & automatisation", href: "/digitalisation" },
-  { title: "Accompagnement ISO", href: "/iso" },
-  { title: "Formations professionnelles", href: "/formation" },
-] as const;
-
 export const whatsappMessages = {
   general: `Bonjour LIDA Solutions & Consulting,
 

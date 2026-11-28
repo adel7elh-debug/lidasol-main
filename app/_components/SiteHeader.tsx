@@ -4,9 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SERVICE_NAVIGATION } from "@/app/_lib/site";
 
-const serviceLinks = SERVICE_NAVIGATION.map(({ title, href }) => [title, href] as const);
+const serviceLinks = [
+  ["Digitalisation & automatisation", "/digitalisation"],
+  ["Conseil & accompagnement", "/conseil-accompagnement"],
+  ["Pilotage & organisation", "/gestion-organisation"],
+  ["Accompagnement ISO", "/iso"],
+  ["Formations professionnelles", "/formation"],
+] as const;
 
 const aboutLinks = [
   ["À propos de LIDA", "/a-propos"],
