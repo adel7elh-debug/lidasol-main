@@ -5,6 +5,7 @@ export const clientReferences: ReadonlyArray<{ name: string; logo: string; wide?
   { name: "DÉFINIT", logo: "/references/definit.svg", wide: true },
   { name: "Project Solutions", logo: "/references/project-solutions.png", wide: true },
   { name: "MM Luxury Events", logo: "/references/mm-luxury-events.png" },
+  { name: "MOUHINN Service", logo: "/references/mouhinn-service.jpeg" },
   { name: "Dalal Luxury Car", logo: "/references/dalal-luxury-car.png" },
   { name: "Easywave", logo: "/references/easywave.png" },
   { name: "Electropro Services", logo: "/references/electropro-services.png" },
