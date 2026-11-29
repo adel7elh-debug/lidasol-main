@@ -5,6 +5,7 @@ export const PHONE_LINK = "+212663667848";
 export const WHATSAPP_NUMBER = "212663667848";
 export const CONTACT_EMAIL = "contact@lidasol.com";
 export const LOCATION = "Marrakech, Maroc";
+export const SHOW_REALISATIONS = false;
 
 export const SERVICE_CATEGORIES = [
   { title: "Digitalisation & automatisation", href: "/digitalisation" },

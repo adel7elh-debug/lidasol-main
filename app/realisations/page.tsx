@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
-import { whatsappMessages } from "@/app/_lib/site";
+import { SHOW_REALISATIONS, whatsappMessages } from "@/app/_lib/site";
 
 export const metadata: Metadata = {
   title: "Exemples de missions pour les PME",
   description: "Exemples représentatifs de missions LIDA en organisation, digitalisation, pilotage et ISO, sans client ni résultat inventé.",
   alternates: { canonical: "/realisations" },
+  robots: { index: SHOW_REALISATIONS, follow: true },
   openGraph: {
     title: "Exemples de missions LIDA",
     description: "Des situations représentatives avec problème, intervention, livrables et résultat attendu.",
@@ -56,6 +58,8 @@ const missionExamples = [
 ];
 
 export default function MissionExamplesPage() {
+  if (!SHOW_REALISATIONS) redirect("/");
+
   return (
     <main>
       <PageHero
