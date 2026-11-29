@@ -12,8 +12,7 @@ export function HomeClientReferences() {
       <ul className={styles.referenceGrid} aria-label="Entreprises accompagnées par LIDA">
         {clientReferences.map(({ name, logo, wide }) => (
           <li key={logo} className={wide ? styles.logoWide : undefined}>
-            <Image src={logo} alt="" width={wide ? 190 : 150} height={72} sizes="(max-width: 700px) 140px, 190px" />
-            <span>{name}</span>
+            <Image src={logo} alt={name} width={wide ? 190 : 150} height={72} sizes="(max-width: 700px) 140px, 190px" />
           </li>
         ))}
       </ul>
