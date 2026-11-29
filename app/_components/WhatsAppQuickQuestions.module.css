@@ -52,55 +52,97 @@
   cursor: pointer;
 }
 
-.questions {
-  padding: 6px 18px;
+.conversation {
+  display: grid;
+  gap: 12px;
+  padding: 18px 18px 8px;
 }
 
-.questions details {
-  border-bottom: 1px solid var(--line);
+.userMessage,
+.answerMessage {
+  padding: 12px 14px;
+  border-radius: 12px;
 }
 
-.questions details:last-child {
-  border-bottom: 0;
+.userMessage {
+  margin-left: 26px;
+  color: white;
+  background: var(--navy);
+  border-bottom-right-radius: 3px;
 }
 
-.questions summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 52px;
-  padding-block: 14px;
-  font-size: .9375rem;
+.answerMessage {
+  margin-right: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom-left-radius: 3px;
+}
+
+.userMessage > span,
+.answerMessage > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: .8125rem;
   font-weight: 700;
+}
+
+.userMessage p,
+.answerMessage p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.typing {
+  color: var(--blue);
+}
+
+.screenReaderOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.questions {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.prompt {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.questions button {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  color: var(--blue);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: .9375rem;
+  font-weight: 600;
   line-height: 1.45;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
 }
 
-.questions summary::-webkit-details-marker {
-  display: none;
+.questions button:hover:not(:disabled),
+.questions button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--blue);
 }
 
-.questions summary svg {
-  flex-shrink: 0;
-  color: var(--blue);
-}
-
-.questions details[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.questions details[open] summary {
-  color: var(--blue);
-}
-
-.questions details > p {
-  margin: 0;
-  padding-bottom: 16px;
+.questions button:disabled {
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.6;
+  cursor: default;
 }
 
 .footer {

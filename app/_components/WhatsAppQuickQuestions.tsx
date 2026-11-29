@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, MessageCircle, X } from "lucide-react";
+import { MessageCircle, X } from "lucide-react";
 import { createWhatsAppUrl, whatsappMessages } from "@/app/_lib/site";
 import styles from "./WhatsAppQuickQuestions.module.css";
 
@@ -35,6 +35,8 @@ const questions = [
 export function WhatsAppQuickQuestions() {
   const [open, setOpen] = useState(false);
   const [selectedQuestion, setSelectedQuestion] = useState("");
+  const [typedAnswer, setTypedAnswer] = useState("");
+  const [typing, setTyping] = useState(false);
   const widgetRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -43,6 +45,40 @@ export function WhatsAppQuickQuestions() {
     setOpen(false);
     triggerRef.current?.focus();
   }
+
+  function askQuestion(question: string) {
+    setSelectedQuestion(question);
+    setTypedAnswer("");
+    setTyping(true);
+    panelRef.current?.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  useEffect(() => {
+    if (!selectedQuestion) return;
+    const answer = questions.find((item) => item.question === selectedQuestion)?.answer;
+    if (!answer) return;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    let position = 0;
+    const delay = setTimeout(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setTypedAnswer(answer);
+        setTyping(false);
+        return;
+      }
+      interval = setInterval(() => {
+        position = Math.min(position + 2, answer.length);
+        setTypedAnswer(answer.slice(0, position));
+        if (position === answer.length) {
+          clearInterval(interval);
+          setTyping(false);
+        }
+      }, 22);
+    }, 450);
+    return () => {
+      clearTimeout(delay);
+      clearInterval(interval);
+    };
+  }, [selectedQuestion]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,12 +115,20 @@ export function WhatsAppQuickQuestions() {
             <div><h2 id="whatsapp-questions-title">Questions rapides</h2><p>Une réponse avant de nous écrire.</p></div>
             <button type="button" onClick={closePanel} aria-label="Fermer les questions" className={styles.close}><X size={21} aria-hidden="true" /></button>
           </div>
+          {selectedQuestion ? (
+            <div className={styles.conversation}>
+              <div className={styles.userMessage}><span>Vous</span><p>{selectedQuestion}</p></div>
+              <div className={styles.answerMessage}>
+                <span>LIDA</span>
+                <p aria-hidden="true">{typedAnswer || <span className={styles.typing}>…</span>}{typing && typedAnswer ? <span className={styles.typing}> ▍</span> : null}</p>
+                <p className={styles.screenReaderOnly} role="status" aria-live="polite">{typing ? "LIDA prépare la réponse." : typedAnswer}</p>
+              </div>
+            </div>
+          ) : null}
           <div className={styles.questions}>
-            {questions.map(({ question, answer }) => (
-              <details key={question}>
-                <summary onClick={() => setSelectedQuestion(question)}>{question}<ChevronDown size={17} aria-hidden="true" /></summary>
-                <p>{answer}</p>
-              </details>
+            <p className={styles.prompt}>{selectedQuestion ? "Une autre question ?" : "Choisissez votre question :"}</p>
+            {questions.map(({ question }) => (
+              <button type="button" key={question} disabled={typing || selectedQuestion === question} aria-pressed={selectedQuestion === question} onClick={() => askQuestion(question)}>{question}</button>
             ))}
           </div>
           <div className={styles.footer}>
