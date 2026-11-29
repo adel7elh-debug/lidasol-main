@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { createWhatsAppUrl, whatsappMessages } from "@/app/_lib/site";
+import { WhatsAppQuickQuestions } from "@/app/_components/WhatsAppQuickQuestions";
 
 export function WhatsAppButton({ message = whatsappMessages.general, label = "WhatsApp", className = "" }: { message?: string; label?: string; className?: string }) {
   return (
@@ -10,9 +11,5 @@ export function WhatsAppButton({ message = whatsappMessages.general, label = "Wh
 }
 
 export function WhatsAppFloatingButton() {
-  return (
-    <a className="whatsapp-float" href={createWhatsAppUrl(whatsappMessages.general)} target="_blank" rel="noreferrer" aria-label="Contacter LIDA sur WhatsApp">
-      <MessageCircle aria-hidden="true" size={22} /><span>WhatsApp</span>
-    </a>
-  );
+  return <WhatsAppQuickQuestions />;
 }
