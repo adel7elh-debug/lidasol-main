@@ -3,6 +3,7 @@ import Image from "next/image";
 export const clientReferences: ReadonlyArray<{ name: string; logo: string; wide?: boolean }> = [
   { name: "OCP", logo: "/references/ocp-group.png", wide: true },
   { name: "DÉFINIT", logo: "/references/definit.svg", wide: true },
+  { name: "Project Solutions", logo: "/references/project-solutions.png", wide: true },
   { name: "Dalal Luxury Car", logo: "/references/dalal-luxury-car.png" },
   { name: "Easywave", logo: "/references/easywave.png" },
   { name: "Electropro Services", logo: "/references/electropro-services.png" },
