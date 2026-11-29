@@ -135,6 +135,20 @@
   background: #0e7445;
 }
 
+@media (min-height: 500px) {
+  .header {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+  }
+
+  .footer {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .panel {
     right: max(12px, env(safe-area-inset-right));
