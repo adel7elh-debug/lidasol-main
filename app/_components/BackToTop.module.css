@@ -1,0 +1,39 @@
+.button {
+  position: fixed;
+  z-index: 45;
+  right: 20px;
+  bottom: 84px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: white;
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(7, 26, 58, .2);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.button:hover {
+  color: var(--navy);
+  background: var(--gold-light);
+}
+
+@media (max-width: 640px) {
+  .button {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px);
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
