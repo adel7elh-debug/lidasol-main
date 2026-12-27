@@ -37,7 +37,7 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
     setErrors(nextErrors);
     if (values.website || Object.keys(nextErrors).length) return;
     const selected = options.find((option) => option.value === values.training)?.label ?? values.training;
-    const message = `Bonjour LIDA Solutions & Consulting,\n\nJe souhaite recevoir le programme et un devis pour une formation.\n\nNom : ${values.name}\nTéléphone : ${values.phone}\nWhatsApp : ${values.whatsapp}\nEmail : ${values.email || "Non renseigné"}\nVille : ${values.city || "Non renseignée"}\nEntreprise : ${values.company || "Non renseignée"}\nFonction : ${values.role || "Non renseignée"}\nFormation : ${selected}\nNiveau actuel : ${values.level || "Non renseigné"}\nMode souhaité : ${values.mode}\nNombre de participants : ${values.participants}\nMessage : ${values.message || "Aucun message complémentaire"}\n\nMerci de me contacter pour préciser le format et les modalités.`;
+    const message = `Bonjour NOVALIDA Conseil & Management,\n\nJe souhaite recevoir le programme et un devis pour une formation.\n\nNom : ${values.name}\nTéléphone : ${values.phone}\nWhatsApp : ${values.whatsapp}\nEmail : ${values.email || "Non renseigné"}\nVille : ${values.city || "Non renseignée"}\nEntreprise : ${values.company || "Non renseignée"}\nFonction : ${values.role || "Non renseignée"}\nFormation : ${selected}\nNiveau actuel : ${values.level || "Non renseigné"}\nMode souhaité : ${values.mode}\nNombre de participants : ${values.participants}\nMessage : ${values.message || "Aucun message complémentaire"}\n\nMerci de me contacter pour préciser le format et les modalités.`;
     window.location.assign(createWhatsAppUrl(message));
   }
 
@@ -59,7 +59,7 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
         <Field label="Nombre de participants"><input type="number" min="1" max="250" value={values.participants} onChange={(event) => update("participants", event.target.value)} /></Field>
         <Field label="Message / besoin particulier" wide><textarea rows={5} value={values.message} onChange={(event) => update("message", event.target.value)} /></Field>
       </div>
-      <label className="consent"><input type="checkbox" checked={values.consent} onChange={(event) => update("consent", event.target.checked)} required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "registration-consent-error" : undefined} /> <span>J’accepte que LIDA Solutions & Consulting me contacte concernant cette demande. <strong aria-hidden="true">*</strong></span></label>
+      <label className="consent"><input type="checkbox" checked={values.consent} onChange={(event) => update("consent", event.target.checked)} required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "registration-consent-error" : undefined} /> <span>J’accepte que NOVALIDA Conseil & Management me contacte concernant cette demande. <strong aria-hidden="true">*</strong></span></label>
       {errors.consent ? <p className="field-error" id="registration-consent-error">{errors.consent}</p> : null}
       <div className="form-submit"><button className="button button-whatsapp" type="submit">Préparer dans WhatsApp</button><small>Aucune donnée n’est envoyée par ce site. L’envoi a lieu uniquement si vous le confirmez ensuite dans WhatsApp.</small></div>
       {Object.keys(errors).length ? <p className="form-message error" role="alert">Vérifiez les champs signalés. Vos informations sont conservées.</p> : null}

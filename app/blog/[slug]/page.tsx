@@ -53,7 +53,7 @@ export default async function BlogArticlePage({ params }: Props) {
     image: absoluteUrl(post.image),
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
     author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg") } },
+    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/nv-icon.png") } },
   };
 
   return (

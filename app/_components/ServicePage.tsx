@@ -94,7 +94,7 @@ function NarrativeServicePage({ page, narrative, schema }: { page: ServicePageDa
         whatsappMessage={page.whatsappMessage}
       />
 
-      {premiumStory ? <PremiumMetrics eyebrow="Votre parcours LIDA" metrics={premiumStory.metrics} /> : null}
+      {premiumStory ? <PremiumMetrics eyebrow="Votre parcours NOVALIDA" metrics={premiumStory.metrics} /> : null}
 
       {narrative.notice ? <aside className="service-notice"><div className="container"><strong>{narrative.notice.title}</strong><p>{narrative.notice.text}</p></div></aside> : null}
 
@@ -125,7 +125,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
   const regulatedNotice = page.path.startsWith("conseil-accompagnement")
     ? "Certaines prestations sont réalisées en collaboration avec des professionnels habilités, selon la nature de la mission."
     : page.path.startsWith("accompagnement-iso") || page.path.includes("audit-interne-certification") || page.path.includes("diagnostic-organisationnel-iso")
-      ? "LIDA accompagne la préparation à la certification. La certification est délivrée par un organisme certificateur indépendant."
+      ? "NOVALIDA accompagne la préparation à la certification. La certification est délivrée par un organisme certificateur indépendant."
       : null;
   const schema = {
     "@context": "https://schema.org",
@@ -162,7 +162,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
         <section className="section service-fit-section"><div className="container service-fit-layout"><div><p className="eyebrow eyebrow-dark"><span /> Cette offre est utile si…</p><h2>Vous reconnaissez ces situations dans votre activité.</h2><div className="offer-signal-list">{page.problems.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></div>)}</div></div><OfferVisual visual={offer.visual} /></div></section>
 
-        <section className="section light-section service-scope-detail"><div className="container"><div className="section-heading split-heading"><div><p className="eyebrow eyebrow-dark"><span /> Périmètre</p><h2>Ce que LIDA analyse, construit et transmet.</h2></div><p>La proposition finale ajuste ce périmètre au diagnostic et distingue explicitement les responsabilités de LIDA, de l’entreprise et des professionnels habilités.</p></div><div className="scope-action-grid">{page.objectives.map((item, index) => <article key={item}><span>{String(index + 1).padStart(2, "0")}</span><ClipboardCheck aria-hidden="true" size={20} /><strong>{item}</strong></article>)}</div></div></section>
+        <section className="section light-section service-scope-detail"><div className="container"><div className="section-heading split-heading"><div><p className="eyebrow eyebrow-dark"><span /> Périmètre</p><h2>Ce que NOVALIDA analyse, construit et transmet.</h2></div><p>La proposition finale ajuste ce périmètre au diagnostic et distingue explicitement les responsabilités de NOVALIDA, de l’entreprise et des professionnels habilités.</p></div><div className="scope-action-grid">{page.objectives.map((item, index) => <article key={item}><span>{String(index + 1).padStart(2, "0")}</span><ClipboardCheck aria-hidden="true" size={20} /><strong>{item}</strong></article>)}</div></div></section>
 
         <section className="section deliverable-showcase"><div className="container deliverable-showcase__layout"><div><p className="eyebrow eyebrow-dark"><span /> Ce que vous recevez</p><h2>Des supports nommés, utilisables et transmis aux responsables.</h2><p>Chaque livrable est adapté aux outils retenus et au niveau de maturité constaté.</p></div><div className="deliverable-cards">{page.deliverables.map((item, index) => <article key={item}><PackageCheck aria-hidden="true" size={22} /><small>Livrable {String(index + 1).padStart(2, "0")}</small><strong>{item}</strong></article>)}</div></div></section>
 
@@ -176,7 +176,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
             <div className="practical-case-grid">
               <article><small>Situation</small><p>{page.practicalCase.situation}</p></article>
               <article><small>Problème</small><p>{page.practicalCase.problem}</p></article>
-              <article><small>Solution LIDA</small><p>{page.practicalCase.solution}</p></article>
+              <article><small>Solution NOVALIDA</small><p>{page.practicalCase.solution}</p></article>
               <article><small>Livrables</small><ul>{page.practicalCase.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></article>
               <article><small>Résultat attendu</small><p>{page.practicalCase.result}</p></article>
             </div>
@@ -260,7 +260,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
       <section className="section dark-section">
         <div className="container">
-          <div className="section-heading heading-light"><p className="eyebrow"><span /> Méthodologie LIDA</p><h2>Avancer par étapes, avec les équipes.</h2></div>
+          <div className="section-heading heading-light"><p className="eyebrow"><span /> Méthodologie NOVALIDA</p><h2>Avancer par étapes, avec les équipes.</h2></div>
           <ol className="process-grid">{page.steps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
         </div>
       </section>

@@ -9,10 +9,10 @@ import { whatsappMessages } from "@/app/_lib/site";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "À propos de LIDA Solutions & Consulting",
-  description: "LIDA accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation.",
+  title: "À propos de NOVALIDA Conseil & Management",
+  description: "NOVALIDA accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation.",
   alternates: { canonical: "/a-propos" },
-  openGraph: { title: "À propos de LIDA Solutions & Consulting", description: "Un cabinet de conseil proche du terrain et orienté résultats.", url: "/a-propos", images: [{ url: "/photos/pages/a-propos.webp", alt: "À propos de LIDA Solutions & Consulting" }] },
+  openGraph: { title: "À propos de NOVALIDA Conseil & Management", description: "Un cabinet de conseil proche du terrain et orienté résultats.", url: "/a-propos", images: [{ url: "/photos/pages/a-propos.webp", alt: "À propos de NOVALIDA Conseil & Management" }] },
 };
 
 const principles = [
@@ -25,9 +25,9 @@ export default function AboutPage() {
   return (
     <main className={styles.about}>
       <PageHero
-        eyebrow="À propos de LIDA"
+        eyebrow="À propos de NOVALIDA"
         title="Du conseil à l’action, avec vos équipes."
-        description="LIDA Solutions & Consulting accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation."
+        description="NOVALIDA Conseil & Management accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation."
         image="/photos/pages/a-propos.webp"
         imageAlt="Équipe d’entreprise au travail"
         breadcrumbs={[{ label: "À propos", href: "/a-propos" }]}
@@ -41,10 +41,10 @@ export default function AboutPage() {
         <div className={`container ${styles.presentationLayout}`}>
           <article className={styles.profile}>
             <div className={styles.identity}>
-              <Image src="/photos/pages/adel-el-haddioui.webp" alt="Adel El Haddioui" width={100} height={143} sizes="100px" />
+              <Image src="/photos/pages/adel-el-haddioui.webp" alt="Adil ELHADDIOUI" width={100} height={143} sizes="100px" />
               <div>
                 <p className="eyebrow eyebrow-dark">Votre consultant</p>
-                <h2>Adel El Haddioui</h2>
+                <h2>Adil ELHADDIOUI</h2>
               </div>
             </div>
             <p>Professionnel de la comptabilité, de la finance, de la gestion administrative et du management, disposant de <strong>plus de 10 ans d’expérience</strong> dans la formation professionnelle.</p>

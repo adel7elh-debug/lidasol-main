@@ -7,17 +7,17 @@ import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
 
-const description = "LIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
+const description = "NOVALIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
 
 export const metadata: Metadata = {
-  title: "Digitalisation, gestion, ISO et formation au Maroc",
+  title: "Conseil en gestion, digitalisation et formation au Maroc",
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "LIDA Solutions & Consulting",
+    title: "NOVALIDA Conseil & Management",
     description,
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "LIDA Solutions & Consulting" }],
+    images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
 };
 
@@ -87,19 +87,19 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`container ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Conseil aux TPE & PME · Maroc</p>
-            <h1 id="home-title">Une gestion claire.<br />Une entreprise<br /><span>qui avance.</span></h1>
-            <p className={styles.heroLead}>Organisation, digitalisation, certification ISO et formation. LIDA vous accompagne du diagnostic à la mise en place.</p>
+            <p className={styles.eyebrow}>NOVALIDA Conseil & Management · Marrakech</p>
+            <h1 id="home-title">Engagés à vos côtés,<br /><span>jusqu’au bout.</span></h1>
+            <p className={styles.heroLead}>Suivez vos marges, organisez le travail de vos équipes et automatisez les tâches répétitives. Nous accompagnons les TPE et PME au Maroc, du diagnostic à la mise en œuvre.</p>
             <div className={styles.heroActions}>
-              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Parler de mon projet</Link>
-              <a className={styles.secondaryLink} href="#expertises">Découvrir nos services</a>
+              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander un diagnostic</Link>
+              <Link className={styles.secondaryLink} href="/tarifs">Voir les prestations et tarifs</Link>
             </div>
           </div>
           <figure className={styles.heroVisual}>
             <div className={styles.heroPhoto}>
               <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
             </div>
-            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Diagnostic 180° offert</figcaption>
+            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Premier échange offert · 30 min</figcaption>
           </figure>
         </div>
       </section>
@@ -163,7 +163,7 @@ export default function Home() {
           <div>
             <p className={styles.eyebrow}><ClipboardCheck aria-hidden="true" size={19} /> Diagnostic 180° offert</p>
             <h2 id="contact-title">Faisons le point<br /><span>sur votre entreprise.</span></h2>
-            <p>Un projet à lancer ou une difficulté à résoudre ? Décrivez votre situation pour identifier vos priorités et cadrer les premières actions avec LIDA.</p>
+            <p>Un projet à lancer ou une difficulté à résoudre ? Décrivez votre situation pour identifier vos priorités et cadrer les premières actions avec NOVALIDA.</p>
           </div>
           <div className={styles.contactActions}>
             <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon Diagnostic 180° offert</Link>

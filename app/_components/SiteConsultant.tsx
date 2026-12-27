@@ -18,7 +18,7 @@ export function SiteConsultant() {
         <div className="site-consultant__image">
           <Image
             src="/photos/pages/adel-el-haddioui.webp"
-            alt="Portrait professionnel d’Adel El Haddioui"
+            alt="Portrait professionnel d’Adil ELHADDIOUI"
             width={1079}
             height={1538}
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 930px) min(520px, calc(100vw - 48px)), 44vw"
@@ -27,7 +27,7 @@ export function SiteConsultant() {
 
         <div className="site-consultant__content">
           <p className="eyebrow eyebrow-dark"><span /> Votre consultant</p>
-          <h2 id="site-consultant-title">Adel El Haddioui</h2>
+          <h2 id="site-consultant-title">Adil ELHADDIOUI</h2>
           <p>Professionnel de la comptabilité, de la finance, de la gestion administrative et du management, disposant de <strong>plus de 10 ans d’expérience</strong> dans la formation professionnelle.</p>
           <ul className="site-consultant__highlights">
             {consultantHighlights.map((highlight) => <li key={highlight}>{highlight}</li>)}

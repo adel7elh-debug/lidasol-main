@@ -15,17 +15,17 @@ import { CTASection } from "@/app/_components/CTASection";
 import { whatsappMessages } from "@/app/_lib/site";
 
 export const metadata: Metadata = {
-  title: "Méthodologie d’accompagnement LIDA",
+  title: "Méthodologie d’accompagnement NOVALIDA",
   description:
-    "La méthode LIDA : cadrage, diagnostic, feuille de route, déploiement avec les équipes et mesure des résultats.",
+    "La méthode NOVALIDA : cadrage, diagnostic, feuille de route, déploiement avec les équipes et mesure des résultats.",
   alternates: { canonical: "/a-propos/methodologie" },
   openGraph: {
-    title: "La méthodologie LIDA",
+    title: "La méthodologie NOVALIDA",
     description:
       "Cadrer, diagnostiquer, prioriser, déployer et mesurer avec les équipes.",
     url: "/a-propos/methodologie",
     images: [
-      { url: "/photos/pages/methodologie.webp", alt: "Méthodologie LIDA" },
+      { url: "/photos/pages/methodologie.webp", alt: "Méthodologie NOVALIDA" },
     ],
   },
 };
@@ -96,7 +96,7 @@ export default function MethodPage() {
 
           <ol
             className="methodology-step-grid"
-            aria-label="Les six étapes de la méthodologie LIDA"
+            aria-label="Les six étapes de la méthodologie NOVALIDA"
           >
             {steps.map((step, index) => {
               const Icon = step.icon;

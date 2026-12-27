@@ -6,9 +6,9 @@ import { whatsappMessages } from "@/app/_lib/site";
 
 export const metadata: Metadata = {
   title: "Demande de programme et devis de formation",
-  description: "Préparez votre demande de programme et de devis pour une formation LIDA en présentiel, à distance ou en intra-entreprise.",
+  description: "Préparez votre demande de programme et de devis pour une formation NOVALIDA en présentiel, à distance ou en intra-entreprise.",
   alternates: { canonical: "/formation/inscription" },
-  openGraph: { title: "Programme et devis de formation LIDA", description: "Préparez votre demande de formation professionnelle avec LIDA.", url: "/formation/inscription", images: [{ url: "/photos/pages/inscription.webp", alt: "Demande de programme de formation LIDA" }] },
+  openGraph: { title: "Programme et devis de formation NOVALIDA", description: "Préparez votre demande de formation professionnelle avec NOVALIDA.", url: "/formation/inscription", images: [{ url: "/photos/pages/inscription.webp", alt: "Demande de programme de formation NOVALIDA" }] },
 };
 
 type Props = { searchParams: Promise<{ formation?: string }> };

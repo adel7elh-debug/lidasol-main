@@ -9,9 +9,9 @@ import { SERVICE_CATEGORIES, SHOW_REALISATIONS } from "@/app/_lib/site";
 const serviceLinks = SERVICE_CATEGORIES.map(({ title, href }) => [title, href] as const);
 
 const aboutLinks = [
-  ["À propos de LIDA", "/a-propos"],
+  ["À propos de NOVALIDA", "/a-propos"],
   ["Notre méthodologie", "/a-propos/methodologie"],
-  ["Adel El Haddioui", "/a-propos/adel-el-haddioui"],
+  ["Adil ELHADDIOUI", "/a-propos/adel-el-haddioui"],
 ] as const;
 
 type DropdownName = "Services";
@@ -138,13 +138,13 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="LIDA Solutions & Consulting — Accueil">
+        <Link className="brand" href="/" aria-label="NOVALIDA Conseil & Management — Accueil">
           <Image
             className="brand-logo"
-            src="/logo-lida.png"
-            alt=""
-            width={900}
-            height={648}
+            src="/novalida.webp"
+            alt="NOVALIDA Conseil & Management"
+            width={480}
+            height={307}
             priority
           />
         </Link>
@@ -165,6 +165,7 @@ export function SiteHeader() {
             <MobileNavSection id="mobile-services" label="Services" links={serviceLinks} isOpen={activeMobileSection === "Services"} onToggle={() => toggleMobileSection("Services")} onLinkClick={closeMobileMenu} />
             {SHOW_REALISATIONS ? <Link href="/realisations" onClick={closeMobileMenu}>Réalisations</Link> : null}
             <MobileNavSection id="mobile-about" label="À propos" links={aboutLinks} isOpen={activeMobileSection === "À propos"} onToggle={() => toggleMobileSection("À propos")} onLinkClick={closeMobileMenu} />
+            <Link href="/tarifs" onClick={closeMobileMenu}>Prestations et tarifs</Link>
             <Link href="/contact" onClick={closeMobileMenu}>Contact</Link>
             <Link href="/blog" onClick={closeMobileMenu}>Blog</Link>
           </nav>
@@ -174,6 +175,7 @@ export function SiteHeader() {
           <Link className={pathname === "/" ? "is-active" : undefined} href="/">Accueil</Link>
           <NavDropdown label="Services" links={serviceLinks} isOpen={activeDropdown === "Services"} onOpen={openDropdown} onClose={closeDropdown} onScheduleClose={scheduleClose} onCancelClose={cancelClose} currentPath={pathname} />
           {SHOW_REALISATIONS ? <Link className={pathname.startsWith("/realisations") ? "is-active" : undefined} href="/realisations">Réalisations</Link> : null}
+          <Link className={pathname === "/tarifs" ? "is-active" : undefined} href="/tarifs">Tarifs</Link>
           <Link className={pathname.startsWith("/a-propos") ? "is-active" : undefined} href="/a-propos">À propos</Link>
           <Link className={pathname.startsWith("/contact") ? "is-active" : undefined} href="/contact">Contact</Link>
           <Link className={pathname.startsWith("/blog") ? "is-active" : undefined} href="/blog">Blog</Link>

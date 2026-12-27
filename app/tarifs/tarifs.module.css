@@ -1,0 +1,16 @@
+.prices{padding-bottom:80px;color:var(--navy)}
+.intro{background:var(--navy);color:white;padding:clamp(36px,6vw,80px) 0 12px}
+.intro p:first-child{color:var(--gold-light);font-weight:700}
+.intro h1{font:500 clamp(2.5rem,6vw,5rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:16px 0;color:white}
+.intro p,.prices section p{max-width:72ch;line-height:1.65}
+.links{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;padding:28px 0}
+.links a:not(:first-child),.prices nav a,.line a{text-decoration:underline;text-underline-offset:5px;font-weight:600;font-size:.96rem;line-height:1.65}
+.prices section{scroll-margin-top:100px;padding:32px 0}
+.prices section h2{font:500 clamp(2rem,4vw,3rem)/1.15 Georgia,serif;border-bottom:2px solid var(--gold);padding-bottom:20px;margin:0}
+.line{display:grid;grid-template-columns:1fr 1.3fr auto;gap:36px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.line h3{font-size:1.07rem;line-height:1.4;margin:0}
+.line a{color:#12624c}
+.amount{display:flex;gap:10px;justify-content:space-between;line-height:1.6;padding:4px 0;font-size:.94rem}
+.amount strong{white-space:nowrap}
+.prices section p{color:#516076;margin:16px 0 0}
+@media(max-width:830px){.line{grid-template-columns:1fr;gap:12px}.amount{font-size:.875rem}.links{gap:14px 18px}.links a{padding:4px 0}.links a:first-child{padding-inline:14px}.prices nav a:first-child{padding:4px 0}}

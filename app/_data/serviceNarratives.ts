@@ -34,7 +34,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
     heroDescription: "Au Maroc, une grande partie des PME gère ses obligations comptables, fiscales et juridiques de façon dispersée : factures reçues par WhatsApp, justificatifs égarés entre plusieurs collaborateurs, échéances suivies « de mémoire », contrats introuvables au moment d'un contrôle ou d'un renouvellement.",
     lead: [
       "Ce fonctionnement informel n'est pas un problème de compétence : c'est un problème d'organisation. Or c'est précisément l'organisation qui détermine la qualité du dossier transmis à votre expert-comptable, la fiabilité de vos déclarations et votre capacité à réagir sereinement en cas de contrôle fiscal ou de litige contractuel.",
-      "LIDA structure, centralise et fiabilise vos processus de collecte, de classement et de suivi documentaire — pour que vos interlocuteurs comptables, fiscaux et juridiques reçoivent des dossiers complets, dans les délais, et que votre direction garde une vision claire de ce qui est traité, en attente ou à risque.",
+      "NOVALIDA structure, centralise et fiabilise vos processus de collecte, de classement et de suivi documentaire — pour que vos interlocuteurs comptables, fiscaux et juridiques reçoivent des dossiers complets, dans les délais, et que votre direction garde une vision claire de ce qui est traité, en attente ou à risque.",
     ],
     signals: {
       title: "Signaux qui indiquent qu'une remise à plat est nécessaire",
@@ -113,7 +113,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
     ],
     tracking: {
       title: "Pilotage transversal des dossiers",
-      intro: "Au-delà du classement, LIDA installe une méthode de suivi commune à l'ensemble de vos dossiers comptables, fiscaux et juridiques, précisant pour chacun :",
+      intro: "Au-delà du classement, NOVALIDA installe une méthode de suivi commune à l'ensemble de vos dossiers comptables, fiscaux et juridiques, précisant pour chacun :",
       items: ["Le responsable désigné", "Les documents attendus", "L'état d'avancement", "Les pièces manquantes", "La prochaine action à réaliser", "La personne à relancer", "L'échéance à respecter", "La date de validation ou de clôture"],
       outro: "Cette organisation donne à la direction une vision consolidée, sans dépendre de fichiers dispersés ou d'échanges informels.",
     },
@@ -125,7 +125,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
       "Suivi et amélioration continue — Ajustement des outils selon les difficultés rencontrées et l'évolution réglementaire.",
     ],
     deliverables: ["Inventaire documentaire", "Plan de classement", "Calendrier fiscal et administratif annuel", "Checklist mensuelle de clôture", "Tableau des pièces manquantes", "Matrice des responsabilités", "Tableau de suivi des dossiers", "Procédure de collecte et de transmission", "Registre des contrats et échéances de renouvellement", "Guide d'utilisation pour vos équipes", "Feuille de route priorisée"],
-    notice: { title: "Cadre d'intervention", text: "LIDA intervient sur l'organisation, la préparation, la coordination et le suivi de vos dossiers comptables, fiscaux et juridiques." },
+    notice: { title: "Cadre d'intervention", text: "NOVALIDA intervient sur l'organisation, la préparation, la coordination et le suivi de vos dossiers comptables, fiscaux et juridiques." },
     ctaTitle: "Reprenez le contrôle de vos dossiers avant la prochaine échéance",
     ctaText: "Présentez-nous vos documents, vos échéances et les difficultés rencontrées. Un premier diagnostic permet d'identifier les actions prioritaires et les outils adaptés à votre situation.",
     ctaLabel: "Demander un diagnostic",
@@ -134,7 +134,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
   digitalisation: {
     heroTitle: "Simplifiez vos opérations et éliminez les tâches qui n'apportent aucune valeur",
     heroDescription: "Fichiers Excel dispersés entre plusieurs collaborateurs, double saisie entre le devis, la commande et la facture, validations qui transitent par WhatsApp sans trace, informations introuvables au moment où elles sont nécessaires : ce fonctionnement ralentit l'activité, multiplie les erreurs et rend chaque contrôle plus long qu'il ne devrait l'être.",
-    lead: ["LIDA analyse le fonctionnement réel de votre entreprise — pas seulement vos outils, mais la manière dont l'information circule réellement entre vos équipes — pour identifier ce qui doit être simplifié, automatisé ou regroupé dans un outil adapté à votre taille et à vos moyens."],
+    lead: ["NOVALIDA analyse le fonctionnement réel de votre entreprise — pas seulement vos outils, mais la manière dont l'information circule réellement entre vos équipes — pour identifier ce qui doit être simplifié, automatisé ou regroupé dans un outil adapté à votre taille et à vos moyens."],
     sections: [
       {
         title: "Automatisation des processus",
@@ -175,7 +175,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
   "gestion-organisation": {
     heroTitle: "Structurez votre organisation et transformez vos indicateurs en véritables décisions",
     heroDescription: "Quand les responsabilités ne sont pas clairement attribuées, que les procédures existantes ne correspondent plus au fonctionnement réel du terrain, ou que les indicateurs suivis en réunion ne débouchent sur aucune action, l'entreprise perd en efficacité, en visibilité et, à terme, en capacité à se développer sereinement.",
-    lead: ["LIDA structure vos processus, clarifie les responsabilités et met en place des outils de pilotage adaptés à votre taille — qu'il s'agisse d'un premier cadrage organisationnel ou d'une préparation à la certification ISO 9001 ou ISO 45001."],
+    lead: ["NOVALIDA structure vos processus, clarifie les responsabilités et met en place des outils de pilotage adaptés à votre taille — qu'il s'agisse d'un premier cadrage organisationnel ou d'une préparation à la certification ISO 9001 ou ISO 45001."],
     sections: [
       {
         title: "Diagnostic organisationnel",
@@ -206,7 +206,7 @@ export const serviceNarratives: Record<string, ServiceNarrative> = {
       },
       {
         title: "Pilotage ISO et SMQ externalisé",
-        description: "Au-delà de la phase de certification, LIDA peut accompagner le fonctionnement régulier de votre système de management, pour qu'il reste un outil de pilotage vivant plutôt qu'un dossier figé après l'audit.",
+        description: "Au-delà de la phase de certification, NOVALIDA peut accompagner le fonctionnement régulier de votre système de management, pour qu'il reste un outil de pilotage vivant plutôt qu'un dossier figé après l'audit.",
         listLabel: "Cela peut inclure :",
         items: ["Le suivi du plan d'action qualité, environnement ou sécurité", "La mise à jour documentaire continue", "Le suivi des objectifs et des KPI associés", "La préparation des revues de direction", "Le suivi des non-conformités et de leur traitement", "La coordination des audits internes et externes", "L'accompagnement des responsables qualité/QSE internes", "L'amélioration continue du système de management"],
         outcome: "L'objectif est de maintenir un système réellement utile au pilotage quotidien de l'entreprise — pas uniquement un dispositif réactivé chaque année à l'approche de l'audit.",

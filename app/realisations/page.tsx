@@ -7,14 +7,14 @@ import { SHOW_REALISATIONS, whatsappMessages } from "@/app/_lib/site";
 
 export const metadata: Metadata = {
   title: "Exemples de missions pour les PME",
-  description: "Exemples représentatifs de missions LIDA en organisation, digitalisation, pilotage et ISO, sans client ni résultat inventé.",
+  description: "Exemples représentatifs de missions NOVALIDA en organisation, digitalisation, pilotage et ISO, sans client ni résultat inventé.",
   alternates: { canonical: "/realisations" },
   robots: { index: SHOW_REALISATIONS, follow: true },
   openGraph: {
-    title: "Exemples de missions LIDA",
+    title: "Exemples de missions NOVALIDA",
     description: "Des situations représentatives avec problème, intervention, livrables et résultat attendu.",
     url: "/realisations",
-    images: [{ url: "/photos/pages/realisations.webp", alt: "Exemples de missions LIDA" }],
+    images: [{ url: "/photos/pages/realisations.webp", alt: "Exemples de missions NOVALIDA" }],
   },
 };
 
@@ -65,7 +65,7 @@ export default function MissionExamplesPage() {
       <PageHero
         eyebrow="Exemples de missions"
         title="Comprendre une intervention avant de la confier."
-        description="Ces cas illustratifs montrent comment LIDA peut cadrer une situation, intervenir et livrer des outils utiles. Ils ne présentent ni client réel, ni témoignage, ni résultat constaté."
+        description="Ces cas illustratifs montrent comment NOVALIDA peut cadrer une situation, intervenir et livrer des outils utiles. Ils ne présentent ni client réel, ni témoignage, ni résultat constaté."
         image="/photos/pages/realisations.webp"
         imageAlt="Équipe préparant les livrables d’une mission de conseil"
         breadcrumbs={[{ label: "Exemples de missions", href: "/realisations" }]}

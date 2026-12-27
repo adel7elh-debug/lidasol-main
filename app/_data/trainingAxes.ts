@@ -24,7 +24,7 @@ export const trainingAxes: TrainingAxis[] = [
     imageAlt: "Planning et documents de gestion administrative sur un bureau",
     trainingSlugs: ["gestion-administrative-comptable", "optimisation-fiscale", "organisation", "gestion", "management"],
     seoTitle: "Formations en gestion administrative et comptable au Maroc",
-    seoDescription: "Formations pratiques LIDA en organisation administrative, comptabilité, fiscalité, gestion et management au Maroc.",
+    seoDescription: "Formations pratiques NOVALIDA en organisation administrative, comptabilité, fiscalité, gestion et management au Maroc.",
   },
   {
     slug: "axe-intelligence-artificielle",
@@ -50,7 +50,7 @@ export const trainingAxes: TrainingAxis[] = [
     imageAlt: "Équipe en atelier de formation ISO et QSE",
     trainingSlugs: ["qhse", "iso-9001", "iso-45001", "amelioration-continue"],
     seoTitle: "Formations ISO et QSE au Maroc",
-    seoDescription: "Formations LIDA en ISO 9001, ISO 45001, QHSE, risques, audit interne et amélioration continue.",
+    seoDescription: "Formations NOVALIDA en ISO 9001, ISO 45001, QHSE, risques, audit interne et amélioration continue.",
   },
   {
     slug: "axe-excel-analyse-donnees",

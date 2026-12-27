@@ -88,7 +88,7 @@ export function IsoInteractiveGuide({ children }: { children: ReactNode }) {
     document.getElementById("guide-sectoriel")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   }
 
-  const sectorMessage = `Bonjour LIDA Solutions & Consulting,\n\nJe souhaite évaluer le potentiel d’une démarche ISO pour notre secteur : ${activeSector.name}.`;
+  const sectorMessage = `Bonjour NOVALIDA Conseil & Management,\n\nJe souhaite évaluer le potentiel d’une démarche ISO pour notre secteur : ${activeSector.name}.`;
 
   return (
     <>

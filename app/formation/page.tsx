@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Formations professionnelles au Maroc",
   description: "Formations pratiques en gestion administrative et comptable, intelligence artificielle, ISO-QSE, Excel et analyse des données au Maroc.",
   alternates: { canonical: "/formation" },
-  openGraph: { title: "Formations professionnelles LIDA", description: "Développez des compétences directement applicables à votre activité.", url: "/formation", images: [{ url: "/photos/formation.jpg", alt: "Formations professionnelles LIDA" }] },
+  openGraph: { title: "Formations professionnelles NOVALIDA", description: "Développez des compétences directement applicables à votre activité.", url: "/formation", images: [{ url: "/photos/formation.jpg", alt: "Formations professionnelles NOVALIDA" }] },
 };
 
 const trainingAreas = [
@@ -91,14 +91,14 @@ export default function FormationPage() {
 
       <PremiumMetrics eyebrow="Votre parcours de formation" metrics={trainingMetrics} />
 
-      <section className="section narrative-intro"><div className="container narrative-intro-layout"><p className="eyebrow eyebrow-dark"><span /> Notre approche</p><div><p>LIDA construit des parcours sur mesure, adaptés au niveau des participants, aux objectifs de l’entreprise, aux outils déjà en place et au contexte réglementaire marocain — pour que chaque heure de formation se traduise en compétence utilisable dès le lendemain.</p></div></div></section>
+      <section className="section narrative-intro"><div className="container narrative-intro-layout"><p className="eyebrow eyebrow-dark"><span /> Notre approche</p><div><p>NOVALIDA construit des parcours sur mesure, adaptés au niveau des participants, aux objectifs de l’entreprise, aux outils déjà en place et au contexte réglementaire marocain — pour que chaque heure de formation se traduise en compétence utilisable dès le lendemain.</p></div></div></section>
 
       <TransformationComparison
         eyebrow="Avant / après formation"
         title="Passer d’un contenu théorique à des compétences réellement applicables"
         description="Le programme, les exercices et les supports sont construits autour des situations que les participants devront maîtriser après la formation."
         beforeTitle="Formation standard"
-        afterTitle="Parcours LIDA"
+        afterTitle="Parcours NOVALIDA"
         before={trainingBefore}
         after={trainingAfter}
       />

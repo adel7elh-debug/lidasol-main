@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   description: "Conseils pratiques sur la digitalisation, le pilotage, l’organisation, l’ISO et la formation pour les TPE et PME au Maroc.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog & actualités | LIDA Solutions & Consulting",
+    title: "Blog & actualités | NOVALIDA Conseil & Management",
     description: "Des repères concrets pour structurer, digitaliser et développer votre entreprise.",
     url: "/blog",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "LIDA Solutions & Consulting" }],
+    images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
 };
 

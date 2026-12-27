@@ -8,9 +8,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "LIDA Solutions & Consulting", template: "%s | LIDA Solutions & Consulting" },
+  title: { default: "NOVALIDA Conseil & Management", template: "%s | NOVALIDA Conseil & Management" },
   description: "Digitalisation et automatisation, conseil, pilotage et organisation, accompagnement ISO et formations professionnelles au Maroc.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  icons: { icon: "/nv-icon.png", shortcut: "/nv-icon.png" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: "Digitalisation, conseil, pilotage, ISO et formations pour les TPE et PME au Maroc.",
     url: SITE_URL,
-    images: [{ url: absoluteUrl("/og.png"), width: 1200, height: 630, alt: "LIDA Solutions & Consulting — cinq activités pour développer votre entreprise" }],
+    images: [{ url: absoluteUrl("/novalida-social.jpg"), width: 1200, height: 630, alt: "NOVALIDA Conseil & Management — cinq activités pour développer votre entreprise" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: "Digitalisation, conseil, pilotage, ISO et formations pour les TPE et PME au Maroc.",
-    images: [absoluteUrl("/og.png")],
+    images: [absoluteUrl("/novalida-social.jpg")],
   },
 };
 
@@ -36,10 +36,10 @@ const organizationSchema = {
   "@type": "ProfessionalService",
   name: SITE_NAME,
   url: SITE_URL,
-  logo: absoluteUrl("/favicon.svg"),
+  logo: absoluteUrl("/novalida.webp"),
   telephone: PHONE_LINK,
   email: CONTACT_EMAIL,
-  address: { "@type": "PostalAddress", addressLocality: LOCATION.split(",")[0], addressCountry: "MA" },
+  address: { "@type": "PostalAddress", streetAddress: "Bureau 13, 2e étage, Atlas Center Premium, 172 avenue Abdelkrim El Khattabi, Guéliz", postalCode: "40000", addressLocality: LOCATION.split(",")[0], addressCountry: "MA" },
   areaServed: { "@type": "Country", name: "Maroc" },
 };
 

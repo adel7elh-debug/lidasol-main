@@ -189,7 +189,7 @@ export const serviceOffers: Record<string, ServiceOfferDetail> = {
   "gestion-organisation/tableaux-de-bord-kpi": offer({
     inputs: ["Objectifs et décisions de pilotage", "Indicateurs existants", "Rituels et responsables actuels"],
     included: ["Sélection et définition des KPI", "Tableau de bord et seuils", "Trame de revue et registre de décisions"],
-    excluded: ["Automatisation technique non prévue", "Garantie de performance", "Production permanente des données par LIDA"],
+    excluded: ["Automatisation technique non prévue", "Garantie de performance", "Production permanente des données par NOVALIDA"],
     steps: [
       { title: "Relier objectif et décision", text: "Écarter les chiffres qui n’appellent ni analyse ni action." },
       { title: "Formaliser les KPI", text: "Définir formule, source, fréquence, seuil et propriétaire." },

@@ -8,7 +8,7 @@ import styles from "./WhatsAppQuickQuestions.module.css";
 const questions = [
   {
     question: "Quels services proposez-vous ?",
-    answer: "LIDA vous accompagne en digitalisation et automatisation, organisation et gestion, préparation à la certification ISO et formation des équipes.",
+    answer: "NOVALIDA vous accompagne en digitalisation et automatisation, organisation et gestion, préparation à la certification ISO et formation des équipes.",
   },
   {
     question: "Le Diagnostic 180° est-il offert ?",
@@ -104,7 +104,7 @@ export function WhatsAppQuickQuestions() {
   }, [open]);
 
   const message = selectedQuestion
-    ? `Bonjour LIDA Solutions & Consulting,\n\nMa question : ${selectedQuestion}\n\nMon besoin : `
+    ? `Bonjour NOVALIDA Conseil & Management,\n\nMa question : ${selectedQuestion}\n\nMon besoin : `
     : whatsappMessages.general;
 
   return (
@@ -119,9 +119,9 @@ export function WhatsAppQuickQuestions() {
             <div className={styles.conversation}>
               <div className={styles.userMessage}><span>Vous</span><p>{selectedQuestion}</p></div>
               <div className={styles.answerMessage}>
-                <span>LIDA</span>
+                <span>NOVALIDA</span>
                 <p aria-hidden="true">{typedAnswer || <span className={styles.typing}>…</span>}{typing && typedAnswer ? <span className={styles.typing}> ▍</span> : null}</p>
-                <p className={styles.screenReaderOnly} role="status" aria-live="polite">{typing ? "LIDA prépare la réponse." : typedAnswer}</p>
+                <p className={styles.screenReaderOnly} role="status" aria-live="polite">{typing ? "NOVALIDA prépare la réponse." : typedAnswer}</p>
               </div>
             </div>
           ) : null}

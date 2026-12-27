@@ -25,7 +25,7 @@ export function ClientReferences() {
           <p>Des entreprises et organisations nous font confiance pour leurs projets de digitalisation, de conseil, d’accompagnement, de pilotage et de formation.</p>
         </div>
 
-        <ul className="client-reference-grid" aria-label="Entreprises et organisations accompagnées par LIDA">
+        <ul className="client-reference-grid" aria-label="Entreprises et organisations accompagnées par NOVALIDA">
           {clientReferences.map(({ name, logo, wide }) => (
             <li key={logo}>
               <div className={`client-reference-logo${wide ? " client-reference-logo--wide" : ""}`}>

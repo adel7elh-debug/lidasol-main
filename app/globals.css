@@ -1257,3 +1257,13 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
   .methodology-principle-card h2 span { display: block; margin-bottom: 5px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
   .methodology-principle-card h2 i { display: none; }
 }
+
+/* NOVALIDA */
+:root { --navy:#062747; --navy-2:#0b3458; --gold:#daa854; --gold-light:#f2c67a; --blue:#164d79; --blue-bright:#22638d; }
+.site-header .brand-logo {width:124px;height:79px}
+.site-footer {background:#062747}
+.site-footer .footer-brand-logo {width:172px;height:auto}
+.nv-office {margin-top:28px;line-height:1.75;font-style:normal;overflow-wrap:anywhere}
+.nv-office a {color:var(--blue);text-decoration:underline}
+@media(max-width:1100px){.site-header .brand-logo{width:104px;height:68px}.desktop-nav{gap:14px}}
+@media(max-width:700px){.site-header .brand-logo{width:96px;height:62px}}

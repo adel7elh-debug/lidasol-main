@@ -28,10 +28,10 @@ import styles from "./iso.module.css";
 
 export const metadata: Metadata = {
   title: "Guide sectoriel ISO 9001 & ISO 45001",
-  description: "Explorez les bénéfices des normes ISO pour 23 secteurs et identifiez les premières actions pour structurer votre organisation avec LIDA.",
+  description: "Explorez les bénéfices des normes ISO pour 23 secteurs et identifiez les premières actions pour structurer votre organisation avec NOVALIDA.",
   alternates: { canonical: "/iso" },
   openGraph: {
-    title: "Guide sectoriel ISO 9001 & ISO 45001 | LIDA",
+    title: "Guide sectoriel ISO 9001 & ISO 45001 | NOVALIDA",
     description: "Un guide interactif pour comprendre, prioriser et préparer votre démarche ISO selon votre secteur.",
     url: "/iso",
     images: [{ url: "/photos/services/diagnostic-iso.webp", width: 1200, height: 800, alt: "Équipe réunie autour d’un diagnostic ISO" }],
@@ -103,7 +103,7 @@ const serviceSchema = {
   description: "Diagnostic, construction du système de management, déploiement, audit interne et préparation à la certification ISO.",
   provider: {
     "@type": "ProfessionalService",
-    name: "LIDA Solutions & Consulting",
+    name: "NOVALIDA Conseil & Management",
     url: SITE_URL,
     areaServed: { "@type": "Country", name: "Maroc" },
   },

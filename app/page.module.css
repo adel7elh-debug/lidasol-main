@@ -754,3 +754,9 @@
     transform: none;
   }
 }
+
+.home { --home-navy:#062747; --home-blue:#164d79; }
+.hero .eyebrow {color:#f2c67a;letter-spacing:.055em}
+.hero h1 {font-family:Georgia,serif;font-size:clamp(2.65rem,4.6vw,4.55rem);font-weight:500;letter-spacing:-.043em}
+.hero h1 span {font-style:italic}
+@media(max-width:700px){.hero h1{font-size:clamp(2rem,8.9vw,3.6rem)}.hero .eyebrow{font-size:.78rem}.hero .heroLead{font-size:1rem;line-height:1.55}}
