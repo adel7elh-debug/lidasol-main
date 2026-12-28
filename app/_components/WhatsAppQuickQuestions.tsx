@@ -8,7 +8,7 @@ import styles from "./WhatsAppQuickQuestions.module.css";
 const questions = [
   {
     question: "Quels services proposez-vous ?",
-    answer: "NOVALIDA vous accompagne en digitalisation et automatisation, organisation et gestion, préparation à la certification ISO et formation des équipes.",
+    answer: "NOVALIDA vous accompagne en gestion financière, organisation et marchés publics, projets et financement, Excel et automatisation, applications et sites web, et formation professionnelle. Nous préparons aussi les équipes à la certification ISO.",
   },
   {
     question: "Le Diagnostic 180° est-il offert ?",

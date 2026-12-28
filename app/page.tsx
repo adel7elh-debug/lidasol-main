@@ -1,3 +1,4 @@
+import { families } from "@/app/_data/catalogue";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,45 +22,10 @@ export const metadata: Metadata = {
   },
 };
 
-const services = [
-  {
-    image: "/photos/services/digitalisation-automatisation-connectee.webp",
-    imageAlt: "Outils numériques connectés et automatisation de la gestion d’entreprise",
-    title: "Digitalisation & automatisation",
-    text: "Des outils connectés pour simplifier vos ventes, votre stock et vos tâches répétitives.",
-    example: "Un tableau de bord actualisé automatiquement.",
-    links: [{ href: "/digitalisation", label: "Découvrir les solutions" }],
-  },
-  {
-    image: "/photos/services/organisation-gestion-documents.webp",
-    imagePosition: "center 35%",
-    imageAlt: "Organisation des documents et gestion des dossiers de l’entreprise",
-    title: "Organisation & gestion",
-    text: "Des responsabilités claires et un suivi fiable de vos dossiers et de vos échéances.",
-    example: "Un organigramme, des procédures et un calendrier de suivi.",
-    links: [
-      { href: "/gestion-organisation", label: "Organisation et pilotage" },
-      { href: "/conseil-accompagnement", label: "Suivi comptable et fiscal" },
-    ],
-  },
-  {
-    image: "/photos/services/iso-9001-maroc.webp",
-    imagePosition: "center 25%",
-    imageAlt: "ISO 9001 et management de la qualité en entreprise",
-    title: "Préparation à la certification ISO",
-    text: "Un accompagnement pour préparer votre certification ISO 9001 ou ISO 45001.",
-    example: "Un diagnostic, un plan d’action et un audit interne.",
-    links: [{ href: "/iso", label: "Découvrir l’accompagnement" }],
-  },
-  {
-    image: "/photos/formation.jpg",
-    imageAlt: "Atelier de formation professionnelle avec les participants",
-    title: "Formation des équipes",
-    text: "Des ateliers pratiques pour développer les compétences utiles au quotidien.",
-    example: "Excel, IA appliquée, gestion administrative et ISO.",
-    links: [{ href: "/formation", label: "Explorer les formations" }],
-  },
-];
+const services = families.map(item=>({
+  ...item, imageAlt:"", imagePosition:"center",
+  links:[{href:item.href,label:"Découvrir les prestations et tarifs"},...item.related],
+}));
 
 const approachSteps = [
   {
@@ -117,7 +83,7 @@ export default function Home() {
             {services.map(({ image, imageAlt, imagePosition, title, text, example, links }) => (
               <article className={styles.serviceCard} key={title}>
                 <div className={styles.serviceImage}>
-                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" style={{ objectPosition: imagePosition }} />
+                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectPosition: imagePosition }} />
                 </div>
                 <div className={styles.serviceBody}>
                   <h3>{title}</h3>
