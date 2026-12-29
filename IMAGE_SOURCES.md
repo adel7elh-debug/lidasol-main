@@ -20,3 +20,14 @@ Aucune image externe ni image générée par intelligence artificielle n’a ét
 | Contact | `public/photos/pages/contact.webp` | Ressource préexistante du dépôt ; URL d’origine non fournie |
 
 Les pages détaillées utilisent également les images existantes des dossiers `public/photos/services`, `public/photos/training-axes` et `public/photos/trainings`. Leur provenance n’est pas réattribuée sans preuve vérifiable. Avant tout futur remplacement, documenter l’URL source, l’auteur et la licence de chaque nouvelle image.
+
+## NOVALIDA • Photographies des secteurs
+
+Photographies d’illustration, sans relation commerciale suggérée avec les personnes ou les lieux représentés. [Licence Pexels](https://www.pexels.com/license/) et [licence Unsplash](https://unsplash.com/license).
+
+- enseignement-prive — https://images.unsplash.com/photo-1509062522246-3755977927d7
+- maintenance-industrielle — https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg
+- btp — https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg
+- distribution — https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg
+- location-automobile — https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg
+- evenementiel — https://images.unsplash.com/photo-1511578314322-379afb476865

@@ -60,7 +60,7 @@ export function FinanceHero(){
     path+" C "+(i*100-60)+" "+heights[i-1]+" "+(i*100-40)+" "+y+" "+(i*100)+" "+y,"");
   return <div className={css.visual}>
     <Brand/>
-    <section className={css.board} aria-label="Tableau de bord financier interactif">
+    <section data-interactive-board="" className={css.board} aria-label="Tableau de bord financier interactif">
       <div className={css.head}>
         <strong><svg viewBox="0 0 18 18" width="17" height="17" fill="currentColor" aria-hidden="true"><rect y="9" width="4" height="8" rx="1"/><rect x="7" y="4" height="13" width="4" rx="1"/><rect x="14" width="4" height="17" rx="1"/></svg>Tableau de bord interactif</strong>
         <span>Exemple en DH</span>

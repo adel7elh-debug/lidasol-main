@@ -1,3 +1,4 @@
+import { validSlot, slotLabel } from "@/app/_lib/appointment";
 import { sectors } from "@/app/_data/sectors";
 import { validPhone } from "@/app/_lib/phone";
 import { CONTACT_EMAIL } from "@/app/_lib/site";
@@ -9,9 +10,10 @@ type DiagnosticRequest = {
   email?: unknown;
   service?: unknown;
   message?: unknown;
+  slot?: unknown;
 };
 
-type FieldName = "name" | "company" | "phone" | "email" | "service" | "message";
+type FieldName = "name" | "company" | "phone" | "email" | "service" | "message" | "slot";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -52,13 +54,14 @@ export async function POST(request: Request) {
     email: text(body.email, 254).toLowerCase(),
     service: text(body.service, 160),
     message: text(body.message, 3000),
+    slot: text(body.slot, 32),
   };
   const fields: Partial<Record<FieldName, string>> = {};
 
   if (!values.name) fields.name = "Indiquez votre nom et prénom.";
-  if (!values.company) fields.company = "Indiquez votre entreprise.";
+  if (values.slot && !validSlot(values.slot)) fields.slot = "Choisissez un créneau à venir (heure du Maroc).";
   if (!validPhone(values.phone)) fields.phone = "Indiquez un numéro de téléphone valide.";
-  if (!emailPattern.test(values.email)) fields.email = "Indiquez un email professionnel valide.";
+  if (values.email && !emailPattern.test(values.email)) fields.email = "Indiquez un email professionnel valide.";
   if (!values.service) fields.service = "Sélectionnez le service recherché.";
 
   if (Object.keys(fields).length) {
@@ -88,9 +91,10 @@ export async function POST(request: Request) {
   const rows = [
     ...(reference ? [["Référence", reference]] : []),
     ["Nom et prénom", values.name],
-    ["Entreprise", values.company],
+    ["Entreprise", values.company || "Non renseignée"],
     ["Téléphone / WhatsApp", values.phone],
-    ["Email professionnel", values.email],
+    ["Email", values.email || "Non renseigné"],
+    ...(values.slot ? [["Créneau proposé à confirmer", slotLabel(values.slot)]] : []),
     ["Service recherché / besoin", values.service],
     ["Message ou précision", values.message || "Aucune précision complémentaire"],
   ] as const;
@@ -113,10 +117,10 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: [CONTACT_EMAIL, "novalida.consulting@gmail.com"],
-        reply_to: values.email,
+        ...(values.email ? {reply_to: values.email} : {}),
         subject,
         text: plainText,
-        html: `<div style="margin:0;padding:32px;background:#f4f7fb;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfe6ef"><div style="padding:24px 28px;background:#071a3a;border-top:4px solid #d6a632"><p style="margin:0 0 7px;color:#e8c55d;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">NOVALIDA Conseil & Management</p><h1 style="margin:0;color:#ffffff;font-size:24px">Nouvelle demande de ${kind}</h1></div><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:0;padding:20px 28px;color:#68768a;font-size:12px;line-height:1.6">Cette demande a été envoyée depuis le formulaire sécurisé de www.lidasol.com. Répondez directement à cet email pour contacter ${escapeHtml(values.name)}.</p></div></div>`,
+        html: `<div style="margin:0;padding:32px;background:#f4f7fb;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfe6ef"><div style="padding:24px 28px;background:#071a3a;border-top:4px solid #d6a632"><p style="margin:0 0 7px;color:#e8c55d;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">NOVALIDA Conseil & Management</p><h1 style="margin:0;color:#ffffff;font-size:24px">Nouvelle demande de ${kind}</h1></div><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:0;padding:20px 28px;color:#68768a;font-size:12px;line-height:1.6">Cette demande a été envoyée depuis le formulaire sécurisé de www.lidasol.com. ${values.email ? "Répondez directement à cet email." : "Contactez le demandeur par téléphone."}</p></div></div>`,
         tags: [{ name: "source", value: "site-diagnostic" }],
       }),
       signal: AbortSignal.timeout(12000),

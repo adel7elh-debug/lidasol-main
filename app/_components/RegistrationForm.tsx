@@ -6,11 +6,11 @@ import { createWhatsAppUrl } from "@/app/_lib/site";
 
 type Option = { value: string; label: string };
 type FormValues = {
-  name: string; phone: string; whatsapp: string; email: string; city: string; company: string; role: string;
+  name: string; phone: string; email: string; city: string; company: string; role: string;
   training: string; level: string; mode: string; participants: string; message: string; consent: boolean; website: string;
 };
 
-const initialValues: FormValues = { name: "", phone: "", whatsapp: "", email: "", city: "", company: "", role: "", training: "", level: "", mode: "Présentiel", participants: "1", message: "", consent: false, website: "" };
+const initialValues: FormValues = { name: "", phone: "", email: "", city: "", company: "", role: "", training: "", level: "", mode: "Présentiel", participants: "1", message: "", consent: false, website: "" };
 
 export function RegistrationForm({ options, defaultTraining = "" }: { options: Option[]; defaultTraining?: string }) {
   const [values, setValues] = useState<FormValues>({ ...initialValues, training: defaultTraining });
@@ -24,7 +24,6 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
     const nextErrors: Record<string, string> = {};
     if (!values.name.trim()) nextErrors.name = "Indiquez votre nom complet.";
     if (!validPhone(values.phone.trim())) nextErrors.phone = "Indiquez un numéro de téléphone valide.";
-    if (!validPhone(values.whatsapp.trim())) nextErrors.whatsapp = "Indiquez un numéro WhatsApp valide.";
     if (values.email.trim() && !/^\S+@\S+\.\S+$/.test(values.email)) nextErrors.email = "Indiquez une adresse email valide.";
     if (!values.training) nextErrors.training = "Choisissez une formation.";
     const count = Number(values.participants);
@@ -41,7 +40,7 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
     setErrors(nextErrors);
     if (values.website || Object.keys(nextErrors).length) return;
     const selected = options.find((option) => option.value === values.training)?.label ?? values.training;
-    const message = `Bonjour NOVALIDA Conseil & Management,\n\nJe souhaite recevoir le programme et un devis pour une formation.\n\nNom : ${values.name}\nTéléphone : ${values.phone}\nWhatsApp : ${values.whatsapp}\nEmail : ${values.email || "Non renseigné"}\nVille : ${values.city || "Non renseignée"}\nEntreprise : ${values.company || "Non renseignée"}\nFonction : ${values.role || "Non renseignée"}\nFormation : ${selected}\nNiveau actuel : ${values.level || "Non renseigné"}\nMode souhaité : ${values.mode}\nNombre de participants : ${values.participants}\nMessage : ${values.message || "Aucun message complémentaire"}\n\nMerci de me contacter pour préciser le format et les modalités.`;
+    const message = `Bonjour NOVALIDA Conseil & Management,\n\nJe souhaite recevoir le programme et un devis pour une formation.\n\nNom : ${values.name}\nTéléphone / WhatsApp : ${values.phone}\nEmail : ${values.email || "Non renseigné"}\nVille : ${values.city || "Non renseignée"}\nEntreprise : ${values.company || "Non renseignée"}\nFonction : ${values.role || "Non renseignée"}\nFormation : ${selected}\nNiveau actuel : ${values.level || "Non renseigné"}\nMode souhaité : ${values.mode}\nNombre de participants : ${values.participants}\nMessage : ${values.message || "Aucun message complémentaire"}\n\nMerci de me contacter pour préciser le format et les modalités.`;
     window.location.assign(createWhatsAppUrl(message));
   }
 
@@ -51,8 +50,7 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
       <div className="honeypot" aria-hidden="true"><label>Votre site<input tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => update("website", event.target.value)} /></label></div>
       <div className="form-grid">
         <Field label="Nom complet" required error={errors.name} errorId="registration-name-error"><input value={values.name} onChange={(event) => update("name", event.target.value)} autoComplete="name" required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "registration-name-error" : undefined} /></Field>
-        <Field label="Téléphone" required error={errors.phone} errorId="registration-phone-error"><input type="tel" value={values.phone} onChange={(event) => update("phone", event.target.value)} inputMode="tel" autoComplete="tel" required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "registration-phone-error" : undefined} /></Field>
-        <Field label="WhatsApp" required error={errors.whatsapp} errorId="registration-whatsapp-error"><input type="tel" value={values.whatsapp} onChange={(event) => update("whatsapp", event.target.value)} inputMode="tel" autoComplete="tel" required aria-invalid={Boolean(errors.whatsapp)} aria-describedby={errors.whatsapp ? "registration-whatsapp-error" : undefined} /></Field>
+        <Field label="Téléphone / WhatsApp" required error={errors.phone} errorId="registration-phone-error"><input type="tel" value={values.phone} onChange={(event) => update("phone", event.target.value)} inputMode="tel" autoComplete="tel" required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "registration-phone-error" : undefined} /></Field>
         <Field label="Email" error={errors.email} errorId="registration-email-error"><input type="email" value={values.email} onChange={(event) => update("email", event.target.value)} autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "registration-email-error" : undefined} /></Field>
         <Field label="Ville"><input value={values.city} onChange={(event) => update("city", event.target.value)} autoComplete="address-level2" /></Field>
         <Field label="Entreprise"><input value={values.company} onChange={(event) => update("company", event.target.value)} autoComplete="organization" /></Field>

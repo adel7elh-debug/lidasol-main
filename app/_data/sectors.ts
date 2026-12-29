@@ -1,6 +1,6 @@
 export const sectors = [
   {
-    slug:"enseignement-prive",name:"Enseignement privé",image:"/photos/formation-nv.webp",
+    slug:"enseignement-prive",name:"Enseignement privé",image:"/photos/secteurs/enseignement-prive.webp",alt:"Cours dans une salle de classe",
     title:"Anticipez les encaissements de votre école",
     intro:"Distinguez les frais de scolarité attendus des règlements reçus et préparez la rentrée selon les effectifs confirmés.",
     need:"Les inscriptions progressent, mais pourrez-vous couvrir les salaires du prochain trimestre ?",
@@ -9,7 +9,7 @@ export const sectors = [
     kpis:["Taux de recouvrement","Impayés par ancienneté","Effectif au seuil de rentabilité"],
     links:["tresorerie","excel-tableaux-de-bord","business-plans"]
   },{
-    slug:"maintenance-industrielle",name:"Maintenance industrielle",image:"/photos/services/iso-45001.webp",
+    slug:"maintenance-industrielle",name:"Maintenance industrielle",image:"/photos/secteurs/maintenance-industrielle.webp",alt:"Technicien au travail sur un équipement industriel",
     title:"Suivez chaque intervention jusqu’au règlement",
     intro:"Reliez les ordres de travail, les heures, les pièces et les validations du client pour connaître la marge de chaque contrat de maintenance.",
     need:"Quelles interventions terminées attendent encore un bon signé avant facturation ?",
@@ -18,7 +18,7 @@ export const sectors = [
     kpis:["Marge par contrat","Travaux terminés non facturés","Délai de validation"],
     links:["couts-rentabilite","applications-gestion","marches-publics"]
   },{
-    slug:"btp",name:"BTP",image:"/photos/services/risques.webp",
+    slug:"btp",name:"BTP",image:"/photos/secteurs/btp.webp",alt:"Deux professionnels consultent un plan sur un chantier",
     title:"Protégez la marge de chaque chantier",
     intro:"Rapprochez le budget initial, les engagements et les situations de travaux pour anticiper le coût final et les besoins de trésorerie.",
     need:"Un lot dépasse son budget. Quel sera l’impact sur la marge à la livraison ?",
@@ -27,7 +27,7 @@ export const sectors = [
     kpis:["Écart au budget","Marge à terminaison","Retenues à récupérer"],
     links:["couts-rentabilite","tresorerie","marches-publics"]
   },{
-    slug:"distribution",name:"Distribution",image:"/photos/iso-logistics-nv.webp",
+    slug:"distribution",name:"Distribution",image:"/photos/secteurs/distribution.webp",alt:"Préparation de commandes dans un entrepôt",
     title:"Arbitrez entre stock, marge et trésorerie",
     intro:"Repérez les références qui immobilisent du capital et les ventes dont la marge baisse après remises, retours et transport.",
     need:"Faut-il recommander un article très vendu si les clients règlent après l’échéance fournisseur ?",
@@ -36,7 +36,7 @@ export const sectors = [
     kpis:["Couverture en jours","Marge par référence","Créances échues"],
     links:["applications-gestion","automatisation","tresorerie"]
   },{
-    slug:"location-automobile",name:"Location automobile",image:"/photos/services/kpi.webp",
+    slug:"location-automobile",name:"Location automobile",image:"/photos/secteurs/location-automobile.webp",alt:"Véhicules alignés dans un parc automobile",
     title:"Mesurez la rentabilité de chaque véhicule",
     intro:"Reliez réservations, contrats et immobilisations aux dépenses du parc pour choisir les véhicules à conserver ou à renouveler.",
     need:"Une voiture souvent louée reste-t-elle rentable après les entretiens et les jours d’arrêt ?",
@@ -45,7 +45,7 @@ export const sectors = [
     kpis:["Taux d’utilisation","Jours d’immobilisation","Résultat par véhicule"],
     links:["applications-gestion","couts-rentabilite","financements-subventions"]
   },{
-    slug:"evenementiel",name:"Événementiel",image:"/photos/services/organisation-gestion-reunion.webp",
+    slug:"evenementiel",name:"Événementiel",image:"/photos/secteurs/evenementiel.webp",alt:"Salle de réception aménagée pour une conférence",
     title:"Sécurisez le budget avant le jour J",
     intro:"Du premier acompte au solde client, suivez les dépenses par événement et mesurez l’impact des changements de dernière minute.",
     need:"L’acompte client couvre-t-il les avances à verser au traiteur et aux prestataires techniques ?",
