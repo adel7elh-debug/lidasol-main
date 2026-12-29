@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      // Cache only the public homepage document, never the form or API.
+      {
+        source: "/",
+        missing: [{ type: "header", key: "rsc" }],
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=600, stale-while-revalidate=60" }],
+      },
     ];
   },
 };
