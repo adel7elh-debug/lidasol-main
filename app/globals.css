@@ -1267,3 +1267,26 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
 .nv-office a {color:var(--blue);text-decoration:underline}
 @media(max-width:1100px){.site-header .brand-logo{width:104px;height:68px}.desktop-nav{gap:14px}}
 @media(max-width:700px){.site-header .brand-logo{width:96px;height:62px}}
+
+/* Navigation des trois pôles NOVALIDA */
+@media (min-width:931px) {
+  .header-inner { position:relative }
+  .desktop-nav .nav-dropdown { position:static }
+  #desktop-services {
+    left:auto;right:0;top:calc(100% - 8px);width:min(890px,100%);
+    grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 8px;
+    overflow-y:auto;max-height:calc(100dvh - 100px)
+  }
+  .pole-column {padding:0 10px}
+  .pole-column + .pole-column {border-left:1px solid var(--line)}
+  .pole-column a {display:flex;align-items:center;min-height:43px;padding:9px 10px;font-size:13px;font-weight:500}
+  .pole-column a.pole-title {color:var(--navy);font-weight:750;font-size:14px;border-bottom:2px solid var(--gold);margin-bottom:5px}
+  .pole-column a:hover,.pole-column a:focus-visible {color:var(--navy);background:#eff4fa;text-decoration:underline;text-underline-offset:4px}
+}
+.pole-mobile summary {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:8px 12px;cursor:pointer;color:var(--navy);font-size:14px;font-weight:700;border-bottom:1px solid var(--line);list-style:none}
+.pole-mobile summary::-webkit-details-marker {display:none}
+.pole-mobile summary:after {content:"+";font-size:20px}
+.pole-mobile[open] summary:after {content:"−"}
+.pole-mobile[open] summary {border-bottom:2px solid var(--gold)}
+#mobile-services .pole-mobile a {background:white;padding-left:18px;font-weight:500}
+#mobile-services .pole-mobile .pole-overview {color:var(--navy);font-weight:700}

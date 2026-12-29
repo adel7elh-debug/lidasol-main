@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { poles } from "@/app/_data/poles";
 import { SERVICE_CATEGORIES, SHOW_REALISATIONS } from "@/app/_lib/site";
 
 const serviceLinks = SERVICE_CATEGORIES.map(({ title, href }) => [title, href] as const);
@@ -16,6 +17,24 @@ const aboutLinks = [
 
 type DropdownName = "Services";
 type MobileSectionName = "Services" | "À propos";
+
+function ServiceGroups({ mobile, close }: { mobile: boolean; close: () => void }) {
+  return poles.map(pole => {
+    const items = pole.objectives.map(([, href], index) => (
+      <Link key={href} href={href} onClick={close}>{pole.menu[index]}</Link>
+    ));
+    const overview = <Link className="pole-title" href={"/#" + pole.id} onClick={close}>{pole.title}</Link>;
+    return mobile ? (
+      <details className="pole-mobile" key={pole.id} name="service-poles">
+        <summary>{pole.title}</summary>
+        {items}
+        <Link className="pole-overview" href={"/#" + pole.id} onClick={close}>Voir tout le pôle →</Link>
+      </details>
+    ) : (
+      <div className="pole-column" key={pole.id}>{overview}{items}</div>
+    );
+  });
+}
 
 function MobileNavSection({ id, label, links, isOpen, onToggle, onLinkClick }: {
   id: string;
@@ -38,7 +57,7 @@ function MobileNavSection({ id, label, links, isOpen, onToggle, onLinkClick }: {
         <span className="mobile-submenu-icon" aria-hidden="true">+</span>
       </button>
       <div className="mobile-submenu" id={id} hidden={!isOpen}>
-        {links.map(([name, href]) => (
+        {label === "Services" ? (isOpen && <ServiceGroups mobile close={onLinkClick} />) : links.map(([name, href]) => (
           <Link href={href} key={href} onClick={onLinkClick}>{name}</Link>
         ))}
       </div>
@@ -58,7 +77,7 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
 }) {
   return (
     <details
-      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) || currentPath.startsWith("/conseil-accompagnement") || currentPath.startsWith("/accompagnement-iso") ? "is-active" : ""}`}
+      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) || currentPath.startsWith("/services/") || currentPath.startsWith("/conseil-accompagnement") || currentPath.startsWith("/accompagnement-iso") ? "is-active" : ""}`}
       open={isOpen}
       onMouseEnter={() => onOpen(label)}
       onMouseLeave={onScheduleClose}
@@ -74,7 +93,7 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
       }}
     >
       <summary
-        aria-haspopup="menu"
+        aria-controls="desktop-services"
         aria-expanded={isOpen}
         onClick={(event) => {
           event.preventDefault();
@@ -83,8 +102,8 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
       >
         {label}<span aria-hidden="true">⌄</span>
       </summary>
-      <div className="dropdown-panel">
-        {links.map(([name, href]) => <Link href={href} key={href} onClick={onClose} onMouseEnter={onCancelClose}>{name}</Link>)}
+      <div className="dropdown-panel" id="desktop-services" onMouseEnter={onCancelClose}>
+        <ServiceGroups mobile={false} close={onClose} />
       </div>
     </details>
   );
