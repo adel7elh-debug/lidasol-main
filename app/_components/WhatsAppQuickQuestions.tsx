@@ -16,7 +16,7 @@ const questions = [
   },
   {
     question: "Combien coûte un accompagnement ?",
-    answer: "La page Tarifs indique les prix en DH HT et leur unité. Pour un devis précis, indiquez le résultat souhaité, le nombre de personnes concernées et votre échéance.",
+    answer: "Chaque mission fait l’objet d’un devis personnalisé. Pour un devis précis, indiquez le résultat souhaité, le nombre de personnes concernées et votre échéance.",
   },
   {
     question: "Quelles certifications ISO accompagnez-vous ?",

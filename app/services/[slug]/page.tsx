@@ -23,7 +23,7 @@ export default async function FamilyPage(props:Props) {
   return <main>
     <PageHero eyebrow="Nos services" title={item.title} description={item.text}
       image={item.image} imageAlt="" breadcrumbs={[{label:"Services",href:"/#expertises"},{label:item.title,href:item.href}]}
-      primaryHref="#formules" primaryLabel="Voir les formules et tarifs"
+      primaryHref="#formules" primaryLabel="Demander un devis"
       whatsappMessage={"Bonjour NOVALIDA, je souhaite en savoir plus sur votre offre « "+item.title+" »."}/>
     <div className={styles.prices+" container"}>
       <section>
@@ -31,11 +31,11 @@ export default async function FamilyPage(props:Props) {
         <p>{item.example}</p>
         {item.related.length>0 && <nav className={styles.links}>{item.related.map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>}
       </section>
-      <OfferGroup i={item.page-2} title="Formules et tarifs en DH HT" id="formules"/>
+      <OfferGroup i={item.page-2} title="Choisissez votre prestation" id="formules"/>
       <div className={styles.links}>
         <Link className="button button-gold" href="/contact#diagnostic-form">Demander un diagnostic offert</Link>
         <Link href="/#expertises">Tous les services</Link>
-        <Link href="/tarifs">Comparer les tarifs</Link>
+        <Link href="/secteurs">Nos secteurs</Link>
       </div>
     </div>
   </main>;

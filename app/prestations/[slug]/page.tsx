@@ -32,7 +32,7 @@ export default async function BenefitPage(props:Props){
     <div className="container">
       <nav className={styles.jump} aria-label="Sur cette page">
         <a href="#priorites">Évaluer mon besoin</a><a href="#valeur">Cas pratique</a>
-        <a href="#methode">Déroulement</a><a href="#questions">Questions fréquentes</a><a href="#formules">Tarifs</a>
+        <a href="#methode">Déroulement</a><a href="#questions">Questions fréquentes</a><a href="#formules">Devis</a>
       </nav>
       <Diagnostic key={item.slug} questions={questions} contact={contact}/>
       <section id="valeur" className={styles.value}>
@@ -62,12 +62,12 @@ export default async function BenefitPage(props:Props){
       </section>
       <div className={prices.prices}>
         <p>Les livrables dépendent de la formule choisie. Nous précisons leur contenu dans le devis.</p>
-        <OfferGroup i={0} title="Tarifs indicatifs en DH HT" id="formules" labels={item.labels}/>
+        <OfferGroup i={0} title="Votre devis sur mesure" id="formules" labels={item.labels}/>
         <div className={prices.links}>
           <Link className="button button-gold" href={contact}>Diagnostic offert · 30 min</Link>
           <Link href={item.related}>Approfondir le sujet</Link>
           {item.slug==="formation" && <Link href="/formation">Catalogue des formations</Link>}
-          <Link href="/tarifs">Tous les tarifs</Link>
+          <Link href="/secteurs">Nos secteurs</Link>
         </div>
       </div>
     </div>

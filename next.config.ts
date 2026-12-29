@@ -7,12 +7,12 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
   "script-src-attr 'none'",
-  "connect-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "media-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self' blob:",
@@ -35,6 +35,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      {source:"/tarifs",destination:"/contact?devis=projet",permanent:true},
+      {source:"/catalogue-novalida.pdf",destination:"/contact?devis=projet",permanent:true},
       { source: "/conseil-accompagnement/diagnostic-entreprise", destination: "/gestion-organisation/diagnostic-organisationnel-iso", permanent: true },
       { source: "/conseil-accompagnement/optimisation-performance", destination: "/gestion-organisation/tableaux-de-bord-kpi", permanent: true },
       { source: "/conseil-accompagnement/accompagnement-managerial", destination: "/gestion-organisation/processus-responsabilites", permanent: true },

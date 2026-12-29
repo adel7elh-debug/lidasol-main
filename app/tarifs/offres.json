@@ -1,0 +1,308 @@
+[
+  {
+    "label": "Diagnostic d’entreprise",
+    "page": 2,
+    "formula": "Express",
+    "unit": "Mission"
+  },
+  {
+    "label": "Diagnostic d’entreprise",
+    "page": 2,
+    "formula": "Performance",
+    "unit": "Mission"
+  },
+  {
+    "label": "Diagnostic d’entreprise",
+    "page": 2,
+    "formula": "Global",
+    "unit": "Mission"
+  },
+  {
+    "label": "Direction financière externalisée",
+    "page": 2,
+    "formula": "Essentiel",
+    "unit": "Mois"
+  },
+  {
+    "label": "Direction financière externalisée",
+    "page": 2,
+    "formula": "Performance",
+    "unit": "Mois"
+  },
+  {
+    "label": "Direction financière externalisée",
+    "page": 2,
+    "formula": "Excellence",
+    "unit": "Mois"
+  },
+  {
+    "label": "Contrôle de gestion",
+    "page": 2,
+    "formula": "Unique",
+    "unit": "Mission"
+  },
+  {
+    "label": "Conseil en management",
+    "page": 3,
+    "formula": "Unique",
+    "unit": "Mois"
+  },
+  {
+    "label": "Conseil ponctuel",
+    "page": 3,
+    "formula": "Unique",
+    "unit": "Mission"
+  },
+  {
+    "label": "Gestion administrative",
+    "page": 3,
+    "formula": "Essentiel",
+    "unit": "Mois"
+  },
+  {
+    "label": "Gestion administrative",
+    "page": 3,
+    "formula": "Performance",
+    "unit": "Mois"
+  },
+  {
+    "label": "Gestion administrative",
+    "page": 3,
+    "formula": "Excellence",
+    "unit": "Mois"
+  },
+  {
+    "label": "Marchés publics 360°",
+    "page": 3,
+    "formula": "Unique",
+    "unit": "An"
+  },
+  {
+    "label": "Création d’entreprise",
+    "page": 4,
+    "formula": "Essentiel",
+    "unit": "Mission"
+  },
+  {
+    "label": "Création d’entreprise",
+    "page": 4,
+    "formula": "Performance",
+    "unit": "Mission"
+  },
+  {
+    "label": "Création d’entreprise",
+    "page": 4,
+    "formula": "Excellence",
+    "unit": "Mission"
+  },
+  {
+    "label": "Business plan et faisabilité",
+    "page": 4,
+    "formula": "Essentiel",
+    "unit": "Mission"
+  },
+  {
+    "label": "Business plan et faisabilité",
+    "page": 4,
+    "formula": "Performance",
+    "unit": "Mission"
+  },
+  {
+    "label": "Business plan et faisabilité",
+    "page": 4,
+    "formula": "Excellence",
+    "unit": "Mission"
+  },
+  {
+    "label": "Financements et subventions",
+    "page": 4,
+    "formula": "Essentiel",
+    "unit": "Mission"
+  },
+  {
+    "label": "Financements et subventions",
+    "page": 4,
+    "formula": "Performance",
+    "unit": "Mission"
+  },
+  {
+    "label": "Financements et subventions",
+    "page": 4,
+    "formula": "Excellence",
+    "unit": "Mission"
+  },
+  {
+    "label": "Pilotage de projets",
+    "page": 4,
+    "formula": "Unique",
+    "unit": "Mission"
+  },
+  {
+    "label": "Excel et tableaux de bord",
+    "page": 5,
+    "formula": "Essentiel",
+    "unit": "Projet"
+  },
+  {
+    "label": "Excel et tableaux de bord",
+    "page": 5,
+    "formula": "Performance",
+    "unit": "Projet"
+  },
+  {
+    "label": "Excel et tableaux de bord",
+    "page": 5,
+    "formula": "Excellence",
+    "unit": "Projet"
+  },
+  {
+    "label": "Modèle Excel prêt à utiliser",
+    "page": 5,
+    "formula": "Unique",
+    "unit": "Modèle"
+  },
+  {
+    "label": "Automatisation des processus",
+    "page": 5,
+    "formula": "Unique",
+    "unit": "Projet"
+  },
+  {
+    "label": "Application en ligne",
+    "page": 5,
+    "formula": "Unique",
+    "unit": "An"
+  },
+  {
+    "label": "Application sur mesure",
+    "page": 6,
+    "formula": "Unique",
+    "unit": "Projet"
+  },
+  {
+    "label": "Site vitrine",
+    "page": 6,
+    "formula": "Unique",
+    "unit": "Projet"
+  },
+  {
+    "label": "Boutique en ligne",
+    "page": 6,
+    "formula": "Unique",
+    "unit": "Projet"
+  },
+  {
+    "label": "Formation intra • 10 pers. maximum",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Groupe / jour"
+  },
+  {
+    "label": "Formation intra • 10 pers. maximum",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Groupe / jour"
+  },
+  {
+    "label": "Formation intra • 10 pers. maximum",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Groupe / jour"
+  },
+  {
+    "label": "Formation interentreprises",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Pers. / jour"
+  },
+  {
+    "label": "Formation interentreprises",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Pers. / jour"
+  },
+  {
+    "label": "Formation interentreprises",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Pers. / jour"
+  },
+  {
+    "label": "Formation individuelle",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Heure"
+  },
+  {
+    "label": "Formation individuelle",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Heure"
+  },
+  {
+    "label": "Formation individuelle",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Heure"
+  },
+  {
+    "label": "Classe en direct",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Accès"
+  },
+  {
+    "label": "Classe en direct",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Accès"
+  },
+  {
+    "label": "Classe en direct",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Accès"
+  },
+  {
+    "label": "Parcours étudiant",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Parcours étudiant",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Parcours étudiant",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Parcours entrepreneur",
+    "page": 7,
+    "formula": "Essentiel",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Parcours entrepreneur",
+    "page": 7,
+    "formula": "Performance",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Parcours entrepreneur",
+    "page": 7,
+    "formula": "Excellence",
+    "unit": "Parcours"
+  },
+  {
+    "label": "Formation à votre rythme",
+    "page": 7,
+    "formula": "Unique",
+    "unit": "Accès"
+  }
+]

@@ -1,3 +1,4 @@
+import { SectorList } from "./secteurs/SectorList";
 import { DecisionExamples } from "./_components/DecisionExamples";
 import { poles } from "@/app/_data/poles";
 import type { Metadata } from "next";
@@ -73,7 +74,7 @@ export default function Home() {
               <p className={styles.eyebrow}>Nos services</p>
               <h2 id="services-title">Quelle est votre priorité ?</h2>
             </div>
-            <p><Link className={styles.priceLink} href="/tarifs">Consulter les tarifs en DH HT →</Link></p>
+            <p><Link className={styles.priceLink} href="/contact?devis=projet#diagnostic-form">Demander un devis →</Link></p>
           </div>
           <nav className={styles.questions} aria-label="Vos questions">
             {poles.map(pole=><a key={pole.id} href={"#"+pole.id}>{pole.question}</a>)}
@@ -92,7 +93,7 @@ export default function Home() {
                     {pole.objectives.map(([label, href])=><li key={label}><Link href={href}>{label}</Link></li>)}
                   </ol>
                   <div className={styles.serviceLinks}>
-                    <Link href={"/tarifs#"+pole.id}>Voir les prestations et tarifs →</Link>
+                    <Link href={"/contact?devis="+pole.id+"#diagnostic-form"}>Demander un devis →</Link>
                   </div>
                 </div>
               </article>
@@ -101,6 +102,7 @@ export default function Home() {
         </div>
       </section>
 
+      <SectorList />
       <DecisionExamples />
 
       <section className={styles.approach} id="accompagnement" aria-labelledby="approach-title">

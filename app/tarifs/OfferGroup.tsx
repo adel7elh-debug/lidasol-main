@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { benefits } from "@/app/_data/benefits";
-import prices from "./prix.json";
+import offers from "./offres.json";
 import styles from "./tarifs.module.css";
 import {createWhatsAppUrl} from "@/app/_lib/site";
 
@@ -13,7 +13,7 @@ const details = [
   "En intra, un groupe comprend jusqu’à 10 personnes. Pour les parcours en ligne, la durée et les conditions d’accès sont précisées sur le devis."
 ];
 export function OfferGroup({i,title,id,pole=false,labels}:{i:number,title:string,id:string,pole?:boolean,labels?:string[]}){
-    const group=prices.filter(x=>{
+    const group=offers.filter(x=>{
       if(labels) return labels.includes(x.label);
       if(!pole) return x.page===i+2;
       if(x.page===3 && x.label==="Marchés publics 360°") return i===2;
@@ -26,9 +26,10 @@ export function OfferGroup({i,title,id,pole=false,labels}:{i:number,title:string
       <h3>{labels ? label : <Link className={styles.benefitLink} href={benefits.find(b=>b.labels.includes(label))!.href}>{label}<span>Voir les bénéfices →</span></Link>}</h3>
       <div>{group.filter(x=>x.label===label).map(x=><div className={styles.amount} key={x.formula}>
        <span>{x.formula==="Unique"?x.unit:x.formula+" · "+x.unit}</span>
-       <strong>{x.price===null?"Sur devis":(x.type.includes("ès")?"Dès ":"")+x.price.toLocaleString("fr-FR")+" DH"}</strong>
-      </div>)}</div>
-      <a aria-label={"Demander un devis sur WhatsApp pour "+label} href={createWhatsAppUrl("Bonjour NOVALIDA, je souhaite un devis pour la prestation suivante : "+label+".")}>Devis WhatsApp ↗</a>
+
+      </div>)}
+      </div><div><Link href={"/contact?devis=offre-"+offers.findIndex(o=>o.label===label)+"#diagnostic-form"}>Demander un devis</Link><br/>
+      <a aria-label={"Demander un devis sur WhatsApp pour "+label} href={createWhatsAppUrl("Bonjour NOVALIDA, je souhaite un devis pour la prestation suivante : "+label+".")}>Devis WhatsApp ↗</a></div>
      </div>)}
      {notes.map(n=><p key={n}>{details[n]}</p>)}
     </section>

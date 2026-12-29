@@ -70,6 +70,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Le service d’envoi est temporairement indisponible. Vous pouvez réessayer ou utiliser WhatsApp." }, { status: 503 });
   }
 
+  const kind=values.service.startsWith("Devis – ")?"devis":"Diagnostic 180° offert";
   const from = process.env.CONTACT_FORM_FROM?.trim() || "NOVALIDA Conseil & Management <diagnostic@lidasol.com>";
   const rows = [
     ["Nom et prénom", values.name],
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
     ["Message ou précision", values.message || "Aucune précision complémentaire"],
   ] as const;
   const plainText = [
-    "Nouvelle demande de Diagnostic 180° offert",
+    "Nouvelle demande de "+kind,
     "",
     ...rows.map(([label, value]) => `${label} : ${value}`),
   ].join("\n");
@@ -99,9 +100,9 @@ export async function POST(request: Request) {
         from,
         to: [CONTACT_EMAIL, "novalida.consulting@gmail.com"],
         reply_to: values.email,
-        subject: `[Diagnostic 180°] ${values.company} — ${values.name}`,
+        subject: `[${kind}] ${values.company} — ${values.name}`,
         text: plainText,
-        html: `<div style="margin:0;padding:32px;background:#f4f7fb;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfe6ef"><div style="padding:24px 28px;background:#071a3a;border-top:4px solid #d6a632"><p style="margin:0 0 7px;color:#e8c55d;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">NOVALIDA Conseil & Management</p><h1 style="margin:0;color:#ffffff;font-size:24px">Nouvelle demande de Diagnostic 180° offert</h1></div><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:0;padding:20px 28px;color:#68768a;font-size:12px;line-height:1.6">Cette demande a été envoyée depuis le formulaire sécurisé de www.lidasol.com. Répondez directement à cet email pour contacter ${escapeHtml(values.name)}.</p></div></div>`,
+        html: `<div style="margin:0;padding:32px;background:#f4f7fb;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfe6ef"><div style="padding:24px 28px;background:#071a3a;border-top:4px solid #d6a632"><p style="margin:0 0 7px;color:#e8c55d;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">NOVALIDA Conseil & Management</p><h1 style="margin:0;color:#ffffff;font-size:24px">Nouvelle demande de ${kind}</h1></div><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:0;padding:20px 28px;color:#68768a;font-size:12px;line-height:1.6">Cette demande a été envoyée depuis le formulaire sécurisé de www.lidasol.com. Répondez directement à cet email pour contacter ${escapeHtml(values.name)}.</p></div></div>`,
         tags: [{ name: "source", value: "site-diagnostic" }],
       }),
       signal: AbortSignal.timeout(12000),

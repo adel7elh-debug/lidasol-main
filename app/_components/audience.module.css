@@ -1,0 +1,6 @@
+.settings{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.panel{position:fixed;z-index:10000;bottom:14px;left:14px;width:min(380px,calc(100vw - 28px));background:#fff;color:#092849;padding:18px;border-radius:14px;border:1px solid #d5dfe9;box-shadow:0 8px 38px #001b3940;font:15px/1.48 system-ui;text-align:left}
+.panel p{font:inherit;color:#243d57;margin:6px 0 14px}
+.panel button{cursor:pointer;padding:10px 14px;font:inherit;font-weight:600;border-radius:9px;border:1px solid #0e3052;background:#0e3052;color:white;margin-right:8px}
+.panel button:hover{background:#224970}
+@media(max-width:480px){.panel{padding:13px;font-size:14px}}
