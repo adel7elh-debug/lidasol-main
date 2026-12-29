@@ -1,4 +1,4 @@
-import { families } from "@/app/_data/catalogue";
+import { poles } from "@/app/_data/poles";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,11 +21,6 @@ export const metadata: Metadata = {
     images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
 };
-
-const services = families.map(item=>({
-  ...item, imageAlt:"", imagePosition:"center",
-  links:[{href:item.href,label:"Découvrir les prestations et tarifs"},...item.related],
-}));
 
 const approachSteps = [
   {
@@ -55,9 +50,9 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>NOVALIDA Conseil & Management · Marrakech</p>
             <h1 id="home-title">Engagés à vos côtés,<br /><span>jusqu’au bout.</span></h1>
-            <p className={styles.heroLead}>Suivez vos marges, organisez le travail de vos équipes et automatisez les tâches répétitives. Nous accompagnons les TPE et PME au Maroc, du diagnostic à la mise en œuvre.</p>
+            <p className={styles.heroLead}>Structurez votre entreprise. Optimisez vos performances. Préparez demain.</p>
             <div className={styles.heroActions}>
-              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander un diagnostic</Link>
+              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Je réserve mon diagnostic offert</Link>
               <Link className={styles.secondaryLink} href="/tarifs">Voir les prestations et tarifs</Link>
             </div>
           </div>
@@ -65,7 +60,7 @@ export default function Home() {
             <div className={styles.heroPhoto}>
               <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
             </div>
-            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> Premier échange offert · 30 min</figcaption>
+            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> 30 minutes offertes · Sans engagement</figcaption>
           </figure>
         </div>
       </section>
@@ -75,22 +70,27 @@ export default function Home() {
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.eyebrow}>Nos services</p>
-              <h2 id="services-title">Des solutions concrètes<br />pour votre entreprise.</h2>
+              <h2 id="services-title">Vous vous posez<br />ces questions ?</h2>
             </div>
-            <p>Choisissez votre besoin.<br />Découvrez comment nous pouvons vous accompagner.</p>
           </div>
+          <nav className={styles.questions} aria-label="Vos questions">
+            {poles.map(pole=><a key={pole.id} href={"#"+pole.id}>{pole.question}</a>)}
+          </nav>
           <div className={styles.serviceGrid}>
-            {services.map(({ image, imageAlt, imagePosition, title, text, example, links }) => (
-              <article className={styles.serviceCard} key={title}>
+            {poles.map((pole,index) => (
+              <article className={styles.serviceCard} key={pole.id} id={pole.id}>
                 <div className={styles.serviceImage}>
-                  <Image src={image} alt={imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectPosition: imagePosition }} />
+                  <Image src={pole.image} alt="" fill sizes="(max-width: 930px) 100vw, 33vw" />
+                  <span>Pôle 0{index+1}</span>
                 </div>
                 <div className={styles.serviceBody}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <div className={styles.serviceExample}><span>En pratique</span><p>{example}</p></div>
+                  <h3>{pole.title}</h3>
+                  <p>{pole.text}</p>
+                  <ol className={styles.objectives}>
+                    {pole.objectives.map(([label, href])=><li key={label}><Link href={href}>{label}</Link></li>)}
+                  </ol>
                   <div className={styles.serviceLinks}>
-                    {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+                    <Link href={"/tarifs#"+pole.id}>Voir les prestations et tarifs →</Link>
                   </div>
                 </div>
               </article>

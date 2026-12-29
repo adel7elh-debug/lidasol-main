@@ -1,4 +1,4 @@
-import { families } from "@/app/_data/catalogue";
+import { poles } from "@/app/_data/poles";
 export const SITE_NAME = "NOVALIDA Conseil & Management";
 export const SITE_URL = "https://www.lidasol.com";
 export const PHONE_DISPLAY = "+212 663 667 848";
@@ -8,7 +8,7 @@ export const CONTACT_EMAIL = "contact@lidasol.com";
 export const LOCATION = "Marrakech, Maroc";
 export const SHOW_REALISATIONS = false;
 
-export const SERVICE_CATEGORIES = [...families.map(({title,href})=>({title,href})), {title:"Préparation à la certification ISO",href:"/iso"}];
+export const SERVICE_CATEGORIES = poles.map(({title,id})=>({title,href:"/#"+id}));
 
 export const whatsappMessages = {
   general: `Bonjour NOVALIDA Conseil & Management,

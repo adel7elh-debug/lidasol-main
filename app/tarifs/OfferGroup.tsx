@@ -10,8 +10,13 @@ const details = [
   "Le devis distingue la création des frais récurrents, notamment l’hébergement, les licences et la maintenance.",
   "En intra, un groupe comprend jusqu’à 10 personnes. Pour les parcours en ligne, la durée et les conditions d’accès sont précisées sur le devis."
 ];
-export function OfferGroup({i,title,id}:{i:number,title:string,id:string}){
-    const group=prices.filter(x=>x.page===i+2);
+export function OfferGroup({i,title,id,pole=false}:{i:number,title:string,id:string,pole?:boolean}){
+    const group=prices.filter(x=>{
+      if(!pole) return x.page===i+2;
+      if(x.page===3 && x.label==="Marchés publics 360°") return i===2;
+      return (x.page<=3 ? 0 : x.page===5 || x.page===6 ? 1 : 2)===i;
+    });
+    const notes = pole ? [[0],[3,4],[1,2,5]][i] : [i];
     return <section id={id}>
      <h2>{title}</h2>
      {[...new Set(group.map(x=>x.label))].map(label=><div className={styles.line} key={label}>
@@ -22,7 +27,7 @@ export function OfferGroup({i,title,id}:{i:number,title:string,id:string}){
       </div>)}</div>
       <a aria-label={"Demander un devis sur WhatsApp pour "+label} href={createWhatsAppUrl("Bonjour NOVALIDA, je souhaite un devis pour la prestation suivante : "+label+".")}>Devis WhatsApp ↗</a>
      </div>)}
-     <p>{details[i]}</p>
+     {notes.map(n=><p key={n}>{details[n]}</p>)}
     </section>
 ;
 }

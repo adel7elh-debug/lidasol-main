@@ -1,4 +1,4 @@
-import { families } from "@/app/_data/catalogue";
+import { poles } from "@/app/_data/poles";
 import {OfferGroup} from "./OfferGroup";
 import styles from "./tarifs.module.css";
 import Link from "next/link";
@@ -7,7 +7,7 @@ export const metadata = {
   description: "Comparez les formules NOVALIDA pour la gestion, les projets, la digitalisation et la formation. Montants indicatifs en dirhams HT.",
   alternates: {canonical: "/tarifs"},
 };
-const groups = families.map(item=>item.title);
+
 export default function Tarifs(){
  return <main className={styles.prices}>
   <div className={styles.intro}><div className="container">
@@ -17,8 +17,11 @@ export default function Tarifs(){
    <div className={styles.links}><Link className="button button-gold" href="/contact#diagnostic-form">Parler de mon projet</Link><a href="/catalogue-novalida.pdf" download>Télécharger le catalogue PDF</a></div>
   </div></div>
   <div className="container">
-   <nav className={styles.links} aria-label="Familles de prestations">{groups.map((title,i)=><a key={title} href={"#offre-"+i}>{title}</a>)}</nav>
-   {groups.map((title,i)=><OfferGroup key={title} i={i} title={title} id={"offre-"+i}/>)}
+   <nav className={styles.links} aria-label="Nos pôles">{poles.map(p=><a key={p.id} href={"#"+p.id}>{p.title}</a>)}</nav>
+   {poles.map((p,i)=><div key={p.id}>
+    {[[0,1],[3,4],[2,5]][i].map(n=><span key={n} id={"offre-"+n}/>)}
+    <OfferGroup pole i={i} title={"Pôle 0"+(i+1)+" — "+p.title} id={p.id}/>
+   </div>)}
   </div>
  </main>;
 }

@@ -8,7 +8,7 @@ import styles from "./WhatsAppQuickQuestions.module.css";
 const questions = [
   {
     question: "Quels services proposez-vous ?",
-    answer: "NOVALIDA vous accompagne en gestion financière, organisation et marchés publics, projets et financement, Excel et automatisation, applications et sites web, et formation professionnelle. Nous préparons aussi les équipes à la certification ISO.",
+    answer: "Nos trois pôles sont Conseil & Performance, Digitalisation & Technologie et Développement & Formation. Un diagnostic offert de 30 minutes vous aide à identifier votre priorité.",
   },
   {
     question: "Le Diagnostic 180° est-il offert ?",
