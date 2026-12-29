@@ -31,8 +31,10 @@
 
 .hero {
   position: relative;
-  padding-block: 54px;
-  background: var(--home-navy);
+  padding-block: 38px 52px;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse 42% 68% at 74% 24%, #1d5475 0%, transparent 78%), linear-gradient(115deg, #051d37, #082b4c 66%, #061e39);
   border-bottom: 1px solid var(--home-navy);
 }
 
@@ -42,7 +44,7 @@
 
 .heroLayout {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: 1.08fr minmax(0,1fr);
   align-items: center;
   gap: 54px;
 }
@@ -111,59 +113,6 @@
 .hero .secondaryLink:hover {
   color: white;
   text-decoration-color: white;
-}
-
-.heroVisual {
-  position: relative;
-  padding: 0 0 22px 22px;
-  min-width: 0;
-}
-
-.heroVisual::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 38px;
-  top: 36px;
-  bottom: 0;
-  border: 1px solid #d2a34d;
-  border-radius: 12px;
-}
-
-.heroPhoto {
-  position: relative;
-  aspect-ratio: 1.16;
-  overflow: hidden;
-  border-radius: 12px 64px 12px 12px;
-  background: #dce4ed;
-  box-shadow: 0 20px 44px -20px rgba(10, 35, 70, .3);
-}
-
-.heroPhoto img {
-  object-fit: cover;
-  object-position: 58% center;
-}
-
-.heroVisual figcaption {
-  position: absolute;
-  bottom: 0;
-  right: 20px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  max-width: calc(100% - 42px);
-  padding: 13px 17px;
-  border-radius: 6px;
-  color: white;
-  background: var(--home-navy);
-  font-size: .875rem;
-  line-height: 1.5;
-  box-shadow: 0 8px 24px rgba(10, 35, 70, .14);
-}
-
-.heroVisual figcaption svg {
-  flex-shrink: 0;
-  color: #edc779;
 }
 
 .clientSection {
@@ -605,15 +554,6 @@
     font-size: clamp(2.5rem, 5.5vw, 3rem);
   }
 
-  .heroPhoto {
-    aspect-ratio: .8;
-  }
-
-  .heroVisual figcaption {
-    right: 0;
-    padding-inline: 12px;
-  }
-
   .sectionHeading {
     align-items: start;
     flex-direction: column;
@@ -658,22 +598,6 @@
     max-width: 100%;
     font-size: 1rem;
     margin-top: 18px;
-  }
-
-  .heroPhoto {
-    aspect-ratio: 1.75;
-    border-top-right-radius: 40px;
-  }
-
-  .heroPhoto img {
-    object-position: 58% 38%;
-  }
-
-  .heroVisual figcaption {
-    bottom: 2px;
-    right: 8px;
-    font-size: .875rem;
-    max-width: calc(100% - 22px);
   }
 
   .references {
@@ -779,3 +703,36 @@
 .services{scroll-margin-top:88px}
 .hero h1{font-size:clamp(2.6rem,4.3vw,4.15rem)}
 @media(max-width:700px){.hero h1{font-size:clamp(1.9rem,8.5vw,3.6rem)}}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#b2d9ff35 .8px, transparent 1px) center / 22px 22px;
+  mask-image: radial-gradient(ellipse 48% 85% at 76% 50%, black, transparent);
+}
+.hero .promise {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dbe7f3;
+  font-size: .875rem;
+}
+.promise svg {color: var(--gold-light)}
+@media (max-width: 970px) and (min-width: 701px) {
+  .heroLayout {grid-template-columns: minmax(0,1fr) minmax(324px,1fr);gap:20px}
+  .hero h1 {font-size:clamp(1.875rem,4vw,2.5rem)}
+  .hero .heroLead {font-size:1rem;line-height:1.55}
+  .heroActions {gap:6px 16px}
+}
+@media (max-width: 700px) {
+  .hero {background:radial-gradient(ellipse 95% 35% at 50% 53%,#194766, transparent),#062340}
+  .heroLayout {grid-template-columns:minmax(0,1fr);gap:20px}
+  .heroActions {margin-top:20px;gap:6px 16px}
+  .hero .promise {font-size:.8rem;margin-top:6px}
+  .hero .eyebrow {margin-bottom:13px}
+  .hero .heroLead {margin-top:13px}
+  .hero::before {mask-image:radial-gradient(ellipse 75% 33% at 50% 57%,black,transparent)}
+}

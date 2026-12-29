@@ -1,3 +1,4 @@
+import { FinanceHero } from "./_components/FinanceHero";
 import { SectorList } from "./secteurs/SectorList";
 import { DecisionExamples } from "./_components/DecisionExamples";
 import { poles } from "@/app/_data/poles";
@@ -52,18 +53,14 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>NOVALIDA · Conseil aux TPE et PME du Maroc</p>
             <h1 id="home-title">Maîtrisez vos marges.<br /><span>Gagnez du temps.</span></h1>
-            <p className={styles.heroLead}>Depuis Marrakech, nous aidons les dirigeants à suivre leur trésorerie, à automatiser les tâches répétitives et à former leurs équipes sur leurs propres outils.</p>
+            <p className={styles.heroLead}>À Marrakech et partout au Maroc, nous vous aidons à suivre votre trésorerie, à automatiser vos tâches et à former vos équipes.</p>
             <div className={styles.heroActions}>
               <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander un diagnostic offert</Link>
               <Link className={styles.secondaryLink} href="#expertises">Explorer les services</Link>
             </div>
+            <p className={styles.promise}><ClipboardCheck aria-hidden="true" size={16} /> 30 minutes offertes · Sans engagement</p>
           </div>
-          <figure className={styles.heroVisual}>
-            <div className={styles.heroPhoto}>
-              <Image src="/photos/conseil.jpg" alt="Travail de conseil autour des indicateurs et de la gestion d’entreprise" fill priority sizes="(max-width: 700px) 100vw, 48vw" />
-            </div>
-            <figcaption><ClipboardCheck aria-hidden="true" size={16} /> 30 minutes offertes · Sans engagement</figcaption>
-          </figure>
+          <FinanceHero />
         </div>
       </section>
 
@@ -72,7 +69,7 @@ export default function Home() {
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.eyebrow}>Nos services</p>
-              <h2 id="services-title">Quelle est votre priorité ?</h2>
+              <h2 id="services-title">Quelle est votre priorité&nbsp;?</h2>
             </div>
             <p><Link className={styles.priceLink} href="/contact?devis=projet#diagnostic-form">Demander un devis →</Link></p>
           </div>
