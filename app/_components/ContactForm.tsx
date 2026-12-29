@@ -1,5 +1,6 @@
 "use client";
 
+import { validPhone } from "@/app/_lib/phone";
 import { FormEvent, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
@@ -26,7 +27,6 @@ const initialValues: FormValues = {
   message: "",
 };
 
-const phonePattern = /^[+\d][\d\s().-]{7,18}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm() {
@@ -53,7 +53,7 @@ export function ContactForm() {
     const nextErrors: Partial<Record<FieldName, string>> = {};
     if (!values.name.trim()) nextErrors.name = "Indiquez votre nom et prénom.";
     if (!values.company.trim()) nextErrors.company = "Indiquez votre entreprise.";
-    if (!phonePattern.test(values.phone.trim())) nextErrors.phone = "Indiquez un numéro de téléphone valide.";
+    if (!validPhone(values.phone.trim())) nextErrors.phone = "Indiquez un numéro de téléphone valide.";
     if (!emailPattern.test(values.email.trim())) nextErrors.email = "Indiquez un email professionnel valide.";
     if (!values.service.trim()) nextErrors.service = "Sélectionnez le service recherché.";
     return nextErrors;
@@ -79,9 +79,9 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      const result = await response.json().catch(() => null) as { error?: string; fields?: Partial<Record<FieldName, string>> } | null;
+      const result = await response.json().catch(() => null) as { ok?: boolean; error?: string; fields?: Partial<Record<FieldName, string>> } | null;
 
-      if (!response.ok) {
+      if (!response.ok || result?.ok !== true) {
         if (result?.fields) setErrors(result.fields);
         throw new Error(result?.error || "L’envoi n’a pas pu aboutir. Réessayez dans quelques instants.");
       }

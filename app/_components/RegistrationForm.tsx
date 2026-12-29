@@ -1,5 +1,6 @@
 "use client";
 
+import { validPhone } from "@/app/_lib/phone";
 import { FormEvent, useState } from "react";
 import { createWhatsAppUrl } from "@/app/_lib/site";
 
@@ -10,7 +11,6 @@ type FormValues = {
 };
 
 const initialValues: FormValues = { name: "", phone: "", whatsapp: "", email: "", city: "", company: "", role: "", training: "", level: "", mode: "Présentiel", participants: "1", message: "", consent: false, website: "" };
-const phonePattern = /^[+\d][\d\s().-]{7,18}$/;
 
 export function RegistrationForm({ options, defaultTraining = "" }: { options: Option[]; defaultTraining?: string }) {
   const [values, setValues] = useState<FormValues>({ ...initialValues, training: defaultTraining });
@@ -23,10 +23,14 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
   function validate() {
     const nextErrors: Record<string, string> = {};
     if (!values.name.trim()) nextErrors.name = "Indiquez votre nom complet.";
-    if (!phonePattern.test(values.phone.trim())) nextErrors.phone = "Indiquez un numéro de téléphone valide.";
-    if (!phonePattern.test(values.whatsapp.trim())) nextErrors.whatsapp = "Indiquez un numéro WhatsApp valide.";
-    if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) nextErrors.email = "Indiquez une adresse email valide.";
+    if (!validPhone(values.phone.trim())) nextErrors.phone = "Indiquez un numéro de téléphone valide.";
+    if (!validPhone(values.whatsapp.trim())) nextErrors.whatsapp = "Indiquez un numéro WhatsApp valide.";
+    if (values.email.trim() && !/^\S+@\S+\.\S+$/.test(values.email)) nextErrors.email = "Indiquez une adresse email valide.";
     if (!values.training) nextErrors.training = "Choisissez une formation.";
+    const count = Number(values.participants);
+    if (!Number.isInteger(count) || count < 1 || count > 250) {
+      nextErrors.participants = "Indiquez un nombre entier de 1 à 250 participants.";
+    }
     if (!values.consent) nextErrors.consent = "Votre accord est nécessaire pour être contacté.";
     return nextErrors;
   }
@@ -56,7 +60,7 @@ export function RegistrationForm({ options, defaultTraining = "" }: { options: O
         <Field label="Formation souhaitée" required error={errors.training} errorId="registration-training-error"><select value={values.training} onChange={(event) => update("training", event.target.value)} required aria-invalid={Boolean(errors.training)} aria-describedby={errors.training ? "registration-training-error" : undefined}><option value="">Choisir une formation</option>{options.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select></Field>
         <Field label="Niveau actuel"><input value={values.level} onChange={(event) => update("level", event.target.value)} placeholder="Débutant, intermédiaire…" /></Field>
         <Field label="Mode souhaité"><select value={values.mode} onChange={(event) => update("mode", event.target.value)}><option>Présentiel</option><option>À distance</option><option>Intra-entreprise</option></select></Field>
-        <Field label="Nombre de participants"><input type="number" min="1" max="250" value={values.participants} onChange={(event) => update("participants", event.target.value)} /></Field>
+        <Field label="Nombre de participants" required error={errors.participants} errorId="participants-error"><input type="number" required aria-invalid={Boolean(errors.participants)} aria-describedby={errors.participants ? "participants-error" : undefined} min="1" max="250" value={values.participants} onChange={(event) => update("participants", event.target.value)} /></Field>
         <Field label="Message / besoin particulier" wide><textarea rows={5} value={values.message} onChange={(event) => update("message", event.target.value)} /></Field>
       </div>
       <label className="consent"><input type="checkbox" checked={values.consent} onChange={(event) => update("consent", event.target.checked)} required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "registration-consent-error" : undefined} /> <span>J’accepte que NOVALIDA Conseil & Management me contacte concernant cette demande. <strong aria-hidden="true">*</strong></span></label>

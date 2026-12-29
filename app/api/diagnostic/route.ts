@@ -1,3 +1,4 @@
+import { validPhone } from "@/app/_lib/phone";
 import { CONTACT_EMAIL } from "@/app/_lib/site";
 
 type DiagnosticRequest = {
@@ -11,7 +12,6 @@ type DiagnosticRequest = {
 
 type FieldName = "name" | "company" | "phone" | "email" | "service" | "message";
 
-const phonePattern = /^[+\d][\d\s().-]{7,18}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function text(value: unknown, maxLength: number) {
@@ -37,6 +37,9 @@ export async function POST(request: Request) {
   let body: DiagnosticRequest;
   try {
     body = await request.json() as DiagnosticRequest;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return Response.json({ error: "Demande invalide." }, { status: 400 });
+    }
   } catch {
     return Response.json({ error: "La demande envoyée est invalide." }, { status: 400 });
   }
@@ -53,7 +56,7 @@ export async function POST(request: Request) {
 
   if (!values.name) fields.name = "Indiquez votre nom et prénom.";
   if (!values.company) fields.company = "Indiquez votre entreprise.";
-  if (!phonePattern.test(values.phone)) fields.phone = "Indiquez un numéro de téléphone valide.";
+  if (!validPhone(values.phone)) fields.phone = "Indiquez un numéro de téléphone valide.";
   if (!emailPattern.test(values.email)) fields.email = "Indiquez un email professionnel valide.";
   if (!values.service) fields.service = "Sélectionnez le service recherché.";
 
