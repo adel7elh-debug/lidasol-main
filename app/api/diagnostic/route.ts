@@ -79,9 +79,14 @@ export async function POST(request: Request) {
   const subjectLabel = sector
     ? `DEMANDE DE DEVIS – ${sector.name.toLocaleUpperCase("fr-FR")}`
     : isQuote ? "DEMANDE DE DEVIS" : kind;
-  const subject = `[${subjectLabel}] ${values.company} — ${values.name}`.replace(/\s+/g, " ");
+  const requestId = crypto.randomUUID();
+  // Keep the reference outside brackets so Gmail separates repeat requests.
+  const reference = isQuote ? "DV-" + requestId.replaceAll("-", "").slice(0, 10).toUpperCase() : "";
+  const subject = [`[${subjectLabel}]`, reference, values.company, "—", values.name]
+    .filter(Boolean).join(" ").replace(/\s+/g, " ");
   const from = process.env.CONTACT_FORM_FROM?.trim() || "NOVALIDA Conseil & Management <diagnostic@lidasol.com>";
   const rows = [
+    ...(reference ? [["Référence", reference]] : []),
     ["Nom et prénom", values.name],
     ["Entreprise", values.company],
     ["Téléphone / WhatsApp", values.phone],
@@ -103,7 +108,7 @@ export async function POST(request: Request) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        "Idempotency-Key": `diagnostic-${crypto.randomUUID()}`,
+        "Idempotency-Key": `diagnostic-${requestId}`,
       },
       body: JSON.stringify({
         from,
