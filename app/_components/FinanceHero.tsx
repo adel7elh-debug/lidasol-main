@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
+import {Prism} from "./Prism";
 import css from "./FinanceHero.module.css";
 
 const months = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin"];
@@ -46,6 +47,7 @@ function Brand() {
 }
 
 export function FinanceHero(){
+  const [columns,setColumns]=useState(false);
   const [metric, setMetric] = useState(0);
   const [month, setMonth] = useState(5);
   const current = series[metric];
@@ -70,25 +72,33 @@ export function FinanceHero(){
       <div className={css.graph}>
         <div className={css.plot} aria-hidden="true">
           {[0,1,2].map(i=><span key={i} className={css.tick} style={{top:i*50+"%"}} data-label={format(current.max*(1-i/2))}/>)}
-          <svg key={metric} viewBox="0 0 500 100" preserveAspectRatio="none" fill="none">
+          {!columns && <><svg key={metric} viewBox="0 0 500 100" preserveAspectRatio="none" fill="none">
             <defs><linearGradient id="nv-area" x1="0" x2="0" y1="0" y2="1">
               <stop stopColor="#ffcc74" stopOpacity=".35"/><stop offset="1" stopColor="#ebb565" stopOpacity=".01"/>
             </linearGradient></defs>
             <path d={line+" V 100 H 0 Z"} fill="url(#nv-area)"/>
             <path d={line} stroke="#f7c572" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
           </svg>
-          <i className={css.cursor} style={{left:month*20+"%",top:heights[month]+"%"}}/>
+          <i className={css.cursor} style={{left:month*20+"%",top:heights[month]+"%"}}/></>}
         </div>
         <div className={css.months} role="group" aria-label="Choisir le mois">
           {months.map((label,i)=><button type="button" key={label} aria-pressed={month===i}
             aria-label={label+" • "+current.name+" "+format(current.data[i])+" DH"}
             onClick={()=>setMonth(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")setMonth(i)}}>
-            <i style={{top:heights[i]+"%"}}/><span>{shortMonths[i]}</span></button>)}
+            {columns ? <Prism ratio={current.data[i]/current.max} tone={month===i?"gold":"blue"}/> : <i style={{top:heights[i]+"%"}}/>}<span>{shortMonths[i]}</span></button>)}
         </div>
       </div>
+      <div className={css.summary}>
       <div className={css.note} aria-live="polite" aria-atomic="true">
         <span className={css.sr}>{current.name} {format(value)} DH. </span>
         <b>{months[month]}</b><span>{change}</span>
+      </div>
+      <button type="button" className={css.toggle} aria-label={columns?"Afficher la courbe":"Afficher les barres 3D"} onClick={()=>setColumns(!columns)}>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d={columns?"M1 13L6 6L10 9L15 2":"M3 15V9M8 15V5M13 15V1"}/>
+        </svg>
+        {columns?"Courbe":"Barres 3D"}
+      </button>
       </div>
     </section>
   </div>;

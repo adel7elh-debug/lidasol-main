@@ -1300,3 +1300,21 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
   body.nv-interacting .whatsapp-float[aria-expanded="false"],
   body.nv-interacting button[aria-label="Revenir en haut de la page"] {visibility:hidden;pointer-events:none}
 }
+
+/* Native feedback for navigation, service cards and form controls. */
+@media (prefers-reduced-motion: no-preference) {
+  #main-content :is([data-lift],.article-card,.training-card,.feature-card,.linked-card) {
+    transition:transform .28s ease,box-shadow .28s ease,background-color .25s,border-color .25s;
+  }
+  #main-content .button > svg {transition:translate .2s ease}
+  #main-content :is(.button,button:not(:disabled),[data-lift]):active {scale:.985}
+  @media (hover:hover) and (pointer:fine) {
+    #main-content :is([data-lift],.article-card,.training-card,.feature-card,.linked-card):hover {
+      transform:perspective(1050px) translateY(-4px) rotateX(1.1deg) rotateY(-.8deg);
+      box-shadow:0 18px 35px -19px #06274766;
+    }
+    #main-content .button-gold:hover {box-shadow:0 10px 24px #bd8a384d,inset 0 1px #fff9}
+    #main-content .button-gold:hover > svg {translate:3px 0}
+    #main-content [data-lift] a:hover {text-underline-offset:5px}
+  }
+}

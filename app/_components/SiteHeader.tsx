@@ -111,6 +111,29 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    const changed = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    const main = document.querySelector("#main-content main");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!main || reduced.matches || !main.animate) return;
+    // The content stays visible even without motion support or while JS loads.
+    const entry = changed ? main.animate([{opacity:.78},{opacity:1}],{duration:210,easing:"ease-out"}) : null;
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries=>{
+      for(const item of entries){
+        if(!item.isIntersecting) continue;
+        observer.unobserve(item.target);
+        if(reduced.matches || item.boundingClientRect.top<80) continue;
+        item.target.animate([{opacity:.65,translate:"0 14px"},{opacity:1,translate:"0 0"}],
+          {duration:400,easing:"cubic-bezier(.2,.7,.3,1)"});
+      }
+    });
+    main.querySelectorAll(":scope > section:not(:first-child) > .container, [data-lift], .article-card, .training-card")
+      .forEach(el=>observer.observe(el));
+    return ()=>{observer.disconnect();entry?.cancel()};
+  }, [pathname]);
   const [activeDropdown, setActiveDropdown] = useState<DropdownName | null>(null);
   const [activeMobileSection, setActiveMobileSection] = useState<MobileSectionName | null>(null);
   const closeTimer = useRef<number | null>(null);

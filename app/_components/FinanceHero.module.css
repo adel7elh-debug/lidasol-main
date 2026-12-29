@@ -148,7 +148,7 @@
   text-align:right;
 
 }
-.tick::before {content:attr(data-label);position:absolute;right:calc(100% + 10px);top:-8px;white-space:nowrap}
+.tick::before {content:attr(data-label);position:absolute;right:calc(100% + 21px);top:-8px;white-space:nowrap}
 .cursor {
   position:absolute;
   bottom:0;
@@ -162,7 +162,7 @@
   inset:0;
 }
 .months button {position:relative;color:#ccdaea;border-radius:4px}
-.months button i {
+.months button > i {
   position:absolute;
   background:#103452;
   border:2px solid #f5c77a;
@@ -171,7 +171,7 @@
   left:50%;
   transform:translate(-50%,-50%);
 }
-.months button span {
+.months button > span:last-child {
   position:absolute;
   top:100%;
   left:0;
@@ -181,16 +181,15 @@
   height:36px;
   font-size:.81rem;
 }
-.months [aria-pressed=true] i {
+.months [aria-pressed=true] > i {
   background:#ffdb92;
   border-color:#ffe4b0;
   box-shadow:0 0 0 5px #ffc45c32, 0 0 14px #ffc45ca6;
   width:11px;height:11px;
 }
-.months [aria-pressed=true] span {color:#ffda91;font-weight:700}
+.months [aria-pressed=true] > span:last-child {color:#ffda91;font-weight:700}
 .note {
-  border-top:1px solid #c2e1fc29;
-  padding-top:11px;
+
   color:#cedff0;
   font-size:.84rem;
   flex-wrap:wrap;
@@ -201,14 +200,14 @@
 @container (max-width:430px){
   .board {padding:15px 12px 13px;border-radius:16px}
   .head strong {font-size:.91rem;gap:6px}
-  .head span,.months button span {font-size:.75rem}
+  .head span,.months button > span:last-child {font-size:.75rem}
   .metrics {margin:13px 0 18px;gap:4px}
   .metrics button {padding:8px 5px;text-align:center}
   .metrics span {font-size:clamp(11px,3.5cqw,13px)}
   .metrics b {font-size:clamp(16px,5cqw,20px)}
-  .graph {height:86px;margin-left:31px}
+  .graph {height:86px;margin-left:36px}
   .tick {font-size:10px}
-  .tick::before {right:calc(100% + 4px)}
+  .tick::before {right:calc(100% + 15px)}
   .note {font-size:.78rem}
   .stage {margin-bottom:14px}
 }
@@ -222,4 +221,35 @@
 @media(prefers-reduced-motion:reduce){
   .model,.metrics button,.face::after,.plot svg {transition:none;animation:none}
   .visual .logo {cursor:default}
+}
+.months {--bar-depth:8px;--bar-width:30px}
+.summary {
+  border-top:1px solid #c2e1fc29;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding-top:8px;
+  min-height:48px;
+}
+.visual .toggle {
+  display:inline-flex;
+  flex:none;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  width:108px;
+  min-height:40px;
+  font-weight:600;
+  font-size:.82rem;
+  border-radius:8px;
+  border:1px solid #7192ad;
+  color:#ffda91;
+  transition:background-color .18s,border-color .18s;
+}
+.visual .toggle:is(:hover,:focus-visible){background-color:#204563;border-color:#ffda91}
+@container (max-width:430px){
+  .note {display:grid;gap:1px}
+  .visual .toggle {font-size:.77rem;gap:4px;width:88px;min-height:44px}
+  .months {--bar-depth:6px}
 }

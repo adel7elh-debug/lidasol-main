@@ -79,9 +79,9 @@ export default function Home() {
           </nav>
           <div className={styles.serviceGrid}>
             {poles.map((pole,index) => (
-              <article className={styles.serviceCard} key={pole.id} id={pole.id}>
+              <article data-lift="" className={styles.serviceCard} key={pole.id} id={pole.id}>
                 <div className={styles.serviceImage}>
-                  <Image src={pole.image} alt="" fill sizes="(max-width: 930px) 100vw, 33vw" />
+                  <Image src={pole.id==="conseil-performance"?"/photos/reunion-accueil.webp":pole.image} alt="" fill sizes="(max-width: 930px) 100vw, 33vw" />
                   <Scene place="pole" model={pole.id} label={pole.title}/>
                   <span>Pôle 0{index+1}</span>
                 </div>
