@@ -12,11 +12,11 @@ const questions = [
   },
   {
     question: "Le Diagnostic 180° est-il offert ?",
-    answer: "Oui. Un premier échange permet de comprendre votre situation et vos priorités. Le périmètre d’un accompagnement est ensuite défini avec vous.",
+    answer: "Oui, les 30 premières minutes sont offertes et sans engagement. Nous identifions une priorité et une première action. Toute étude approfondie fait ensuite l’objet d’un devis.",
   },
   {
     question: "Combien coûte un accompagnement ?",
-    answer: "Le tarif dépend du besoin, du périmètre et des livrables. Présentez votre projet pour demander une proposition adaptée.",
+    answer: "La page Tarifs indique les prix en DH HT et leur unité. Pour un devis précis, indiquez le résultat souhaité, le nombre de personnes concernées et votre échéance.",
   },
   {
     question: "Quelles certifications ISO accompagnez-vous ?",

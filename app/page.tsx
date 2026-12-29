@@ -1,3 +1,4 @@
+import { DecisionExamples } from "./_components/DecisionExamples";
 import { poles } from "@/app/_data/poles";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,10 +9,10 @@ import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
 
-const description = "NOVALIDA accompagne les TPE et PME au Maroc pour organiser leur gestion, automatiser leurs tâches, préparer leur certification ISO et former leurs équipes.";
+const description = "Cabinet de conseil à Marrakech pour les TPE et PME du Maroc. Pilotage des marges, trésorerie, automatisation Excel et formation. Diagnostic de 30 minutes offert.";
 
 export const metadata: Metadata = {
-  title: "Conseil en gestion, digitalisation et formation au Maroc",
+  title: "Conseil en gestion pour TPE et PME au Maroc",
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -25,18 +26,18 @@ export const metadata: Metadata = {
 const approachSteps = [
   {
     icon: MessageCircle,
-    title: "Un échange pour comprendre",
-    text: "Nous identifions votre besoin et vos priorités.",
+    title: "30 minutes pour choisir une priorité",
+    text: "Vous décrivez un blocage. Ensemble, nous identifions une première action à tester, sans engagement.",
   },
   {
     icon: ClipboardCheck,
-    title: "Un plan d’action adapté",
-    text: "Vous connaissez les actions, les livrables et les étapes.",
+    title: "Un devis avant de démarrer",
+    text: "Si vous souhaitez aller plus loin, nous précisons les livrables, le calendrier et le prix de la mission.",
   },
   {
     icon: UsersRound,
-    title: "Une mise en place accompagnée",
-    text: "Nous déployons la solution avec votre équipe.",
+    title: "Une prise en main avec votre équipe",
+    text: "Nous testons la solution sur un dossier de votre entreprise et vérifions que vos collaborateurs savent la réutiliser.",
   },
 ];
 
@@ -48,12 +49,12 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`container ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>NOVALIDA Conseil & Management · Marrakech</p>
-            <h1 id="home-title">Engagés à vos côtés,<br /><span>jusqu’au bout.</span></h1>
-            <p className={styles.heroLead}>Structurez votre entreprise. Optimisez vos performances. Préparez demain.</p>
+            <p className={styles.eyebrow}>NOVALIDA · Conseil aux TPE et PME du Maroc</p>
+            <h1 id="home-title">Maîtrisez vos marges.<br /><span>Gagnez du temps.</span></h1>
+            <p className={styles.heroLead}>Depuis Marrakech, nous aidons les dirigeants à suivre leur trésorerie, à automatiser les tâches répétitives et à former leurs équipes sur leurs propres outils.</p>
             <div className={styles.heroActions}>
-              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Je réserve mon diagnostic offert</Link>
-              <Link className={styles.secondaryLink} href="/tarifs">Voir les prestations et tarifs</Link>
+              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander un diagnostic offert</Link>
+              <Link className={styles.secondaryLink} href="#expertises">Explorer les services</Link>
             </div>
           </div>
           <figure className={styles.heroVisual}>
@@ -70,8 +71,9 @@ export default function Home() {
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.eyebrow}>Nos services</p>
-              <h2 id="services-title">Vous vous posez<br />ces questions ?</h2>
+              <h2 id="services-title">Quelle est votre priorité ?</h2>
             </div>
+            <p><Link className={styles.priceLink} href="/tarifs">Consulter les tarifs en DH HT →</Link></p>
           </div>
           <nav className={styles.questions} aria-label="Vos questions">
             {poles.map(pole=><a key={pole.id} href={"#"+pole.id}>{pole.question}</a>)}
@@ -99,6 +101,8 @@ export default function Home() {
         </div>
       </section>
 
+      <DecisionExamples />
+
       <section className={styles.approach} id="accompagnement" aria-labelledby="approach-title">
         <div className={`container ${styles.approachLayout}`}>
           <div className={styles.approachPhoto}>
@@ -106,7 +110,7 @@ export default function Home() {
           </div>
           <div className={styles.approachCopy}>
             <p className={styles.eyebrow}>Comment nous travaillons</p>
-            <h2 id="approach-title">Votre projet, accompagné<br /><span>à chaque étape.</span></h2>
+            <h2 id="approach-title">Engagés à vos côtés,<br /><span>jusqu’au bout.</span></h2>
             <ul className={styles.approachSteps}>
               {approachSteps.map(({ icon: Icon, title, text }) => (
                 <li key={title}>
@@ -129,7 +133,7 @@ export default function Home() {
           <div>
             <p className={styles.eyebrow}><ClipboardCheck aria-hidden="true" size={19} /> Diagnostic 180° offert</p>
             <h2 id="contact-title">Faisons le point<br /><span>sur votre entreprise.</span></h2>
-            <p>Un projet à lancer ou une difficulté à résoudre ? Décrivez votre situation pour identifier vos priorités et cadrer les premières actions avec NOVALIDA.</p>
+            <p>Un client paie en retard ? Vos devis laissent trop peu de marge ? Décrivez votre situation. Nous vous recontactons pour convenir d’un échange de 30 minutes.</p>
           </div>
           <div className={styles.contactActions}>
             <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon Diagnostic 180° offert</Link>

@@ -4,6 +4,7 @@ import { validPhone } from "@/app/_lib/phone";
 import { FormEvent, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
+import { poles } from "@/app/_data/poles";
 import { SERVICE_CATEGORIES, whatsappMessages } from "@/app/_lib/site";
 
 type FormValues = {
@@ -29,8 +30,8 @@ const initialValues: FormValues = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactForm() {
-  const [values, setValues] = useState<FormValues>(initialValues);
+export function ContactForm({selected}:{selected?:string}) {
+  const [values, setValues] = useState<FormValues>({...initialValues,service:selected || initialValues.service});
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [submissionError, setSubmissionError] = useState("");
@@ -99,7 +100,7 @@ export function ContactForm() {
       <div className="lead-form diagnostic-success" id="diagnostic-form" role="status" aria-live="polite">
         <CheckCircle2 aria-hidden="true" size={34} />
         <h2>Demande bien reçue</h2>
-        <p>Merci ! Votre demande de Diagnostic 180° a bien été reçue. Notre équipe vous contactera prochainement.</p>
+        <p>Merci ! Nous vous recontacterons pour convenir d’un créneau de 30 minutes. Vous pouvez déjà préparer un exemple de la situation que vous souhaitez améliorer.</p>
         <WhatsAppButton message={whatsappMessages.diagnostic} label="Échanger maintenant sur WhatsApp" className="button button-whatsapp" />
       </div>
     );
@@ -107,15 +108,16 @@ export function ContactForm() {
 
   return (
     <form className="lead-form" id="diagnostic-form" onSubmit={submit} noValidate aria-busy={status === "loading"}>
+      <div className="nv-form-intro"><h2>Votre diagnostic offert</h2><p>30 minutes sans engagement. Nous vous recontactons pour fixer le rendez-vous.</p></div>
       <div className="form-grid">
         <label className="field"><span>Nom et prénom *</span><input id="diagnostic-name" value={values.name} onChange={(event) => update("name", event.target.value)} autoComplete="name" required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "diagnostic-name-error" : undefined} />{errors.name ? <small className="field-error" id="diagnostic-name-error">{errors.name}</small> : null}</label>
         <label className="field"><span>Entreprise *</span><input id="diagnostic-company" value={values.company} onChange={(event) => update("company", event.target.value)} autoComplete="organization" required aria-invalid={Boolean(errors.company)} aria-describedby={errors.company ? "diagnostic-company-error" : undefined} />{errors.company ? <small className="field-error" id="diagnostic-company-error">{errors.company}</small> : null}</label>
         <label className="field"><span>Téléphone / WhatsApp *</span><input id="diagnostic-phone" type="tel" value={values.phone} onChange={(event) => update("phone", event.target.value)} inputMode="tel" autoComplete="tel" required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "diagnostic-phone-error" : undefined} />{errors.phone ? <small className="field-error" id="diagnostic-phone-error">{errors.phone}</small> : null}</label>
         <label className="field"><span>Email professionnel *</span><input id="diagnostic-email" type="email" value={values.email} onChange={(event) => update("email", event.target.value)} autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "diagnostic-email-error" : undefined} />{errors.email ? <small className="field-error" id="diagnostic-email-error">{errors.email}</small> : null}</label>
-        <label className="field wide"><span>Service recherché / besoin *</span><select id="diagnostic-service" value={values.service} onChange={(event) => update("service", event.target.value)} required aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? "diagnostic-service-error" : undefined}><option>Diagnostic 180° offert</option>{SERVICE_CATEGORIES.map(({ title, href }) => <option key={href} value={title}>{title}</option>)}<option>Préparation à la certification ISO</option><option>Autre besoin</option></select>{errors.service ? <small className="field-error" id="diagnostic-service-error">{errors.service}</small> : null}</label>
-        <label className="field wide"><span>Message ou précision (optionnel)</span><textarea id="diagnostic-message" rows={5} placeholder="Ajoutez, si nécessaire, quelques éléments utiles sur votre situation ou vos priorités." value={values.message} onChange={(event) => update("message", event.target.value)} /></label>
+        <label className="field wide"><span>Service recherché / besoin *</span><select id="diagnostic-service" value={values.service} onChange={(event) => update("service", event.target.value)} required aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? "diagnostic-service-error" : undefined}><option>Diagnostic 180° offert</option>{SERVICE_CATEGORIES.map(({ title, href }) => <option key={href} value={title}>{title}</option>)}{poles.map(p=><optgroup key={p.id} label={p.title}>{p.menu.map(name=><option key={name}>{name}</option>)}</optgroup>)}<option>Préparation à la certification ISO</option><option>Autre besoin</option></select>{errors.service ? <small className="field-error" id="diagnostic-service-error">{errors.service}</small> : null}</label>
+        <label className="field wide"><span>Message ou précision (optionnel)</span><textarea id="diagnostic-message" rows={5} placeholder="Exemple : je souhaite connaître la marge de chaque chantier avant de préparer mes prochains devis." value={values.message} onChange={(event) => update("message", event.target.value)} /></label>
       </div>
-      <div className="form-submit diagnostic-form-submit"><button className="button button-gold diagnostic-submit" type="submit" disabled={status === "loading"}>{status === "loading" ? <><span className="button-spinner" aria-hidden="true" /> Envoi en cours…</> : "Demander mon Diagnostic 180° offert"}</button><small>Vos informations sont envoyées de manière sécurisée à l’équipe NOVALIDA pour traiter uniquement cette demande.</small></div>
+      <div className="form-submit diagnostic-form-submit"><button className="button button-gold diagnostic-submit" type="submit" disabled={status === "loading"}>{status === "loading" ? <><span className="button-spinner" aria-hidden="true" /> Envoi en cours…</> : "Demander mon Diagnostic 180° offert"}</button><small>NOVALIDA utilise ces informations pour répondre à votre demande. Évitez de communiquer des données confidentielles.</small></div>
       {status === "error" ? <p className="form-message error" role="alert">{submissionError}</p> : null}
     </form>
   );

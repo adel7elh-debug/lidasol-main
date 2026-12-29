@@ -17,23 +17,24 @@ async function getOffer({params}:Props){
 export async function generateMetadata(props:Props){
   const item=await getOffer(props);
   return {title:item.title,description:item.gain,alternates:{canonical:item.href},
-    openGraph:{title:item.title,description:item.gain,url:item.href}};
+    openGraph:{title:item.title+" | NOVALIDA",description:item.gain,url:item.href,images:[{url:item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp",alt:item.title}]}};
 }
 export default async function BenefitPage(props:Props){
   const item=await getOffer(props);
   const {questions,steps,table,faq}=missions[item.slug as keyof typeof missions];
+  const contact="/contact?service="+item.slug+"#diagnostic-form";
   return <main>
     <PageHero eyebrow="Ce que vous gagnez" title={item.title} description={item.gain}
       image={item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp"} imageAlt=""
       breadcrumbs={[{label:item.pole.title,href:"/#"+item.pole.id},{label:item.title,href:item.href}]}
-      primaryHref="#valeur" primaryLabel="Voir un exemple concret"
+      primaryHref={contact} primaryLabel="Demander un diagnostic offert"
       whatsappMessage={"Bonjour NOVALIDA, je souhaite discuter de mes besoins en "+item.title+"."}/>
     <div className="container">
       <nav className={styles.jump} aria-label="Sur cette page">
         <a href="#priorites">Évaluer mon besoin</a><a href="#valeur">Cas pratique</a>
         <a href="#methode">Déroulement</a><a href="#questions">Questions fréquentes</a><a href="#formules">Tarifs</a>
       </nav>
-      <Diagnostic key={item.slug} questions={questions}/>
+      <Diagnostic key={item.slug} questions={questions} contact={contact}/>
       <section id="valeur" className={styles.value}>
         <div className={styles.example}>
           <span>Exemple illustratif</span>
@@ -63,7 +64,7 @@ export default async function BenefitPage(props:Props){
         <p>Les livrables dépendent de la formule choisie. Nous précisons leur contenu dans le devis.</p>
         <OfferGroup i={0} title="Tarifs indicatifs en DH HT" id="formules" labels={item.labels}/>
         <div className={prices.links}>
-          <Link className="button button-gold" href="/contact#diagnostic-form">Diagnostic offert · 30 min</Link>
+          <Link className="button button-gold" href={contact}>Diagnostic offert · 30 min</Link>
           <Link href={item.related}>Approfondir le sujet</Link>
           {item.slug==="formation" && <Link href="/formation">Catalogue des formations</Link>}
           <Link href="/tarifs">Tous les tarifs</Link>

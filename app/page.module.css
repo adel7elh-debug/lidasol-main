@@ -775,3 +775,7 @@
 @media(max-width:930px){.serviceGrid,.questions{grid-template-columns:1fr}.questions{gap:8px}.serviceImage{height:clamp(140px,38vw,270px)}}
 .serviceCard:target{border-color:#b88425;box-shadow:0 0 0 2px #d7ac57}
 @media(min-width:1150px){.serviceBody>p{min-height:3.2em}.serviceCard h3{min-height:1.25em}}
+.home .priceLink{color:#123c60;font-weight:650;text-decoration:underline;text-underline-offset:5px}
+.services{scroll-margin-top:88px}
+.hero h1{font-size:clamp(2.6rem,4.3vw,4.15rem)}
+@media(max-width:700px){.hero h1{font-size:clamp(1.9rem,8.5vw,3.6rem)}}

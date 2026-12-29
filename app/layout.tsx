@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: "Digitalisation, conseil, pilotage, ISO et formations pour les TPE et PME au Maroc.",
     url: SITE_URL,
-    images: [{ url: absoluteUrl("/novalida-social.jpg"), width: 1200, height: 630, alt: "NOVALIDA Conseil & Management — cinq activités pour développer votre entreprise" }],
+    images: [{ url: absoluteUrl("/novalida-social.jpg"), width: 1200, height: 630, alt: "NOVALIDA Conseil & Management · Marrakech" }],
   },
   twitter: {
     card: "summary_large_image",

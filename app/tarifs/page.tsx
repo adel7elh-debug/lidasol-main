@@ -13,8 +13,8 @@ export default function Tarifs(){
   <div className={styles.intro}><div className="container">
    <p>NOVALIDA Conseil &amp; Management</p>
    <h1>Prestations et tarifs</h1>
-   <p>Montants indicatifs en dirhams hors taxes. Nous précisons avec vous les livrables, le délai et les frais avant chaque mission.</p>
-   <div className={styles.links}><Link className="button button-gold" href="/contact#diagnostic-form">Parler de mon projet</Link><a href="/catalogue-novalida.pdf" download>Télécharger le catalogue PDF</a></div>
+   <p>Les prix sont indiqués en dirhams hors taxes, par mission, par mois ou par participant selon la formule. Le premier échange de 30 minutes est offert. Les diagnostics payants incluent une analyse approfondie.</p>
+   <div className={styles.links}><Link className="button button-gold" href="/contact#diagnostic-form">Demander un diagnostic offert</Link><a href="/catalogue-novalida.pdf" download>Télécharger le catalogue PDF</a></div>
   </div></div>
   <div className="container">
    <nav className={styles.links} aria-label="Nos pôles">{poles.map(p=><a key={p.id} href={"#"+p.id}>{p.title}</a>)}</nav>

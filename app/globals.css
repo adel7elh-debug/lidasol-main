@@ -1291,3 +1291,12 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
 #mobile-services .pole-mobile a {background:white;padding-left:18px;font-weight:500}
 #mobile-services .pole-mobile .pole-overview {color:var(--navy);font-weight:700}
 .page-hero {overflow:clip}
+#diagnostic-form{scroll-margin-top:8px}
+.nv-form-intro{margin-bottom:24px}
+.contact-page-layout .nv-form-intro h2{font-size:clamp(1.45rem,2.3vw,2rem);letter-spacing:-.03em;color:var(--navy)}
+.nv-form-intro p{font-size:.96rem;line-height:1.5;margin:9px 0;color:#445870}
+@media(max-width:930px){.contact-page-layout #diagnostic-form{order:-1;scroll-margin-top:0}}
+@media (max-width:1360px) {
+  body.nv-interacting .whatsapp-float[aria-expanded="false"],
+  body.nv-interacting button[aria-label="Revenir en haut de la page"] {visibility:hidden;pointer-events:none}
+}
