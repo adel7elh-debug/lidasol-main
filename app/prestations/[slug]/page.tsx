@@ -1,3 +1,5 @@
+import missions from "@/app/_data/missions.json";
+import {Diagnostic} from "./Diagnostic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { benefits } from "@/app/_data/benefits";
@@ -19,6 +21,7 @@ export async function generateMetadata(props:Props){
 }
 export default async function BenefitPage(props:Props){
   const item=await getOffer(props);
+  const {questions,steps,table,faq}=missions[item.slug as keyof typeof missions];
   return <main>
     <PageHero eyebrow="Ce que vous gagnez" title={item.title} description={item.gain}
       image={item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp"} imageAlt=""
@@ -26,6 +29,11 @@ export default async function BenefitPage(props:Props){
       primaryHref="#valeur" primaryLabel="Voir un exemple concret"
       whatsappMessage={"Bonjour NOVALIDA, je souhaite discuter de mes besoins en "+item.title+"."}/>
     <div className="container">
+      <nav className={styles.jump} aria-label="Sur cette page">
+        <a href="#priorites">Évaluer mon besoin</a><a href="#valeur">Cas pratique</a>
+        <a href="#methode">Déroulement</a><a href="#questions">Questions fréquentes</a><a href="#formules">Tarifs</a>
+      </nav>
+      <Diagnostic key={item.slug} questions={questions}/>
       <section id="valeur" className={styles.value}>
         <div className={styles.example}>
           <span>Exemple illustratif</span>
@@ -38,6 +46,18 @@ export default async function BenefitPage(props:Props){
           <h2>Comment mesurer le résultat</h2>
           <p>{item.metric}</p>
         </div>
+      </section>
+      <div className={styles.sample}>
+        <table><caption>Extrait de livrable · Exemple illustratif</caption>
+        <thead><tr>{table[0].map(x=><th scope="col" key={x}>{x}</th>)}</tr></thead>
+        <tbody>{table.slice(1).map(([a,b,c])=><tr key={a}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+      </div>
+      <section className={styles.process} id="methode">
+        <h2>Comment se déroule la mission ?</h2>
+        <div>{steps.map(([title,text],i)=><article key={title}><span>Étape 0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </section>
+      <section className={styles.faq} id="questions"><h2>Questions fréquentes</h2>
+        {faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>
       <div className={prices.prices}>
         <p>Les livrables dépendent de la formule choisie. Nous précisons leur contenu dans le devis.</p>

@@ -7,3 +7,30 @@
 .details p{color:#405570}
 .details p+h2{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
 @media(max-width:800px){.value{grid-template-columns:1fr}}
+.jump{display:flex;flex-wrap:wrap;gap:8px 26px;padding:22px 0;color:var(--navy);font-weight:650;font-size:.95rem}
+.jump a{padding:9px 0;border-bottom:2px solid var(--gold)}
+.quiz,.process,.faq{scroll-margin-top:110px;color:var(--navy)}
+.quiz{display:grid;grid-template-columns:2fr 3fr;gap:4%;padding:clamp(18px,3vw,44px);background:#f2f6fa;border-radius:8px;margin-top:12px}
+.quiz h2,.process h2,.faq h2{font:500 clamp(1.75rem,3vw,2.65rem)/1.12 Georgia,serif;margin:10px 0 22px}
+.quiz span,.process span{font-weight:750;letter-spacing:.1em;font-size:.8rem;color:#805614;text-transform:uppercase}
+.quiz p,.process p,.faq p{font-size:1rem;line-height:1.65;color:#3b5268;margin:0}
+.quiz label{display:flex;align-items:center;gap:14px;background:white;border:1px solid #d7e0ea;border-radius:6px;margin-bottom:8px;padding:15px;cursor:pointer;font-weight:550;line-height:1.45}
+.quiz label:has(:checked){border-color:var(--navy)}
+.quiz input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
+.advice{padding:20px;margin-top:16px;background:white;border-left:3px solid var(--gold)}
+.advice ol{list-style:decimal;padding-left:20px;line-height:1.55;margin:12px 0}
+.advice li+li{margin-top:8px}
+.advice button{cursor:pointer;text-decoration:underline;color:var(--navy);background:none;border:0;padding:8px 0;font:inherit}
+.sample table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;color:var(--navy);line-height:1.45}
+.sample caption{text-align:left;font-weight:700;margin-bottom:14px}
+.sample th,.sample td{padding:16px 20px;border-bottom:1px solid #dae3ed;overflow-wrap:anywhere}
+.sample thead{background:var(--navy);color:white}
+.sample tbody tr:nth-child(even){background:#f2f6fa}
+.process,.faq{margin:clamp(42px,6vw,80px) 0}
+.process>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.process article{padding:22px 0 0;border-top:3px solid var(--gold)}
+.process h3{margin:10px 0;font-size:1.2rem}
+.faq details{border-bottom:1px solid #d1dce7}
+.faq summary{cursor:pointer;font-weight:650;padding:20px 0;line-height:1.5}
+.faq p{padding:0 0 22px;max-width:80ch}
+@media(max-width:800px){.quiz,.process>div{grid-template-columns:1fr;gap:22px}.sample td,.sample th{padding:12px 7px;font-size:.88rem}.jump{gap:6px 16px;font-size:.86rem}.quiz label{font-size:.96rem;padding:12px}.value{scroll-margin-top:90px}}

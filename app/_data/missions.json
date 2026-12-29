@@ -1,0 +1,746 @@
+{
+  "gestion-comptable-fiscale-sociale": {
+    "questions": [
+      [
+        "Des achats apparaissent sur le relevé sans facture associée.",
+        "Rapprochez chaque mouvement de sa pièce et affectez les écarts à un interlocuteur."
+      ],
+      [
+        "Les variables de paie arrivent par plusieurs canaux.",
+        "Regroupez absences, primes et changements dans une fiche mensuelle validée par une seule personne."
+      ],
+      [
+        "Le cabinet réclame régulièrement les mêmes documents.",
+        "Conservez un bordereau de transmission daté, avec les pièces reçues et les réserves du cabinet."
+      ]
+    ],
+    "steps": [
+      [
+        "Reconstituer un mois",
+        "Nous suivons un achat, une vente et une variable de paie depuis leur origine jusqu’à leur transmission. Vous identifiez les oublis, les doubles saisies et les documents sans responsable."
+      ],
+      [
+        "Fixer les contrôles",
+        "Nous construisons avec votre cabinet une liste des pièces attendues et un calendrier interne. Chaque contrôle précise qui prépare, qui vérifie et à quel moment alerter le dirigeant."
+      ],
+      [
+        "Tester la clôture",
+        "Votre équipe prépare un dossier témoin. Nous examinons les retours du cabinet et corrigeons la procédure avant le cycle suivant."
+      ]
+    ],
+    "table": [
+      [
+        "Registre des pièces",
+        "État",
+        "Prochaine action"
+      ],
+      [
+        "Facture fournisseur",
+        "Manquante",
+        "Achats demande un duplicata"
+      ],
+      [
+        "Variables de paie",
+        "À valider",
+        "Direction confirme les absences"
+      ],
+      [
+        "Relevé bancaire",
+        "Transmis",
+        "Administration archive le reçu"
+      ]
+    ],
+    "faq": [
+      [
+        "Est-ce que NOVALIDA remplace mon cabinet comptable ?",
+        "Votre cabinet conserve ses missions de tenue et de validation des comptes. Nous organisons en amont la collecte, les contrôles internes et la circulation des documents."
+      ],
+      [
+        "Que préparer pour le premier échange ?",
+        "Une liste des pièces habituellement demandées et un exemple anonymisé de relance permettent de comprendre votre organisation. Aucune donnée individuelle de paie n’est nécessaire à ce stade."
+      ]
+    ]
+  },
+  "couts-rentabilite": {
+    "questions": [
+      [
+        "Vous fixez les prix en reprenant le dernier devis.",
+        "Recalculez les heures, les achats et les frais de déplacement avec les coûts actuels."
+      ],
+      [
+        "Votre chiffre d’affaires progresse mais la marge baisse.",
+        "Comparez la contribution de chaque activité en DH et en pourcentage des ventes."
+      ],
+      [
+        "Les heures supplémentaires ne figurent pas dans le bilan de mission.",
+        "Ajoutez une validation du temps réellement passé avant de clôturer le dossier."
+      ]
+    ],
+    "steps": [
+      [
+        "Reconstituer le coût",
+        "Nous rapprochons le devis accepté des feuilles de temps, achats, frais de livraison et prestations externes. Les coûts directs restent séparés des charges de structure."
+      ],
+      [
+        "Expliquer les écarts",
+        "Nous isolons ce qui vient des quantités, du prix d’achat ou du temps passé. Vous pouvez distinguer une mauvaise estimation initiale d’une dérive pendant l’exécution."
+      ],
+      [
+        "Préparer la négociation",
+        "Nous simulons une remise, une variation de volume ou un changement de périmètre. Vous choisissez le seuil à partir duquel une nouvelle validation commerciale devient nécessaire."
+      ]
+    ],
+    "table": [
+      [
+        "Fiche de marge",
+        "Devis initial",
+        "Après remise de 10 %"
+      ],
+      [
+        "Prix de vente HT",
+        "10 000 DH",
+        "9 000 DH"
+      ],
+      [
+        "Coûts directs",
+        "8 000 DH",
+        "8 000 DH"
+      ],
+      [
+        "Marge sur coûts directs",
+        "2 000 DH",
+        "1 000 DH"
+      ]
+    ],
+    "faq": [
+      [
+        "Cette marge correspond-elle au bénéfice net ?",
+        "Les 2 000 DH de l’exemple doivent encore contribuer aux charges fixes et aux autres dépenses. Pour estimer le résultat complet, nous examinons séparément ces charges et leur répartition."
+      ],
+      [
+        "Peut-on commencer par un seul chantier ?",
+        "Oui. Un devis, les achats correspondants et les heures réalisées permettent de construire un premier modèle. Les postes sans justificatif sont signalés avant toute comparaison."
+      ]
+    ]
+  },
+  "tresorerie": {
+    "questions": [
+      [
+        "Vous consultez le solde bancaire pour décider d’un achat.",
+        "Déduisez les sorties déjà engagées et vérifiez le point bas des prochaines semaines."
+      ],
+      [
+        "Vos prévisions utilisent systématiquement la date de facture.",
+        "Estimez une date d’encaissement réaliste à partir des conditions et habitudes de paiement."
+      ],
+      [
+        "Vous découvrez les retards au moment de payer les fournisseurs.",
+        "Affectez les relances aux clients dont le règlement influence le prochain solde critique."
+      ]
+    ],
+    "steps": [
+      [
+        "Déterminer le point de départ",
+        "Nous rapprochons les soldes disponibles des opérations en attente et distinguons les fonds immédiatement utilisables des montants indisponibles."
+      ],
+      [
+        "Construire les 13 semaines",
+        "Nous positionnons les règlements clients, salaires, loyers, échéances et achats selon leurs dates de paiement. Une deuxième hypothèse décale les encaissements les plus incertains."
+      ],
+      [
+        "Décider chaque semaine",
+        "Nous comparons le réalisé au prévisionnel puis reportons les écarts. Chaque déficit potentiel débouche sur une action datée, avec un responsable et un montant à sécuriser."
+      ]
+    ],
+    "table": [
+      [
+        "Prévision de solde",
+        "Mouvement",
+        "Solde prévu"
+      ],
+      [
+        "Jeudi matin",
+        "Ouverture",
+        "25 000 DH"
+      ],
+      [
+        "Vendredi",
+        "−32 000 DH",
+        "−7 000 DH"
+      ],
+      [
+        "Lundi suivant",
+        "+12 000 DH",
+        "5 000 DH"
+      ]
+    ],
+    "faq": [
+      [
+        "Pourquoi suivre les semaines si le mois se termine en positif ?",
+        "Dans l’exemple, le solde de lundi masque le manque de 7 000 DH du vendredi. La vue hebdomadaire permet de repérer cette période et de vérifier les jours sensibles."
+      ],
+      [
+        "Comment traiter un règlement incertain ?",
+        "Nous conservons sa date annoncée et une date prudente. L’écart entre les scénarios indique le montant à couvrir si le client règle plus tard."
+      ]
+    ]
+  },
+  "organisation-pilotage": {
+    "questions": [
+      [
+        "Les équipes attendent votre accord pour chaque décision.",
+        "Définissez les décisions déléguées et les cas exigeant votre validation."
+      ],
+      [
+        "Personne ne sait précisément où se trouve un dossier.",
+        "Attribuez à chaque étape un responsable, un statut et une date limite."
+      ],
+      [
+        "Les mêmes retards reviennent en réunion.",
+        "Associez chaque blocage à une action vérifiable et à une date de revue."
+      ]
+    ],
+    "steps": [
+      [
+        "Suivre un dossier réel",
+        "Nous observons comment une demande passe du commercial aux opérations puis à la facturation. Nous relevons les attentes, les ressaisies et les validations qui se répètent."
+      ],
+      [
+        "Clarifier les rôles",
+        "Nous définissons les informations nécessaires pour passer à l’étape suivante. Un suppléant et un mode de décision sont prévus pour les absences et les cas urgents."
+      ],
+      [
+        "Installer une revue courte",
+        "Votre équipe teste le tableau de suivi sur plusieurs dossiers. En réunion, elle se concentre sur les retards, les arbitrages et les décisions à prendre."
+      ]
+    ],
+    "table": [
+      [
+        "Circuit de facturation",
+        "Responsable",
+        "Preuve attendue"
+      ],
+      [
+        "Fin de mission",
+        "Chef de projet",
+        "Bon signé"
+      ],
+      [
+        "Contrôle du dossier",
+        "Administration",
+        "Commande rapprochée"
+      ],
+      [
+        "Émission",
+        "Facturation",
+        "Référence de facture"
+      ]
+    ],
+    "faq": [
+      [
+        "Faut-il revoir toute l’organisation ?",
+        "Nous pouvons commencer par le passage le plus coûteux, par exemple le délai entre livraison et facturation. La méthode est ensuite étendue aux autres circuits si elle convient à votre équipe."
+      ],
+      [
+        "Comment éviter les procédures qui finissent dans un tiroir ?",
+        "Une personne qui ne les a pas rédigées exécute un dossier test. Si elle doit demander une explication, nous précisons la consigne ou simplifions l’étape."
+      ]
+    ]
+  },
+  "applications-gestion": {
+    "questions": [
+      [
+        "Plusieurs équipes modifient des copies différentes du même fichier.",
+        "Identifiez une source de référence pour chaque client, commande et règlement."
+      ],
+      [
+        "Une réservation peut être confirmée deux fois.",
+        "Définissez la règle qui bloque une deuxième validation sur une ressource déjà engagée."
+      ],
+      [
+        "Vous ignorez qui a changé un statut.",
+        "Identifiez les modifications sensibles à journaliser et les droits nécessaires à chaque profil."
+      ]
+    ],
+    "steps": [
+      [
+        "Définir le parcours",
+        "Nous partons d’une opération courante et d’une exception, par exemple une réservation puis une annulation. Nous listons les données, les personnes et les validations nécessaires."
+      ],
+      [
+        "Essayer une maquette",
+        "Les futurs utilisateurs testent les écrans avec des données fictives. Ils vérifient les champs obligatoires, les recherches et les droits avant le développement complet."
+      ],
+      [
+        "Préparer la mise en service",
+        "Nous testons l’import d’un échantillon, les doublons et la restitution des données. Les responsabilités de sauvegarde, de support et d’administration sont précisées avant le lancement."
+      ]
+    ],
+    "table": [
+      [
+        "Gestion de location",
+        "Profil",
+        "Règle appliquée"
+      ],
+      [
+        "Réservation",
+        "Agent",
+        "Vérifier la disponibilité"
+      ],
+      [
+        "Départ",
+        "Responsable",
+        "Confirmer le dossier complet"
+      ],
+      [
+        "Retour",
+        "Agent",
+        "Enregistrer l’état du véhicule"
+      ]
+    ],
+    "faq": [
+      [
+        "Peut-on récupérer les anciens fichiers Excel ?",
+        "Nous testons d’abord un extrait anonymisé. Les doublons et les champs manquants sont identifiés avant de décider quelles données importer et quelles archives conserver."
+      ],
+      [
+        "Comment choisir entre une application existante et du sur-mesure ?",
+        "Nous comparons les étapes couvertes, le nombre d’utilisateurs, les adaptations et les frais récurrents. Un prototype permet de tester les points que les solutions existantes couvrent mal."
+      ]
+    ]
+  },
+  "excel-tableaux-de-bord": {
+    "questions": [
+      [
+        "Le reporting dépend d’une seule personne.",
+        "Documentez les sources et la procédure d’actualisation pour qu’un collègue puisse la reproduire."
+      ],
+      [
+        "Les totaux diffèrent selon les fichiers.",
+        "Fixez une seule définition par indicateur et rapprochez les totaux de la source."
+      ],
+      [
+        "Vous recopiez chaque mois les mêmes formules.",
+        "Séparez les données importées, les calculs et les vues de restitution."
+      ]
+    ],
+    "steps": [
+      [
+        "Choisir les décisions",
+        "Nous partons de vos questions de gestion. Pour chaque chiffre, nous précisons la période, la source, la règle de calcul et la décision à prendre en cas d’écart."
+      ],
+      [
+        "Construire le classeur",
+        "Nous organisons les tables, les contrôles de saisie et les filtres par activité. Les cellules à renseigner sont distinguées des calculs pour éviter les modifications accidentelles."
+      ],
+      [
+        "Vérifier les résultats",
+        "Nous comparons un mois connu aux chiffres de référence. Un utilisateur refait ensuite l’actualisation avec un nouvel export, y compris des lignes vides et des doublons."
+      ]
+    ],
+    "table": [
+      [
+        "Suivi des frais scolaires",
+        "Montant",
+        "Action"
+      ],
+      [
+        "Échéances du mois",
+        "80 000 DH",
+        "Valider le périmètre"
+      ],
+      [
+        "Règlements affectés",
+        "68 000 DH",
+        "Rapprocher les reçus"
+      ],
+      [
+        "Solde à relancer",
+        "12 000 DH",
+        "Filtrer par classe"
+      ]
+    ],
+    "faq": [
+      [
+        "Le fichier fonctionnera-t-il sur mon poste ?",
+        "Nous identifions votre version d’Excel, votre système et les restrictions sur les macros. Les fonctions retenues et les essais de réception dépendent de cet environnement."
+      ],
+      [
+        "Peut-on reprendre un tableau existant ?",
+        "Oui. Nous examinons un exemplaire anonymisé, les sources et un résultat déjà validé. Nous conservons les vues utiles et ciblons les calculs fragiles ou répétitifs."
+      ]
+    ]
+  },
+  "automatisation": {
+    "questions": [
+      [
+        "Vos équipes recopient une commande dans plusieurs supports.",
+        "Choisissez le document source et recensez les champs réellement réutilisables."
+      ],
+      [
+        "Les erreurs sont repérées après l’envoi.",
+        "Placez les contrôles sur les références, les quantités et les destinataires avant la validation."
+      ],
+      [
+        "Une exception oblige à reprendre tout le traitement.",
+        "Prévoyez une file d’anomalies qui permet de corriger uniquement les dossiers concernés."
+      ]
+    ],
+    "steps": [
+      [
+        "Mesurer le travail manuel",
+        "Nous observons un cycle complet, du document reçu au résultat final. Nous séparons les tâches répétitives des décisions qui nécessitent le jugement d’un collaborateur."
+      ],
+      [
+        "Construire les règles",
+        "Nous définissons le déclencheur, les contrôles et les exceptions. Les actions sensibles, comme la validation d’un montant ou un envoi externe, restent soumises aux autorisations convenues."
+      ],
+      [
+        "Tester les incidents",
+        "Nous introduisons une pièce absente, un doublon et un échec de traitement. Votre équipe vérifie les alertes et reprend le dossier sans créer une deuxième commande."
+      ]
+    ],
+    "table": [
+      [
+        "Traitement d’une commande",
+        "Contrôle",
+        "Résultat attendu"
+      ],
+      [
+        "Référence absente",
+        "Champ obligatoire",
+        "Demander une correction"
+      ],
+      [
+        "Devis déjà utilisé",
+        "Recherche de doublon",
+        "Suspendre la création"
+      ],
+      [
+        "Dossier complet",
+        "Validation humaine",
+        "Générer le bon"
+      ]
+    ],
+    "faq": [
+      [
+        "Comment savoir si le projet vaut son coût ?",
+        "Nous estimons le temps réellement récupérable après contrôle des exceptions. Sa valeur est comparée au coût de mise en place, aux licences et à la maintenance."
+      ],
+      [
+        "Que se passe-t-il si le format du fichier change ?",
+        "Un contrôle des colonnes peut suspendre l’import et signaler les champs inconnus. La procédure précise qui corrige le modèle et comment relancer le traitement."
+      ]
+    ]
+  },
+  "sites-e-commerce": {
+    "questions": [
+      [
+        "Vos prospects demandent toujours les mêmes précisions.",
+        "Affichez les conditions, les options et les informations à transmettre avant la prise de contact."
+      ],
+      [
+        "Vous recevez des demandes impossibles à chiffrer.",
+        "Ajoutez les champs qui déterminent réellement le devis et rendez les autres facultatifs."
+      ],
+      [
+        "Vous ne savez pas quelle offre attire les visiteurs.",
+        "Distinguez les consultations, les demandes qualifiées et les commandes par prestation."
+      ]
+    ],
+    "steps": [
+      [
+        "Définir le parcours mobile",
+        "Nous identifions les questions que le visiteur se pose avant de réserver, d’acheter ou de demander un devis. Chaque page conduit à une action précise."
+      ],
+      [
+        "Préparer les contenus",
+        "Nous organisons les photos, les descriptions et les variantes. Pour une boutique, nous clarifions aussi les modalités de livraison, de paiement et de suivi de commande."
+      ],
+      [
+        "Tester une demande complète",
+        "Nous suivons un parcours sur mobile et ordinateur, de la fiche produit à la confirmation. Les essais portent aussi sur les erreurs de saisie et les informations reçues par votre équipe."
+      ]
+    ],
+    "table": [
+      [
+        "Devis traiteur",
+        "Réponse du visiteur",
+        "Décision facilitée"
+      ],
+      [
+        "Date",
+        "Samedi 12 juin",
+        "Vérifier le planning"
+      ],
+      [
+        "Lieu",
+        "Marrakech",
+        "Estimer la logistique"
+      ],
+      [
+        "Convives",
+        "120 personnes",
+        "Calculer les quantités"
+      ]
+    ],
+    "faq": [
+      [
+        "Site vitrine ou boutique en ligne ?",
+        "Si chaque mission exige une estimation, un formulaire ciblé peut suffire. Une boutique devient pertinente lorsque les prix, les variantes et les conditions de livraison permettent une commande directe."
+      ],
+      [
+        "Qui gère le site après la livraison ?",
+        "Le devis précise les accès remis, la formation à la publication et les tâches confiées à la maintenance. Hébergement, domaine et licences sont distingués des frais de création."
+      ]
+    ]
+  },
+  "business-plans": {
+    "questions": [
+      [
+        "Vous hésitez entre deux niveaux d’investissement.",
+        "Comparez les ventes nécessaires pour couvrir les charges de chaque option."
+      ],
+      [
+        "Votre budget oublie les premiers mois d’exploitation.",
+        "Ajoutez le stock de départ, les délais de paiement et les charges avant les premières recettes."
+      ],
+      [
+        "Votre objectif de ventes ne tient pas compte de la capacité disponible.",
+        "Rapprochez volumes prévus, temps de production et capacité commerciale."
+      ]
+    ],
+    "steps": [
+      [
+        "Vérifier les hypothèses",
+        "Nous confrontons les prix, volumes, investissements et charges aux devis et informations disponibles. Les hypothèses restant à confirmer sont identifiées avec leur impact sur le projet."
+      ],
+      [
+        "Construire les scénarios",
+        "Nous relions le compte de résultat, le plan de financement et la trésorerie. Nous testons une montée en charge plus lente, une baisse de marge ou un décalage d’ouverture."
+      ],
+      [
+        "Préparer la décision",
+        "Vous comparez les options selon le seuil de rentabilité, le besoin de financement et les ressources nécessaires. Nous identifions les engagements à différer tant que les hypothèses restent incertaines."
+      ]
+    ],
+    "table": [
+      [
+        "Ventes mensuelles",
+        "Marge totale sur coûts variables",
+        "Résultat après 30 000 DH de charges fixes"
+      ],
+      [
+        "160 ventes",
+        "24 000 DH",
+        "−6 000 DH"
+      ],
+      [
+        "200 ventes",
+        "30 000 DH",
+        "0 DH"
+      ],
+      [
+        "240 ventes",
+        "36 000 DH",
+        "+6 000 DH"
+      ]
+    ],
+    "faq": [
+      [
+        "Puis-je démarrer sans historique de ventes ?",
+        "Oui. Nous utilisons les éléments disponibles, par exemple des devis fournisseurs, une capacité de production et des prix observés. Les hypothèses sont distinguées des commandes déjà obtenues."
+      ],
+      [
+        "Que faire si le scénario prudent est déficitaire ?",
+        "Nous testons séparément le prix, les coûts, le rythme d’investissement et le volume minimum. Vous voyez quelle condition doit changer avant d’engager la dépense."
+      ]
+    ]
+  },
+  "financements-subventions": {
+    "questions": [
+      [
+        "Vous avez identifié une aide sans vérifier les dépenses couvertes.",
+        "Rapprochez chaque investissement des conditions du dispositif envisagé."
+      ],
+      [
+        "Votre plan dépend d’un versement encore incertain.",
+        "Calculez le besoin à couvrir sans intégrer les aides non confirmées."
+      ],
+      [
+        "Vous réunissez les pièces au fil des demandes.",
+        "Créez une liste unique avec responsable, validité et état de chaque justificatif."
+      ]
+    ],
+    "steps": [
+      [
+        "Qualifier le projet",
+        "Nous examinons l’activité, l’implantation, le calendrier et la nature des dépenses. Les critères à vérifier auprès de chaque organisme sont recensés avant de retenir une piste."
+      ],
+      [
+        "Comparer les ressources",
+        "Nous distinguons apport, emprunt, aide potentielle et financement temporaire. Nous positionnons les dates de paiement des fournisseurs face aux dates probables de mobilisation des fonds."
+      ],
+      [
+        "Contrôler le dossier",
+        "Nous rapprochons devis, budget et prévisions pour repérer les incohérences. Une liste de suivi permet de tracer les dépôts et les demandes de compléments."
+      ]
+    ],
+    "table": [
+      [
+        "Achat d’équipement",
+        "Montant",
+        "Traitement"
+      ],
+      [
+        "Investissement",
+        "200 000 DH",
+        "Dépense prévue"
+      ],
+      [
+        "Ressources confirmées",
+        "150 000 DH",
+        "Disponibles à la commande"
+      ],
+      [
+        "Besoin résiduel",
+        "50 000 DH",
+        "À couvrir avant règlement"
+      ]
+    ],
+    "faq": [
+      [
+        "Une simulation signifie-t-elle que l’aide sera accordée ?",
+        "L’organisme examine le dossier et décide de l’attribution. Nous isolons les aides éventuelles dans un scénario distinct pour éviter de fonder la décision sur un versement incertain."
+      ],
+      [
+        "Que faut-il préparer avant le rendez-vous ?",
+        "Précisez l’activité, le lieu d’implantation, les investissements envisagés, leur calendrier et les ressources disponibles. Des devis récents permettent de mieux chiffrer les besoins."
+      ]
+    ]
+  },
+  "marches-publics": {
+    "questions": [
+      [
+        "Vous commencez à préparer une offre avant de vérifier vos références.",
+        "Identifiez en priorité les conditions qui peuvent exclure votre candidature."
+      ],
+      [
+        "Le prix proposé couvre mal les frais de chantier.",
+        "Intégrez mobilisation, déplacements, consommables et temps d’encadrement au chiffrage."
+      ],
+      [
+        "Des pièces arrivent à la dernière minute.",
+        "Fixez une date de contrôle interne et un responsable pour chaque document."
+      ]
+    ],
+    "steps": [
+      [
+        "Décider de répondre",
+        "Nous lisons avec vous les pièces de la consultation. Nous confrontons les références, les moyens disponibles et les délais demandés pour décider si la réponse est réaliste."
+      ],
+      [
+        "Préparer l’offre",
+        "Nous organisons les pièces administratives, techniques et financières. Les quantités et prix sont rapprochés du bordereau et les hypothèses sensibles sont soumises à votre validation."
+      ],
+      [
+        "Relire avant dépôt",
+        "Nous vérifions la cohérence des versions, les documents à signer et les éléments encore manquants. Vous conservez la décision finale sur le montant et la soumission."
+      ]
+    ],
+    "table": [
+      [
+        "Revue avant dépôt",
+        "Constat",
+        "Action"
+      ],
+      [
+        "Références",
+        "Une preuve manque",
+        "Obtenir le justificatif"
+      ],
+      [
+        "Offre technique",
+        "Planning incomplet",
+        "Confirmer les ressources"
+      ],
+      [
+        "Prix",
+        "Transport omis",
+        "Recalculer la marge"
+      ]
+    ],
+    "faq": [
+      [
+        "Pouvez-vous intervenir sur une consultation précise ?",
+        "Oui. Transmettez la référence, les documents de consultation et la date limite. Nous déterminons les vérifications réalisables dans le temps disponible avant de confirmer le périmètre."
+      ],
+      [
+        "Peut-on décider de ne pas répondre ?",
+        "Oui. Si une exigence essentielle reste hors de portée ou si le prix ne couvre pas les coûts, la revue peut conduire à écarter le dossier et à concentrer les efforts sur une autre consultation."
+      ]
+    ]
+  },
+  "formation": {
+    "questions": [
+      [
+        "Une tâche essentielle dépend d’un seul collaborateur.",
+        "Choisissez une opération que deux personnes devront savoir exécuter en autonomie."
+      ],
+      [
+        "Les participants connaissent la théorie mais hésitent en situation réelle.",
+        "Construisez un exercice à partir d’un dossier anonymisé de votre activité."
+      ],
+      [
+        "Vous mesurez la présence sans vérifier les acquis.",
+        "Définissez un résultat observable et faites réaliser une tâche comparable après la session."
+      ]
+    ],
+    "steps": [
+      [
+        "Définir le niveau de départ",
+        "Nous échangeons avec le responsable et proposons un exercice court. Le contenu est ajusté aux outils disponibles et aux difficultés rencontrées par les participants."
+      ],
+      [
+        "Pratiquer sur un dossier",
+        "Le formateur montre une méthode puis accompagne les participants sur un cas proche de leur métier. Chacun travaille ensuite sur une variante et explique ses choix."
+      ],
+      [
+        "Vérifier le transfert",
+        "Un exercice individuel permet d’identifier les acquis et les points à reprendre. Le responsable dispose de critères simples pour observer la prochaine utilisation en situation de travail."
+      ]
+    ],
+    "table": [
+      [
+        "Atelier de gestion",
+        "Exercice",
+        "Critère de réussite"
+      ],
+      [
+        "Préparer les données",
+        "Importer les ventes",
+        "Total conforme à la source"
+      ],
+      [
+        "Calculer la marge",
+        "Affecter les coûts",
+        "Écart expliqué"
+      ],
+      [
+        "Présenter le résultat",
+        "Proposer une action",
+        "Décision justifiée"
+      ]
+    ],
+    "faq": [
+      [
+        "Comment choisir entre formation individuelle et collective ?",
+        "Une séance individuelle convient à une tâche très spécifique. Un atelier d’équipe est utile si plusieurs personnes doivent appliquer la même méthode ou se transmettre des dossiers."
+      ],
+      [
+        "Peut-on travailler sur nos propres fichiers ?",
+        "Oui, après retrait des données confidentielles et accord sur les supports. À défaut, nous préparons un cas pédagogique qui reproduit les opérations utiles sans exposer vos informations."
+      ]
+    ]
+  }
+}
