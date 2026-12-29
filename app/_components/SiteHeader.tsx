@@ -77,7 +77,7 @@ function NavDropdown({ label, links, isOpen, onOpen, onClose, onScheduleClose, o
 }) {
   return (
     <details
-      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) || currentPath.startsWith("/services/") || currentPath.startsWith("/conseil-accompagnement") || currentPath.startsWith("/accompagnement-iso") ? "is-active" : ""}`}
+      className={`nav-dropdown ${links.some(([, href]) => currentPath === href || currentPath.startsWith(`${href}/`)) || currentPath.startsWith("/prestations/") || currentPath.startsWith("/services/") || currentPath.startsWith("/conseil-accompagnement") || currentPath.startsWith("/accompagnement-iso") ? "is-active" : ""}`}
       open={isOpen}
       onMouseEnter={() => onOpen(label)}
       onMouseLeave={onScheduleClose}

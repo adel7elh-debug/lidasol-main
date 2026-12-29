@@ -1290,3 +1290,4 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
 .pole-mobile[open] summary {border-bottom:2px solid var(--gold)}
 #mobile-services .pole-mobile a {background:white;padding-left:18px;font-weight:500}
 #mobile-services .pole-mobile .pole-overview {color:var(--navy);font-weight:700}
+.page-hero {overflow:clip}

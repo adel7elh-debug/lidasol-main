@@ -14,3 +14,5 @@
 .amount strong{white-space:nowrap}
 .prices section p{color:#516076;margin:16px 0 0}
 @media(max-width:830px){.line{grid-template-columns:1fr;gap:12px}.amount{font-size:.875rem}.links{gap:14px 18px}.links a{padding:4px 0}.links a:first-child{padding-inline:14px}.prices nav a:first-child{padding:4px 0}}
+.line h3 a.benefitLink{color:var(--navy);text-decoration:none;font-size:1.06rem;line-height:1.4;display:block}
+.line .benefitLink span{display:block;font-size:.84rem;margin-top:6px;color:#375875;text-decoration:underline;text-underline-offset:3px}

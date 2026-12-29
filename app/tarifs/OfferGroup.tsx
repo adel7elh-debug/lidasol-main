@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { benefits } from "@/app/_data/benefits";
 import prices from "./prix.json";
 import styles from "./tarifs.module.css";
 import {createWhatsAppUrl} from "@/app/_lib/site";
@@ -10,17 +12,18 @@ const details = [
   "Le devis distingue la création des frais récurrents, notamment l’hébergement, les licences et la maintenance.",
   "En intra, un groupe comprend jusqu’à 10 personnes. Pour les parcours en ligne, la durée et les conditions d’accès sont précisées sur le devis."
 ];
-export function OfferGroup({i,title,id,pole=false}:{i:number,title:string,id:string,pole?:boolean}){
+export function OfferGroup({i,title,id,pole=false,labels}:{i:number,title:string,id:string,pole?:boolean,labels?:string[]}){
     const group=prices.filter(x=>{
+      if(labels) return labels.includes(x.label);
       if(!pole) return x.page===i+2;
       if(x.page===3 && x.label==="Marchés publics 360°") return i===2;
       return (x.page<=3 ? 0 : x.page===5 || x.page===6 ? 1 : 2)===i;
     });
-    const notes = pole ? [[0],[3,4],[1,2,5]][i] : [i];
+    const notes = labels ? [...new Set(group.map(x=>x.page-2))].filter(n=>n!==1||labels.includes("Marchés publics 360°")) : pole ? [[0],[3,4],[1,2,5]][i] : [i];
     return <section id={id}>
      <h2>{title}</h2>
      {[...new Set(group.map(x=>x.label))].map(label=><div className={styles.line} key={label}>
-      <h3>{label}</h3>
+      <h3>{labels ? label : <Link className={styles.benefitLink} href={benefits.find(b=>b.labels.includes(label))!.href}>{label}<span>Voir les bénéfices →</span></Link>}</h3>
       <div>{group.filter(x=>x.label===label).map(x=><div className={styles.amount} key={x.formula}>
        <span>{x.formula==="Unique"?x.unit:x.formula+" · "+x.unit}</span>
        <strong>{x.price===null?"Sur devis":(x.type.includes("ès")?"Dès ":"")+x.price.toLocaleString("fr-FR")+" DH"}</strong>

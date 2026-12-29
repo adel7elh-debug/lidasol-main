@@ -1,3 +1,4 @@
+import { benefits } from "@/app/_data/benefits";
 import { families } from "@/app/_data/catalogue";
 import type { MetadataRoute } from "next";
 import { servicePaths } from "@/app/_data/services";
@@ -8,7 +9,7 @@ import { absoluteUrl, SHOW_REALISATIONS } from "@/app/_lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = ["", "tarifs", "iso", "formation", "formation/inscription", "a-propos", "a-propos/adel-el-haddioui", "a-propos/methodologie", ...(SHOW_REALISATIONS ? ["realisations"] : []), "contact"];
-  const paths = [...staticPaths, ...families.map(item=>item.href.slice(1)), ...servicePaths, ...trainingAxes.map((axis) => `formation/${axis.slug}`), ...trainings.map((training) => `formation/${training.slug}`)];
+  const paths = [...staticPaths, ...benefits.map(item=>item.href.slice(1)), ...families.map(item=>item.href.slice(1)), ...servicePaths, ...trainingAxes.map((axis) => `formation/${axis.slug}`), ...trainings.map((training) => `formation/${training.slug}`)];
   const pages = paths.map((path) => ({ url: absoluteUrl(`/${path}`), lastModified: "2026-12-29", changeFrequency: (path ? "monthly" : "weekly") as "monthly" | "weekly", priority: path ? 0.75 : 1 }));
   const blogPages = [
     { url: absoluteUrl("/blog"), lastModified: blogPosts[0].publishedAt, changeFrequency: "weekly" as const, priority: 0.85 },
