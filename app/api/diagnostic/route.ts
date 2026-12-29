@@ -97,7 +97,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from,
-        to: [CONTACT_EMAIL],
+        to: [CONTACT_EMAIL, "novalida.consulting@gmail.com"],
         reply_to: values.email,
         subject: `[Diagnostic 180°] ${values.company} — ${values.name}`,
         text: plainText,
