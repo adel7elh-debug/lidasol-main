@@ -736,3 +736,11 @@
   .hero .heroLead {margin-top:13px}
   .hero::before {mask-image:radial-gradient(ellipse 75% 33% at 50% 57%,black,transparent)}
 }
+.serviceImage::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg, transparent 18%,#031b3545 49%,#041f3bea 100%);
+  pointer-events:none;
+}
+.serviceImage span {z-index:1}

@@ -1,6 +1,6 @@
 export const sectors = [
   {
-    slug:"enseignement-prive",name:"Enseignement privé",image:"/photos/formation.jpg",
+    slug:"enseignement-prive",name:"Enseignement privé",image:"/photos/formation-nv.webp",
     title:"Anticipez les encaissements de votre école",
     intro:"Distinguez les frais de scolarité attendus des règlements reçus et préparez la rentrée selon les effectifs confirmés.",
     need:"Les inscriptions progressent, mais pourrez-vous couvrir les salaires du prochain trimestre ?",
@@ -27,7 +27,7 @@ export const sectors = [
     kpis:["Écart au budget","Marge à terminaison","Retenues à récupérer"],
     links:["couts-rentabilite","tresorerie","marches-publics"]
   },{
-    slug:"distribution",name:"Distribution",image:"/photos/iso-logistics.jpg",
+    slug:"distribution",name:"Distribution",image:"/photos/iso-logistics-nv.webp",
     title:"Arbitrez entre stock, marge et trésorerie",
     intro:"Repérez les références qui immobilisent du capital et les ventes dont la marge baisse après remises, retours et transport.",
     need:"Faut-il recommander un article très vendu si les clients règlent après l’échéance fournisseur ?",

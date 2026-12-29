@@ -12,3 +12,24 @@
 .result ul{padding-left:20px}
 .result li::marker{color:#e0b769}
 @media(max-width:860px){.grid,.result{grid-template-columns:1fr}}
+.grid .card {
+  --edge:clamp(18px,2vw,32px);
+  overflow:hidden;
+  padding-top:0;
+}
+.art {
+  position:relative;
+  margin:0 calc(-1 * var(--edge)) 20px;
+  padding:6px 0 12px;
+  background:radial-gradient(ellipse at 50% 98%,#c5dbea,transparent 68%),linear-gradient(130deg,#f3f7fc,#e7eff7);
+}
+.art small,.art>span {
+  position:absolute;
+  top:14px;
+  left:20px;
+  font-size:.86rem;
+}
+.art>span {left:auto;right:20px;font-size:1.2rem;top:10px}
+@media(min-width:610px) and (max-width:940px) {
+  .grid:has(.card) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

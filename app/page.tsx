@@ -1,3 +1,4 @@
+import { Scene } from "./_components/Scene";
 import { FinanceHero } from "./_components/FinanceHero";
 import { SectorList } from "./secteurs/SectorList";
 import { DecisionExamples } from "./_components/DecisionExamples";
@@ -81,6 +82,7 @@ export default function Home() {
               <article className={styles.serviceCard} key={pole.id} id={pole.id}>
                 <div className={styles.serviceImage}>
                   <Image src={pole.image} alt="" fill sizes="(max-width: 930px) 100vw, 33vw" />
+                  <Scene place="pole" model={pole.id} label={pole.title}/>
                   <span>Pôle 0{index+1}</span>
                 </div>
                 <div className={styles.serviceBody}>

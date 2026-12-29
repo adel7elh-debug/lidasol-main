@@ -1,3 +1,4 @@
+import { Scene } from "../../_components/Scene";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {PageHero} from "../../_components/PageHero";
@@ -17,7 +18,7 @@ export async function generateMetadata(props:Props){
 export default async function Page(props:Props){
  const s=await load(props),href="/contact?devis="+s.slug+"#diagnostic-form";
  return <main>
-  <PageHero eyebrow={s.name+" · Maroc"} title={s.title} description={s.intro} image={s.image} imageAlt=""
+  <PageHero artwork={<Scene place="hero" model={s.slug} label={s.name}/>} eyebrow={s.name+" · Maroc"} title={s.title} description={s.intro} image={s.image} imageAlt=""
    breadcrumbs={[{label:"Secteurs",href:"/secteurs"},{label:s.name,href:"/secteurs/"+s.slug}]}
    primaryLabel="Demander un devis" primaryHref={href} whatsappMessage={"Bonjour NOVALIDA, je souhaite un devis pour mon activité dans le secteur « "+s.name+" »."}/>
   <section className={css.block}><div className="container">

@@ -29,7 +29,7 @@ export const poles = [
     id: "developpement-formation", title: "Développement & Formation",
     question: "Comment financer mes projets et développer mon activité ?",
     text: "De nouvelles opportunités. Une croissance rentable.",
-    image: "/photos/formation.jpg",
+    image: "/photos/formation-nv.webp",
     menu: ["Business plans et faisabilité", "Financements et subventions", "Marchés publics", "Formation professionnelle"],
     objectives: [
       ["Investissez en toute connaissance de cause", "/prestations/business-plans", "/services/projets-financement"],

@@ -5,7 +5,8 @@ import type { LinkItem } from "@/app/_data/services";
 import { Breadcrumbs } from "@/app/_components/Breadcrumbs";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 
-export function PageHero({ eyebrow, title, description, image, imageAlt, breadcrumbs, primaryLabel, primaryHref = "/contact", whatsappMessage, showWhatsApp = true }: {
+export function PageHero({ artwork, eyebrow, title, description, image, imageAlt, breadcrumbs, primaryLabel, primaryHref = "/contact", whatsappMessage, showWhatsApp = true }: {
+  artwork?: React.ReactNode;
   eyebrow: string;
   title: string;
   description: string;
@@ -34,6 +35,7 @@ export function PageHero({ eyebrow, title, description, image, imageAlt, breadcr
           </div>
           <div className="page-hero-image">
             <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 900px) 100vw, 42vw" />
+            {artwork}
             <div><span>NOVALIDA</span><strong>Conseil · Terrain · Résultats</strong></div>
           </div>
         </div>

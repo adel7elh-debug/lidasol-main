@@ -1,0 +1,43 @@
+.tile,.hero,.pole {
+  display:block;
+  aspect-ratio:200/166;
+  pointer-events:none;
+}
+.tile canvas,.hero canvas,.pole canvas {display:block;width:100%;height:100%}
+.tile {pointer-events:auto;width:166px;max-width:76%;margin:auto}
+.hero,.pole {
+  position:absolute;
+  z-index:3;
+  right:10px;
+  bottom:8px;
+  width:min(48%,164px);
+  border:none;
+  padding:0;
+  border-radius:18px;
+  color:white;
+  background:radial-gradient(ellipse closest-side,#051e3c99,transparent 110%);
+  cursor:pointer;
+  pointer-events:auto;
+  touch-action:manipulation;
+}
+.hero {width:min(55%,220px);bottom:86px;right:22px}
+.hero svg,.pole svg {
+  position:absolute;
+  top:2px;
+  right:1px;
+  width:24px;
+  height:24px;
+  padding:4px;
+  border-radius:50%;
+  border:1px solid #ffffff70;
+  background:#062747e3;
+}
+.hero:hover svg,.pole:hover svg {color:#ffdc91;border-color:currentColor}
+@media(max-width:700px){
+  .hero {right:12px;bottom:90px}
+  .pole {width:min(44%, 182px, 40vw)}
+}
+@media(prefers-reduced-motion: reduce){
+  .hero svg,.pole svg {display:none}
+  .hero,.pole {cursor:default}
+}
