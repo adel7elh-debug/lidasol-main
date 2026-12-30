@@ -1,3 +1,5 @@
+import { guides } from "./guides";
+
 export type BlogSection = {
   title: string;
   paragraphs?: string[];
@@ -5,6 +7,7 @@ export type BlogSection = {
 };
 
 export type BlogPost = {
+  sector?: string;
   slug: string;
   title: string;
   excerpt: string;
@@ -13,21 +16,24 @@ export type BlogPost = {
   readingTime: string;
   image: string;
   imageAlt: string;
+  thumbnail?: string;
   introduction: string;
   sections: BlogSection[];
   takeaway: string;
 };
 
 export const blogPosts: BlogPost[] = [
+  ...guides,
   {
     slug: "digitaliser-pme-sans-complexifier-quotidien",
     title: "Digitaliser une PME sans complexifier son quotidien",
     excerpt: "Une méthode progressive pour remplacer les tâches répétitives et les fichiers dispersés par des outils réellement adoptés par l’équipe.",
     category: "Digitalisation",
     publishedAt: "2026-08-20",
-    readingTime: "6 min de lecture",
+    readingTime: "2 min de lecture",
     image: "/photos/services/digitalisation.webp",
-    imageAlt: "Équipe de PME travaillant avec des outils numériques",
+    thumbnail: "/photos/blog/digitalisation.webp",
+    imageAlt: "Discussion autour d’un ordinateur portable",
     introduction: "La digitalisation devient utile quand elle simplifie le travail réel. Pour une PME, le bon point de départ n’est donc pas le choix d’un logiciel, mais l’identification des tâches qui consomment du temps, créent des erreurs ou rendent le suivi difficile.",
     sections: [
       {
@@ -62,9 +68,10 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Documentation trop lourde, responsabilités floues, indicateurs décoratifs : les pièges fréquents et les réflexes qui gardent le système proche du terrain.",
     category: "ISO & QSE",
     publishedAt: "2026-08-14",
-    readingTime: "7 min de lecture",
+    readingTime: "2 min de lecture",
     image: "/photos/services/accompagnement-iso.webp",
-    imageAlt: "Équipe préparant une démarche de certification ISO 9001",
+    thumbnail: "/photos/blog/accompagnement-iso.webp",
+    imageAlt: "Bureaux ouverts et postes de travail partagés",
     introduction: "Préparer une certification ISO 9001 ne consiste pas à produire le plus grand nombre de procédures. Le système doit surtout rendre les responsabilités, les risques, les contrôles et les décisions plus lisibles pour les équipes.",
     sections: [
       {
@@ -101,9 +108,10 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Comment choisir peu d’indicateurs, les rendre fiables et organiser une revue qui transforme les chiffres en décisions suivies.",
     category: "Pilotage",
     publishedAt: "2026-08-05",
-    readingTime: "5 min de lecture",
+    readingTime: "2 min de lecture",
     image: "/photos/services/pilotage.webp",
-    imageAlt: "Analyse d’indicateurs de performance d’une entreprise",
+    thumbnail: "/photos/blog/pilotage.webp",
+    imageAlt: "Deux personnes examinent des documents à côté de leurs ordinateurs",
     introduction: "Un bon tableau de bord ne cherche pas à tout montrer. Il rassemble les quelques signaux qui permettent de comprendre la situation, d’anticiper un risque et de décider d’une action.",
     sections: [
       {

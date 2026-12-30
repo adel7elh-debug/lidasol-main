@@ -1,0 +1,80 @@
+.journal .blog-hero{padding:clamp(28px,4vw,48px) 0 70px;background:linear-gradient(110deg,#051d3c,#0c3a62)}
+.journal .eyebrow{margin-bottom:14px}
+.journal .blog-hero h1{margin:0;max-width:none;font:normal clamp(2rem,5vw,4rem)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.journal .blog-hero p:last-child{color:#dfebf9;margin-top:16px;font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.55;max-width:61ch}
+.journal .blog-index-section{padding:1px 0 78px}
+.journal-tools,.journal-tools>div,.journal-tools label{display:flex;align-items:center;gap:6px}
+.journal-tools{position:relative;z-index:1;justify-content:space-between;gap:12px;margin-top:-36px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #061b3d0d}
+.journal-tools button{border-radius:6px;min-height:44px;font-size:14px;padding:9px 16px;cursor:pointer;font-weight:bold}
+.journal-tools button:is(:hover,:focus-visible){background:#edf3f9}
+.journal-tools button[aria-pressed=true]{color:white;background:#092949}
+.journal-tools label{background:#f4f7fb;border-radius:6px;color:#43607e;min-height:44px;padding:0 14px;gap:10px;width:min(370px,46%)}
+.journal-tools label:focus-within{outline:2px solid var(--blue)}
+.journal-tools input{width:100%;min-width:0;font-size:16px;outline:none;color:var(--ink);height:44px}
+.journal-tools input::placeholder{font-size:14px;color:#526781}
+.journal-count{margin:32px 0 16px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+.journal-count:before{content:"";width:36px;height:2px;background:var(--gold)}
+.journal-empty button,.guide-sim button{text-decoration:underline;text-underline-offset:4px;color:var(--blue);min-height:44px;font-size:14px;font-weight:bold;cursor:pointer}
+.journal .article-grid>div{min-width:0}
+.journal .article-card{height:100%}
+.journal .article-card__image{aspect-ratio:2/1;min-height:0}
+.journal .article-card__body>p{font-size:15px;line-height:1.6;color:#425975}
+.journal .article-card__link{font-size:14px;padding-top:20px}
+.journal .article-card__meta,.journal .article-card__meta small{font-size:12px;color:#536782}
+.journal .article-card__meta>span{font-size:10px;color:#104677}
+.journal .article-card h3{margin-top:16px;text-wrap:pretty}
+.journal .lead-story{margin-bottom:28px}
+.journal .lead-story .article-card{display:grid;grid-template-columns:1.04fr 1fr}
+.journal .lead-story .article-card__image{aspect-ratio:auto;min-height:330px}
+.journal .lead-story .article-card__body{justify-content:center;padding:clamp(26px,3vw,44px)}
+.journal .lead-story h3{font:normal clamp(2rem,3.2vw,2.8rem)/1.09 Georgia,serif;letter-spacing:-.025em}
+.journal .lead-story .article-card__link{margin:6px 0 0}
+.journal-reader .article-hero{padding-block:22px 52px}
+.journal-reader .breadcrumbs{margin-bottom:28px;color:#dae4f5}
+.journal-reader .article-hero h1{font:normal clamp(2rem,4.2vw,3.6rem)/1.09 Georgia,serif;letter-spacing:-.025em;text-wrap:pretty}
+.journal-reader .article-hero__image{min-height:0;aspect-ratio:1.25}
+.journal-reader .article-meta{font-size:13px;color:#d3deed}
+.journal-reader .article-hero__copy>p{color:#e2ebf8}
+.journal-reader .sim-link{color:var(--gold-light);font-weight:bold;display:inline-flex;align-items:center;margin-top:10px;min-height:44px}
+.journal-reader .article-aside>div a{font-size:14px;color:#3e5572}
+.journal-reader .article-layout{padding-block:64px;gap:clamp(25px,5vw,75px)}
+.journal-reader .article-intro{margin-bottom:38px;font-size:1.18rem;line-height:1.65;color:var(--ink)}
+.journal-reader .article-content p+p{margin-top:20px}
+.journal-reader .article-content>section{padding:36px 0;scroll-margin-top:12px}
+.journal-reader .article-content h2{font-size:clamp(1.6rem,3vw,2.22rem);line-height:1.17;letter-spacing:-.025em;text-wrap:pretty}
+.journal-reader .article-content .guide-sim{padding:clamp(18px,3vw,32px);background:#f2f6fa;border:1px solid #d2dfec;border-top:3px solid var(--gold);border-radius:8px}
+.journal-reader .guide-sim h2{margin:0 0 8px}
+.journal-reader .guide-sim p{font-size:14px;line-height:1.6}
+.guide-fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));margin:22px 0}
+.guide-fields label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:14px;line-height:1.4;font-weight:bold;min-width:0}
+.guide-fields input{background:white;border:1px solid #9fb4cc;border-radius:6px;padding:10px;width:100%;height:46px;font-weight:normal;font-size:16px;font-variant-numeric:tabular-nums}
+.guide-sim output{display:block;color:#e8f1fb;background:#092949;padding:20px;margin-bottom:15px;border-radius:6px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.guide-sim output strong{display:block;color:#ffda91;font-size:clamp(1.5rem,3vw,2rem);margin:4px 0}
+@media(min-width:1040px){.journal .article-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.journal .article-card__image{aspect-ratio:1.65}}
+@media(max-width:930px){
+  .journal .lead-story .article-card{display:flex}
+  .journal .lead-story .article-card__image,.journal-reader .article-hero__image{min-height:0;aspect-ratio:2}
+  .journal-reader .article-hero__layout{gap:22px}
+  .journal-reader .article-aside>div{display:grid}
+  .journal-reader .article-aside{gap:20px}
+  .journal-reader .article-layout{padding-block:34px}
+}
+@media(max-width:740px){
+  .journal-tools{flex-direction:column;padding:9px;gap:8px}
+  .journal-tools>div,.journal-tools label{width:100%}
+  .journal-tools>div{gap:2px}
+  .journal-tools button{font-size:clamp(12px,3.45vw,14px);flex:auto;padding:6px 3px}
+  .journal-tools input::placeholder{font-size:13px}
+  .journal .article-grid{grid-template-columns:1fr}
+  .journal .lead-story .article-card__body,.journal .article-card__body{padding:20px}
+  .journal .lead-story h3{font-size:1.8rem}
+  .journal .article-card__meta{gap:8px 10px}
+  .journal-count{margin:22px 0 13px}
+  .journal-reader .breadcrumbs span:last-child{display:none}
+  .journal-reader .breadcrumbs{margin-bottom:10px}
+  .journal-reader .article-hero{padding-block:6px 26px}
+  .journal-reader .article-hero h1{margin-top:14px}
+  .journal-reader .article-meta{margin-top:18px;gap:8px 12px;font-size:12px}
+  .journal-reader .article-content p{font-size:16px;line-height:1.68}
+  .journal-reader .guide-sim p{font-size:14px}
+}

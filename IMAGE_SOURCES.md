@@ -31,3 +31,7 @@ Photographies d’illustration, sans relation commerciale suggérée avec les pe
 - distribution — https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg
 - location-automobile — https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg
 - evenementiel — https://images.unsplash.com/photo-1511578314322-379afb476865
+
+### Blog NOVALIDA
+
+Les vignettes WebP de 540 px dans `public/photos/blog` sont des versions allégées des six photographies de secteurs référencées ci-dessus et des trois photos d’origine du blog (`digitalisation`, `accompagnement-iso`, `pilotage` dans `public/photos/services`). Les guides et leurs calculs sont des exemples pédagogiques. Les photos ne représentent pas des clients identifiés.

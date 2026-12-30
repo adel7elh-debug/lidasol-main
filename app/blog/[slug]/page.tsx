@@ -1,3 +1,4 @@
+import { Simulator } from "../Simulator";
 import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -48,12 +49,18 @@ export default async function BlogArticlePage({ params }: Props) {
     "iso-9001-erreurs-preparation-certification": { href: "/accompagnement-iso/iso-9001", label: "Préparer la certification ISO 9001" },
     "tableau-de-bord-pme-indicateurs-utiles": { href: "/prestations/excel-tableaux-de-bord", label: "Construire un tableau de bord sur Excel" },
   };
-  const topic = relatedServices[post.slug];
-  const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const topic = post.sector ? { href: "/secteurs/" + post.sector, label: "Notre accompagnement · " + post.category } : relatedServices[post.slug];
+  const position = blogPosts.indexOf(post);
+  const otherPosts = [...blogPosts.slice(position+1), ...blogPosts.slice(0,position)];
+  const relatedPosts = otherPosts.filter((item, i) =>
+    otherPosts.findIndex(other => Boolean(other.sector) === Boolean(item.sector)) === i
+  );
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
+    articleSection: post.category,
+    inLanguage: "fr-MA",
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
@@ -65,7 +72,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
   return (
     <main>
-      <article>
+      <article className="journal-reader">
         <header className="article-hero">
           <div className="container">
             <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title, href: `/blog/${post.slug}` }]} />
@@ -75,9 +82,11 @@ export default async function BlogArticlePage({ params }: Props) {
                 <h1>{post.title}</h1>
                 <p>{post.excerpt}</p>
                 <div className="article-meta">
+                  <span>NOVALIDA</span>
                   <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
                   <span><Clock3 aria-hidden="true" size={15} /> {post.readingTime}</span>
                 </div>
+                {post.sector && <a className="sim-link" href="#simulation">Tester mes chiffres ↓</a>}
               </div>
               <div className="article-hero__image">
                 <Image src={post.image} alt={post.imageAlt} fill priority sizes="(max-width: 930px) 100vw, 45vw" />
@@ -92,6 +101,7 @@ export default async function BlogArticlePage({ params }: Props) {
             <div>
               <small>Dans cet article</small>
               {post.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}>{String(index + 1).padStart(2, "0")} — {section.title}</a>)}
+              {post.sector && <a href="#simulation">Simulateur</a>}
             </div>
           </aside>
 
@@ -105,6 +115,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 {section.bullets ? <ul>{section.bullets.map((bullet) => <li key={bullet}><CheckCircle2 aria-hidden="true" size={19} /><span>{bullet}</span></li>)}</ul> : null}
               </section>
             ))}
+            {post.sector && <Simulator key={post.slug} sector={post.sector}/>}
             <div className="article-takeaway">
               <small>À retenir</small>
               <p>{post.takeaway}</p>
@@ -124,7 +135,13 @@ export default async function BlogArticlePage({ params }: Props) {
         </div>
       </section>
 
-      <CTASection title="Vous souhaitez appliquer ces conseils à votre entreprise ?" text="Un premier échange permet de situer votre besoin et de définir la prochaine étape utile." primaryLabel="Demander un diagnostic" primaryHref="/contact#diagnostic-form" whatsappMessage={whatsappMessages.general} />
+      {post.sector ? <CTASection
+        title="Quel projet souhaitez-vous chiffrer ?"
+        text={"Précisez vos priorités pour recevoir une proposition adaptée à votre activité. Secteur sélectionné : " + post.category + "."}
+        primaryLabel="Demander un devis"
+        primaryHref={"/contact?devis=" + post.sector + "#diagnostic-form"}
+        whatsappMessage={"Bonjour NOVALIDA, j’ai lu votre guide « " + post.title + " ». Je souhaite échanger sur mon projet."} />
+        : <CTASection title="Vous souhaitez appliquer ces conseils à votre entreprise ?" text="Un premier échange permet de situer votre besoin et de définir la prochaine étape utile." primaryLabel="Demander un diagnostic" primaryHref="/contact#diagnostic-form" whatsappMessage={whatsappMessages.general} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
     </main>
   );

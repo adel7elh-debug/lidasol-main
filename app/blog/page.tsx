@@ -1,58 +1,52 @@
 import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { ArticleCard } from "@/app/_components/ArticleCard";
-import { Breadcrumbs } from "@/app/_components/Breadcrumbs";
+import { Directory } from "./Directory";
 import { CTASection } from "@/app/_components/CTASection";
 import { blogPosts } from "@/app/_data/blog";
-import { whatsappMessages } from "@/app/_lib/site";
+import { absoluteUrl, whatsappMessages } from "@/app/_lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog & actualités pour les PME au Maroc",
-  description: "Conseils pratiques sur la digitalisation, le pilotage, l’organisation, l’ISO et la formation pour les TPE et PME au Maroc.",
+  title: "Blog de gestion pour les PME au Maroc",
+  description: "Six guides sectoriels avec simulateurs pour les PME marocaines et des conseils sur le pilotage, le numérique et la qualité.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog & actualités | NOVALIDA Conseil & Management",
-    description: "Des repères concrets pour structurer, digitaliser et développer votre entreprise.",
+    title: "Le journal des PME au Maroc | NOVALIDA",
+    description: "Des guides sectoriels et des calculs interactifs pour les dirigeants de PME au Maroc.",
     url: "/blog",
     images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
 });
 
 export default function BlogPage() {
-  const [featuredPost, ...otherPosts] = blogPosts;
-
+  const articles = blogPosts.map(post=>({
+    slug: post.slug, sector: !!post.sector,
+    keywords: [post.title, post.category, post.excerpt, post.sector, post.slug, ...post.sections.map(s=>s.title)].join(" "),
+  }));
+  const schema = {
+    "@context": "https://schema.org", "@type": "Blog", name: "Le journal des PME au Maroc",
+    url: absoluteUrl("/blog"), inLanguage: "fr-MA",
+    blogPost: blogPosts.map(post=>({"@type":"BlogPosting", headline: post.title, url: absoluteUrl("/blog/" + post.slug), datePublished: post.publishedAt })),
+  };
   return (
-    <main>
-      <section className="blog-hero">
+    <main className="journal">
+      <header className="blog-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "Blog & actualités", href: "/blog" }]} />
-          <div className="blog-hero__copy">
-            <p className="eyebrow"><span /> Ressources</p>
-            <h1>Des idées claires pour améliorer le travail au quotidien</h1>
-            <p>Digitalisation, organisation, pilotage, ISO et compétences : des articles ancrés dans les réalités des TPE et PME marocaines.</p>
-          </div>
+          <p className="eyebrow"><span/> NOVALIDA · Blog</p>
+          <h1>Le journal des PME au Maroc</h1>
+          <p>Six secteurs, six cas pratiques. Testez vos chiffres dans chaque guide et retrouvez nos méthodes de gestion.</p>
+        </div>
+      </header>
+      <section className="blog-index-section" aria-label="Publications">
+        <div className="container">
+          <h2 className="sr-only">Articles et guides de gestion</h2>
+          <Directory items={articles}>
+            {blogPosts.map((post,i)=><ArticleCard key={post.slug} post={post} featured={i===0} />)}
+          </Directory>
         </div>
       </section>
-
-      <section className="section blog-index-section">
-        <div className="container">
-          <p className="eyebrow eyebrow-dark"><span /> À la une</p>
-          <ArticleCard post={featuredPost} featured />
-
-          <div className="blog-list-heading">
-            <div>
-              <p className="eyebrow eyebrow-dark"><span /> Dernières publications</p>
-              <h2>Conseils, méthodes et actualités</h2>
-            </div>
-            <p>Des contenus pensés pour être lus rapidement et appliqués concrètement dans votre entreprise.</p>
-          </div>
-          <div className="article-grid">
-            {otherPosts.map((post) => <ArticleCard key={post.slug} post={post} />)}
-          </div>
-        </div>
-      </section>
-
-      <CTASection title="Un sujet mérite un échange plus concret ?" text="Présentez-nous votre contexte. Nous vous aiderons à identifier la première action utile pour votre entreprise." primaryLabel="Demander un diagnostic" primaryHref="/contact#diagnostic-form" whatsappMessage={whatsappMessages.diagnostic} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/>
+      <CTASection title="Quel sujet souhaitez-vous approfondir ?" text="Décrivez votre activité et la décision que vous préparez. NOVALIDA vous aide à choisir les indicateurs à suivre." primaryLabel="Demander un diagnostic" primaryHref="/contact#diagnostic-form" whatsappMessage={whatsappMessages.diagnostic} />
     </main>
   );
 }

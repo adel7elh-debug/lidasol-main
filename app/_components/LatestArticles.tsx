@@ -18,7 +18,7 @@ export function LatestArticles() {
           </div>
         </div>
         <div className="article-grid article-grid--home">
-          {blogPosts.map((post) => <ArticleCard key={post.slug} post={post} />)}
+          {blogPosts.slice(0, 3).map((post) => <ArticleCard key={post.slug} post={post} />)}
         </div>
       </div>
     </section>

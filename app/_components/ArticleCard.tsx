@@ -5,10 +5,11 @@ import { formatBlogDate } from "@/app/_data/blog";
 import type { BlogPost } from "@/app/_data/blog";
 
 export function ArticleCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+  const image = featured ? post.image : post.thumbnail ?? post.image;
   return (
-    <article className={`article-card${featured ? " article-card--featured" : ""}`}>
-      <Link className="article-card__image" href={`/blog/${post.slug}`} aria-label={`Lire : ${post.title}`}>
-        <Image src={post.image} alt={post.imageAlt} fill sizes={featured ? "(max-width: 930px) 100vw, 56vw" : "(max-width: 700px) 100vw, 33vw"} />
+    <article className="article-card">
+      <Link prefetch={false} className="article-card__image" href={`/blog/${post.slug}`} aria-label={`Lire : ${post.title}`}>
+        <Image src={image} alt={post.imageAlt} fill unoptimized loading={featured ? "eager" : "lazy"} fetchPriority={featured ? "high" : "auto"} />
       </Link>
       <div className="article-card__body">
         <div className="article-card__meta">
@@ -16,9 +17,9 @@ export function ArticleCard({ post, featured = false }: { post: BlogPost; featur
           <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
           <small><Clock3 aria-hidden="true" size={14} /> {post.readingTime}</small>
         </div>
-        <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
+        <h3><Link prefetch={false} href={`/blog/${post.slug}`}>{post.title}</Link></h3>
         <p>{post.excerpt}</p>
-        <Link className="article-card__link" href={`/blog/${post.slug}`}>Lire l’article <ArrowRight aria-hidden="true" size={16} /></Link>
+        <Link prefetch={false} className="article-card__link" href={`/blog/${post.slug}`}>{post.sector ? "Lire le guide et simuler" : "Lire l’article"} <ArrowRight aria-hidden="true" size={16} /></Link>
       </div>
     </article>
   );
