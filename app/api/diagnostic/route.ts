@@ -1,7 +1,7 @@
 import { validSlot, slotLabel } from "@/app/_lib/appointment";
 import { sectors } from "@/app/_data/sectors";
 import { validPhone } from "@/app/_lib/phone";
-import { CONTACT_EMAIL } from "@/app/_lib/site";
+import { COMPANY_INBOX } from "@/app/_lib/site";
 
 type DiagnosticRequest = {
   name?: unknown;
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from,
-        to: [CONTACT_EMAIL, "novalida.consulting@gmail.com"],
+        to: [COMPANY_INBOX],
         ...(values.email ? {reply_to: values.email} : {}),
         subject,
         text: plainText,

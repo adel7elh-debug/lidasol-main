@@ -4,7 +4,8 @@ export const SITE_URL = "https://www.novalida.com";
 export const PHONE_DISPLAY = "+212 663 667 848";
 export const PHONE_LINK = "+212663667848";
 export const WHATSAPP_NUMBER = "212663667848";
-export const CONTACT_EMAIL = "contact@lidasol.com";
+export const COMPANY_INBOX = "novalida.consulting@gmail.com";
+export const CONTACT_EMAIL = COMPANY_INBOX;
 export const LOCATION = "Marrakech, Maroc";
 export const SHOW_REALISATIONS = true;
 

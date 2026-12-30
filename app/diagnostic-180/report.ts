@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/app/_lib/site";
 import { choices,level,point,type Result } from "./model";
 
 // A4 in points. Only the logo and optional free-form company name are rasterized.
@@ -93,7 +94,7 @@ function pages(report:Result){
   });
   p.box(40,703,515,57,navy);
   p.text("Pour choisir une première action avec Adil Elhaddioui",54,724,11,true,white);
-  p.text("Échange offert de 30 minutes     /     www.novalida.com/contact     /     contact@lidasol.com",54,744,10,false,"FFE0A0");
+  p.text(`Échange offert de 30 minutes   /   www.novalida.com/contact   /   ${CONTACT_EMAIL}`,54,744,10,false,"FFE0A0");
   p.text("Auto-évaluation indicative fondée sur vos réponses. Ce bilan ne remplace pas un audit.",40,779,9.5,false,muted);
   for(const idx of [1,2]){
     const page=output[idx],start=(idx-1)*3;
