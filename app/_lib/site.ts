@@ -1,6 +1,6 @@
 import { poles } from "@/app/_data/poles";
 export const SITE_NAME = "NOVALIDA Conseil & Management";
-export const SITE_URL = "https://www.lidasol.com";
+export const SITE_URL = "https://www.novalida.com";
 export const PHONE_DISPLAY = "+212 663 667 848";
 export const PHONE_LINK = "+212663667848";
 export const WHATSAPP_NUMBER = "212663667848";

@@ -62,7 +62,7 @@ function pages(report:Result){
     p.text(date,493,82,10,false,muted);
     p.box(40,793,515,1,"CEDAE4");
     p.text("NOVALIDA Conseil & Management",40,811,9,true);
-    p.text("www.lidasol.com     /     +212 663 667 848",235,811,9,false,muted);
+    p.text("www.novalida.com     /     +212 663 667 848",235,811,9,false,muted);
     p.text("0"+(index+1)+" / 03",518,811,9,true);
     return p;
   });
@@ -93,7 +93,7 @@ function pages(report:Result){
   });
   p.box(40,703,515,57,navy);
   p.text("Pour choisir une première action avec Adil Elhaddioui",54,724,11,true,white);
-  p.text("Échange offert de 30 minutes     /     www.lidasol.com/contact     /     contact@lidasol.com",54,744,10,false,"FFE0A0");
+  p.text("Échange offert de 30 minutes     /     www.novalida.com/contact     /     contact@lidasol.com",54,744,10,false,"FFE0A0");
   p.text("Auto-évaluation indicative fondée sur vos réponses. Ce bilan ne remplace pas un audit.",40,779,9.5,false,muted);
   for(const idx of [1,2]){
     const page=output[idx],start=(idx-1)*3;
