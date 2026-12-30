@@ -7,7 +7,7 @@ import { absoluteUrl, CONTACT_EMAIL, LOCATION, PHONE_LINK, SITE_NAME, SITE_URL }
 import "./globals.css";
 
 export const metadata: Metadata = {
-  verification: {google:"RemzW-nkRxBzfQPoHTwBjGuguxoYTfBEsqLifaqJ3YM"},
+  verification: {google: ["tyiSwrXdlZlNPFicGMwE4gqXnhFMvmeyxJFNvD7lG8c", "RemzW-nkRxBzfQPoHTwBjGuguxoYTfBEsqLifaqJ3YM"]},
   metadataBase: new URL(SITE_URL),
   title: { default: "NOVALIDA Conseil & Management", template: "%s | NOVALIDA" },
   description: "Digitalisation et automatisation, conseil, pilotage et organisation, accompagnement ISO et formations professionnelles au Maroc.",
