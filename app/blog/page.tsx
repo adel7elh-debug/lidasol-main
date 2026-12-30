@@ -37,12 +37,13 @@ export default function BlogPage() {
           <p>Six secteurs, six cas pratiques. Testez vos chiffres dans chaque guide et retrouvez nos méthodes de gestion.</p>
         </div>
       </header>
-      <section className="blog-index-section" aria-label="Publications">
+      <section data-interactive-board="" className="blog-index-section" aria-label="Publications">
         <div className="container">
           <h2 className="sr-only">Articles et guides de gestion</h2>
           <Directory items={articles}>
             {blogPosts.map((post,i)=><ArticleCard key={post.slug} post={post} featured={i===0} />)}
           </Directory>
+          <a className="text-link text-link-blue" href="#articles">Revenir aux filtres ↑</a>
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/>

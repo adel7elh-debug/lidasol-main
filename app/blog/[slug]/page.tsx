@@ -105,7 +105,7 @@ export default async function BlogArticlePage({ params }: Props) {
             </div>
           </aside>
 
-          <div className="article-content">
+          <div className="article-content" data-interactive-board="">
             <p className="article-intro">{post.introduction}</p>
             {post.sections.map((section, index) => (
               <section id={`section-${index + 1}`} key={section.title}>
