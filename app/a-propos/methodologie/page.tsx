@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -14,8 +15,8 @@ import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
 import { whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
-  title: "Méthodologie d’accompagnement NOVALIDA",
+export const metadata: Metadata = pageMetadata({
+  title: "Notre méthode d’accompagnement des PME",
   description:
     "La méthode NOVALIDA : cadrage, diagnostic, feuille de route, déploiement avec les équipes et mesure des résultats.",
   alternates: { canonical: "/a-propos/methodologie" },
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
       { url: "/photos/pages/methodologie.webp", alt: "Méthodologie NOVALIDA" },
     ],
   },
-};
+});
 
 const steps = [
   {

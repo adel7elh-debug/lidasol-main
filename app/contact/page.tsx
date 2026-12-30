@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import { sectors } from "../_data/sectors";
 import offers from "../tarifs/offres.json";
 import { poles } from "@/app/_data/poles";
@@ -7,13 +8,13 @@ import { ContactForm } from "@/app/_components/ContactForm";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
 import { CONTACT_EMAIL, whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact et demande de diagnostic",
-  description: "Contactez NOVALIDA Conseil & Management pour un diagnostic, un devis, un accompagnement ISO, une digitalisation ou une formation.",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact et rendez-vous à Marrakech",
+  description: "Contactez NOVALIDA à Guéliz, Marrakech. Demandez un devis ou proposez un créneau pour un premier échange de 30 minutes avec Adil Elhaddioui.",
   alternates: { canonical: "/contact" },
   other: { email: CONTACT_EMAIL },
   openGraph: { title: "Contacter NOVALIDA Conseil & Management", description: "Diagnostic, devis, ISO, digitalisation ou formation : échangez avec NOVALIDA.", url: "/contact", images: [{ url: "/photos/pages/consultant.webp", alt: "Échange professionnel autour d’un projet" }] },
-};
+});
 
 export default async function ContactPage({searchParams}:{searchParams:Promise<{service?:string;devis?:string;rdv?:string}>}) {
   const {service,devis,rdv}=await searchParams;

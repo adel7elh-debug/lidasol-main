@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -26,7 +27,7 @@ import { IsoInteractiveGuide } from "@/app/_components/IsoInteractiveGuide";
 import { CONTACT_EMAIL, createWhatsAppUrl, PHONE_DISPLAY, SITE_URL, whatsappMessages } from "@/app/_lib/site";
 import styles from "./iso.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Guide sectoriel ISO 9001 & ISO 45001",
   description: "Explorez les bénéfices des normes ISO pour 23 secteurs et identifiez les premières actions pour structurer votre organisation avec NOVALIDA.",
   alternates: { canonical: "/iso" },
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     url: "/iso",
     images: [{ url: "/photos/services/diagnostic-iso.webp", width: 1200, height: 800, alt: "Équipe réunie autour d’un diagnostic ISO" }],
   },
-};
+});
 
 const standards = [
   {
@@ -102,7 +103,7 @@ const serviceSchema = {
   name: "Accompagnement ISO 9001 et ISO 45001",
   description: "Diagnostic, construction du système de management, déploiement, audit interne et préparation à la certification ISO.",
   provider: {
-    "@type": "ProfessionalService",
+    "@id": SITE_URL+"/#cabinet",
     name: "NOVALIDA Conseil & Management",
     url: SITE_URL,
     areaServed: { "@type": "Country", name: "Maroc" },

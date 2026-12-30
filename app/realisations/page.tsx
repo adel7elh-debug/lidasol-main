@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -6,7 +7,7 @@ import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
 import { SHOW_REALISATIONS, whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Exemples de missions pour les PME",
   description: "Exemples représentatifs de missions NOVALIDA en organisation, digitalisation, pilotage et ISO, sans client ni résultat inventé.",
   alternates: { canonical: "/realisations" },
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: "/realisations",
     images: [{ url: "/photos/pages/realisations.webp", alt: "Exemples de missions NOVALIDA" }],
   },
-};
+});
 
 const missionExamples = [
   {

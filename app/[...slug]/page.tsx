@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/app/_components/ServicePage";
@@ -16,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = servicePages[path];
   if (!page) return {};
   const canonical = `/${page.path}`;
-  return {
+  return pageMetadata({
     title: page.seoTitle,
     description: page.seoDescription,
     alternates: { canonical },
     openGraph: { title: page.seoTitle, description: page.seoDescription, url: absoluteUrl(canonical), images: [{ url: absoluteUrl(page.image), alt: page.imageAlt }] },
-  };
+  });
 }
 
 export default async function DynamicServicePage({ params }: Props) {

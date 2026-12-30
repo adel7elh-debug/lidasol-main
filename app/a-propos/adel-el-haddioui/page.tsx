@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/app/_components/PageHero";
 import { CTASection } from "@/app/_components/CTASection";
 import { whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = { title: "Adil ELHADDIOUI — Fondateur de NOVALIDA", description: "Découvrez l’approche d’Adil ELHADDIOUI, interlocuteur de NOVALIDA Conseil & Management pour les demandes de conseil et de formation.", alternates: { canonical: "/a-propos/adel-el-haddioui" }, openGraph: { title: "Adil ELHADDIOUI — NOVALIDA", description: "Une approche fondée sur l’écoute du terrain, des livrables explicites et le transfert aux équipes.", url: "/a-propos/adel-el-haddioui", images: [{ url: "/photos/pages/adel-el-haddioui.webp", alt: "Adil Elhaddioui" }] } };
+export const metadata: Metadata = pageMetadata({ title: "Adil Elhaddioui, fondateur et consultant en management", description: "Découvrez l’approche d’Adil ELHADDIOUI, interlocuteur de NOVALIDA Conseil & Management pour les demandes de conseil et de formation.", alternates: { canonical: "/a-propos/adel-el-haddioui" }, openGraph: { title: "Adil ELHADDIOUI — NOVALIDA", description: "Une approche fondée sur l’écoute du terrain, des livrables explicites et le transfert aux équipes.", url: "/a-propos/adel-el-haddioui", images: [{ url: "/photos/pages/adel-el-haddioui.webp", alt: "Adil Elhaddioui" }] } });
 
 export default function ConsultantPage() {
   const interventionAreas = ["Direction financière et contrôle de gestion", "Management de projets industriels", "Organisation et processus", "Digitalisation des flux de gestion", "Systèmes ISO 9001 et ISO 45001", "Pilotage, risques et amélioration continue", "Formations professionnelles"];

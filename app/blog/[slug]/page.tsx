@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const canonical = `/blog/${post.slug}`;
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical },
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: absoluteUrl(post.image), alt: post.imageAlt }],
     },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [absoluteUrl(post.image)] },
-  };
+  });
 }
 
 export default async function BlogArticlePage({ params }: Props) {
@@ -42,6 +43,12 @@ export default async function BlogArticlePage({ params }: Props) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
+  const relatedServices: Record<string, { href: string, label: string }> = {
+    "digitaliser-pme-sans-complexifier-quotidien": { href: "/prestations/automatisation", label: "Identifier les tâches à automatiser" },
+    "iso-9001-erreurs-preparation-certification": { href: "/accompagnement-iso/iso-9001", label: "Préparer la certification ISO 9001" },
+    "tableau-de-bord-pme-indicateurs-utiles": { href: "/prestations/excel-tableaux-de-bord", label: "Construire un tableau de bord sur Excel" },
+  };
+  const topic = relatedServices[post.slug];
   const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
   const articleSchema = {
     "@context": "https://schema.org",
@@ -101,6 +108,7 @@ export default async function BlogArticlePage({ params }: Props) {
             <div className="article-takeaway">
               <small>À retenir</small>
               <p>{post.takeaway}</p>
+              {topic && <Link className="topic-action" href={topic.href}>{topic.label} →</Link>}
             </div>
           </div>
         </div>

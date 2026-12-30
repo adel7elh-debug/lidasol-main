@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,12 +9,12 @@ import { consultantHighlights } from "@/app/_components/SiteConsultant";
 import { whatsappMessages } from "@/app/_lib/site";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
-  title: "À propos de NOVALIDA Conseil & Management",
+export const metadata: Metadata = pageMetadata({
+  title: "Notre cabinet de conseil à Marrakech",
   description: "NOVALIDA accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation.",
   alternates: { canonical: "/a-propos" },
   openGraph: { title: "À propos de NOVALIDA Conseil & Management", description: "Un cabinet de conseil proche du terrain et orienté résultats.", url: "/a-propos", images: [{ url: "/photos/pages/a-propos.webp", alt: "À propos de NOVALIDA Conseil & Management" }] },
-};
+});
 
 const principles = [
   { title: "Comprendre", text: "Identifier vos priorités et les difficultés du terrain." },
@@ -27,7 +28,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="À propos de NOVALIDA"
         title="Du conseil à l’action, avec vos équipes."
-        description="NOVALIDA Conseil & Management accompagne les TPE et PME au Maroc en organisation, digitalisation, préparation ISO et formation."
+        description="Basé à Guéliz, à Marrakech, NOVALIDA Conseil & Management accompagne les TPE et PME du Maroc en finance, organisation, digitalisation et formation."
         image="/photos/pages/a-propos.webp"
         imageAlt="Équipe d’entreprise au travail"
         breadcrumbs={[{ label: "À propos", href: "/a-propos" }]}

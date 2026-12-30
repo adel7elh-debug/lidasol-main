@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import { Scene } from "./_components/Scene";
 import { FinanceHero } from "./_components/FinanceHero";
 import { SectorList } from "./secteurs/SectorList";
@@ -9,22 +10,22 @@ import Link from "next/link";
 import { ClipboardCheck, PhoneCall, UserRound, Layers, SlidersHorizontal, Wrench, GraduationCap, ChartNoAxesCombined } from "lucide-react";
 import { HomeClientReferences } from "@/app/_components/HomeClientReferences";
 import { WhatsAppButton } from "@/app/_components/WhatsAppButton";
-import { PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
+import { SITE_URL, SITE_NAME, PHONE_DISPLAY, PHONE_LINK, whatsappMessages } from "@/app/_lib/site";
 import styles from "./page.module.css";
 
-const description = "Cabinet de conseil à Marrakech pour les TPE et PME du Maroc. Pilotage des marges, trésorerie, automatisation Excel et formation. Diagnostic de 30 minutes offert.";
+const description = "NOVALIDA accompagne les PME à Marrakech et au Maroc en contrôle de gestion, trésorerie, digitalisation et formation. Diagnostic 180° en ligne et PDF offert.";
 
-export const metadata: Metadata = {
-  title: "Conseil en gestion pour TPE et PME au Maroc",
+export const metadata: Metadata = pageMetadata({
+  title: "Cabinet de conseil en gestion à Marrakech",
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "NOVALIDA Conseil & Management",
+    title: "NOVALIDA · Cabinet de conseil en gestion à Marrakech",
     description,
     url: "/",
     images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
-};
+});
 
 const commitments = [
   [UserRound, "Un interlocuteur unique", "Adil suit votre dossier du premier échange à la prise en main."],
@@ -44,12 +45,17 @@ const contactHref = "/diagnostic-180";
 export default function Home() {
   return (
     <main className={styles.home}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+        "@context":"https://schema.org", "@type":"WebSite", "@id":SITE_URL+"/#site",
+        name:"NOVALIDA",alternateName:SITE_NAME,url:SITE_URL+"/",inLanguage:"fr",
+        publisher:{"@id":SITE_URL+"/#cabinet"}
+      })}}/>
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`container ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>NOVALIDA · Conseil aux TPE et PME du Maroc</p>
             <h1 id="home-title">Maîtrisez vos marges.<br /><span>Gagnez du temps.</span></h1>
-            <p className={styles.heroLead}>À Marrakech et partout au Maroc, nous vous aidons à suivre votre trésorerie, à automatiser vos tâches et à former vos équipes.</p>
+            <p className={styles.heroLead}>Notre cabinet de conseil à Marrakech accompagne les PME du Maroc en gestion de trésorerie, automatisation et formation.</p>
             <div className={styles.heroActions}>
               <Link className={`button button-gold ${styles.button}`} prefetch={false} href={contactHref}>Faire le diagnostic 180°</Link>
               <Link className={styles.secondaryLink} href="#expertises">Explorer les services</Link>

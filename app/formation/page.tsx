@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,12 +8,12 @@ import { CTASection } from "@/app/_components/CTASection";
 import { PremiumMetrics, TransformationComparison } from "@/app/_components/PremiumServiceStory";
 import { whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Formations professionnelles au Maroc",
   description: "Formations pratiques en gestion administrative et comptable, intelligence artificielle, ISO-QSE, Excel et analyse des données au Maroc.",
   alternates: { canonical: "/formation" },
   openGraph: { title: "Formations professionnelles NOVALIDA", description: "Développez des compétences directement applicables à votre activité.", url: "/formation", images: [{ url: "/photos/formation.jpg", alt: "Formations professionnelles NOVALIDA" }] },
-};
+});
 
 const trainingAreas = [
   {

@@ -1350,3 +1350,4 @@ h1, h2, h3, .button, .desktop-nav, .mobile-menu { font-family: Manrope, Inter, "
  #diagnostic-form .field input,#diagnostic-form .field select{min-height:46px}
  #diagnostic-form .field span{font-size:.825rem}
 }
+.article-takeaway .topic-action{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#ffda91;font-weight:700;text-decoration:underline;text-underline-offset:4px}

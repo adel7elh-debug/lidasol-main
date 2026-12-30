@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/app/_lib/metadata";
+import { ServiceSchema } from "@/app/_components/ServiceSchema";
 import missions from "@/app/_data/missions.json";
 import {Diagnostic} from "./Diagnostic";
 import Link from "next/link";
@@ -8,6 +10,33 @@ import { OfferGroup } from "@/app/tarifs/OfferGroup";
 import prices from "@/app/tarifs/tarifs.module.css";
 import styles from "./benefits.module.css";
 
+const topics: Record<string,{title:string;intro:string;description:string}>={
+  "couts-rentabilite":{
+    title:"Contrôle de gestion et rentabilité des PME au Maroc",
+    intro:"Contrôle de gestion pour PME",
+    description:"Calculez vos coûts par chantier, produit ou mission. Comparez la marge prévue à la marge réalisée et mesurez l’effet d’une remise sur votre résultat."
+  },
+  "applications-gestion":{
+    title:"Création d’applications de gestion sur mesure au Maroc",
+    intro:"Création d’applications de gestion",
+    description:"NOVALIDA conçoit des applications de gestion pour les PME au Maroc. Suivez commandes, stocks et interventions dans un outil adapté à vos équipes."
+  },
+  "business-plans":{
+    title:"Business plan et étude de faisabilité à Marrakech",
+    intro:"Business plan à Marrakech",
+    description:"Préparez votre projet à Marrakech ou ailleurs au Maroc. Chiffrez l’investissement, le seuil de rentabilité et le besoin de financement avec NOVALIDA."
+  },
+  "tresorerie":{
+    title:"Prévisions de trésorerie pour PME au Maroc",
+    intro:"Gestion de trésorerie",
+    description:"Anticipez les semaines de tension grâce à un plan de trésorerie à 13 semaines. Suivez vos échéances et organisez les relances clients."
+  },
+  "formation":{
+    title:"Plan de formation pour les équipes de PME au Maroc",
+    intro:"Plan de formation en entreprise",
+    description:"Choisissez les compétences à développer, les exercices et les critères de réussite pour vos équipes. Découvrez un exemple de parcours en entreprise."
+  },
+};
 type Props = {params:Promise<{slug:string}>};
 export const generateStaticParams = () => benefits.map(({slug})=>({slug}));
 async function getOffer({params}:Props){
@@ -16,16 +45,21 @@ async function getOffer({params}:Props){
 }
 export async function generateMetadata(props:Props){
   const item=await getOffer(props);
-  return {title:item.title,description:item.gain,alternates:{canonical:item.href},
-    openGraph:{title:item.title+" | NOVALIDA",description:item.gain,url:item.href,images:[{url:item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp",alt:item.title}]}};
+  const title=topics[item.slug]?.title ?? item.title+" au Maroc";
+  const description=topics[item.slug]?.description ?? item.gain;
+  return pageMetadata({title,description,alternates:{canonical:item.href},
+    openGraph:{title,description,url:item.href,images:[{url:item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp",alt:item.title}]}});
 }
 export default async function BenefitPage(props:Props){
   const item=await getOffer(props);
   const {questions,steps,table,faq}=missions[item.slug as keyof typeof missions];
   const contact="/contact?service="+item.slug+"#diagnostic-form";
+  const image=item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp";
+  const topic=topics[item.slug];
   return <main>
-    <PageHero eyebrow="Ce que vous gagnez" title={item.title} description={item.gain}
-      image={item.image==="formation"?"/photos/formation.jpg":"/photos/services/"+item.image+".webp"} imageAlt=""
+    <ServiceSchema name={topic?.intro ?? item.title} path={item.href} image={image} description={item.gain}/>
+    <PageHero eyebrow={topic ? "NOVALIDA · Marrakech et partout au Maroc":"Ce que vous gagnez"} title={topic?.intro ?? item.title} description={item.gain}
+      image={image} imageAlt=""
       breadcrumbs={[{label:item.pole.title,href:"/#"+item.pole.id},{label:item.title,href:item.href}]}
       primaryHref={contact} primaryLabel="Demander un diagnostic offert"
       whatsappMessage={"Bonjour NOVALIDA, je souhaite discuter de mes besoins en "+item.title+"."}/>
@@ -67,6 +101,9 @@ export default async function BenefitPage(props:Props){
           <Link className="button button-gold" href={contact}>Diagnostic offert · 30 min</Link>
           <Link href={item.related}>Approfondir le sujet</Link>
           {item.slug==="formation" && <Link href="/formation">Catalogue des formations</Link>}
+          {["tresorerie","couts-rentabilite"].includes(item.slug)&&<Link href="/prestations/daf-externalise">DAF externalisé</Link>}
+          {item.slug==="business-plans"&&<Link href="/prestations/financements-subventions">Préparer le financement du projet</Link>}
+          {item.slug==="excel-tableaux-de-bord"&&<Link href="/formation/excel">Formation Excel à Marrakech</Link>}
           <Link href="/secteurs">Nos secteurs</Link>
         </div>
       </div>

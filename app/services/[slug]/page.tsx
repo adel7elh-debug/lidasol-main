@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/app/_lib/metadata";
+import { ServiceSchema } from "@/app/_components/ServiceSchema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { families } from "@/app/_data/catalogue";
@@ -15,12 +17,16 @@ async function getFamily({params}: Props) {
 
 export async function generateMetadata(props:Props) {
   const item = await getFamily(props);
-  return {title:item.title+" au Maroc",description:item.text,alternates:{canonical:item.href}};
+  const title=item.title+" au Maroc";
+  return pageMetadata({title,description:item.text,alternates:{canonical:item.href},
+    openGraph:{title,description:item.text,url:item.href,images:[{url:item.image,alt:item.title}]}});
+
 }
 
 export default async function FamilyPage(props:Props) {
   const item = await getFamily(props);
   return <main>
+    <ServiceSchema name={item.title} description={item.text} path={item.href} image={item.image}/>
     <PageHero eyebrow="Nos services" title={item.title} description={item.text}
       image={item.image} imageAlt="" breadcrumbs={[{label:"Services",href:"/#expertises"},{label:item.title,href:item.href}]}
       primaryHref="#formules" primaryLabel="Demander un devis"

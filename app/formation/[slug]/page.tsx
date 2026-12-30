@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TrainingPage } from "@/app/_components/TrainingPage";
@@ -17,12 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const axis = trainingAxisBySlug[slug];
   if (axis) {
     const canonical = `/formation/${slug}`;
-    return { title: axis.seoTitle, description: axis.seoDescription, alternates: { canonical }, openGraph: { title: axis.seoTitle, description: axis.seoDescription, url: absoluteUrl(canonical), images: [{ url: absoluteUrl(axis.image), alt: axis.imageAlt }] } };
+    return pageMetadata({ title: axis.seoTitle, description: axis.seoDescription, alternates: { canonical }, openGraph: { title: axis.seoTitle, description: axis.seoDescription, url: absoluteUrl(canonical), images: [{ url: absoluteUrl(axis.image), alt: axis.imageAlt }] } });
   }
   const training = trainingBySlug[slug];
   if (!training) return {};
   const canonical = `/formation/${slug}`;
-  return { title: training.seoTitle, description: training.seoDescription, alternates: { canonical }, openGraph: { title: training.seoTitle, description: training.seoDescription, url: absoluteUrl(canonical), images: [{ url: absoluteUrl(training.image), alt: training.imageAlt ?? training.title }] } };
+  return pageMetadata({ title: training.seoTitle, description: training.seoDescription, alternates: { canonical }, openGraph: { title: training.seoTitle, description: training.seoDescription, url: absoluteUrl(canonical), images: [{ url: absoluteUrl(training.image), alt: training.imageAlt ?? training.title }] } });
 }
 
 export default async function TrainingDetailPage({ params }: Props) {

@@ -133,7 +133,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
     name: page.seoTitle,
     description: page.seoDescription,
     url: absoluteUrl(`/${page.path}`),
-    provider: { "@type": "ProfessionalService", name: SITE_NAME, url: absoluteUrl() },
+    provider: { "@id": absoluteUrl("/#cabinet"), name: SITE_NAME, url: absoluteUrl() },
     areaServed: { "@type": "Country", name: "Maroc" },
   };
 

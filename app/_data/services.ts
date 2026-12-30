@@ -630,7 +630,7 @@ const isoParent = parentPage({
     { label: "ISO 45001 · Santé et sécurité", description: "Organiser l’évaluation des risques SST, la prévention et la participation des travailleurs.", href: "/accompagnement-iso/iso-45001" },
   ],
   primaryLabel: "Demander un diagnostic ISO", whatsappMessage: whatsappMessages.iso,
-  seoTitle: "Accompagnement ISO 9001 et ISO 45001 au Maroc", seoDescription: "Diagnostic, documentation, formation et audit interne ISO au Maroc.",
+  seoTitle: "Accompagnement ISO 9001 et ISO 45001 au Maroc", seoDescription: "Préparez votre certification ISO 9001 ou ISO 45001 au Maroc avec NOVALIDA. Diagnostic des écarts, procédures adaptées, formation des équipes et audit interne.",
 });
 
 const standards = [

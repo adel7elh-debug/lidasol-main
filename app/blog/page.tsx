@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { ArticleCard } from "@/app/_components/ArticleCard";
 import { Breadcrumbs } from "@/app/_components/Breadcrumbs";
@@ -5,7 +6,7 @@ import { CTASection } from "@/app/_components/CTASection";
 import { blogPosts } from "@/app/_data/blog";
 import { whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog & actualités pour les PME au Maroc",
   description: "Conseils pratiques sur la digitalisation, le pilotage, l’organisation, l’ISO et la formation pour les TPE et PME au Maroc.",
   alternates: { canonical: "/blog" },
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     url: "/blog",
     images: [{ url: "/novalida-social.jpg", width: 1200, height: 630, alt: "NOVALIDA Conseil & Management" }],
   },
-};
+});
 
 export default function BlogPage() {
   const [featuredPost, ...otherPosts] = blogPosts;

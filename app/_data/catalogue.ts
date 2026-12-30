@@ -4,7 +4,7 @@ export const families = [
     image: "/photos/services/kpi.webp",
     text: "Identifiez les missions rentables et anticipez les semaines où les décaissements dépasseront les encaissements.",
     example: "Une mission se vend bien mais sa marge baisse. Nous rapprochons le temps passé, les achats et les montants facturés pour calculer son coût réel et revoir le prochain devis.",
-    related: [{href:"/conseil-accompagnement",label:"Suivi comptable et fiscal"}],
+    related: [{href:"/prestations/daf-externalise",label:"DAF externalisé"},{href:"/conseil-accompagnement",label:"Suivi comptable et fiscal"}],
   },
   {
     slug: "organisation-marches-publics", title: "Organisation et marchés publics", page: 3,

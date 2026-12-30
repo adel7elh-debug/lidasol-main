@@ -15,7 +15,7 @@ export function TrainingPage({ training }: { training: TrainingData }) {
     name: training.title,
     description: training.seoDescription,
     url: absoluteUrl(`/formation/${training.slug}`),
-    provider: { "@type": "Organization", name: SITE_NAME, sameAs: absoluteUrl() },
+    provider: { "@type": "Organization", "@id":absoluteUrl("/#cabinet"), name: SITE_NAME, url: absoluteUrl() },
     educationalLevel: training.level,
     inLanguage: "fr",
   };

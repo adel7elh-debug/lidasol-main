@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   verification: {google:"RemzW-nkRxBzfQPoHTwBjGuguxoYTfBEsqLifaqJ3YM"},
   metadataBase: new URL(SITE_URL),
-  title: { default: "NOVALIDA Conseil & Management", template: "%s | NOVALIDA Conseil & Management" },
+  title: { default: "NOVALIDA Conseil & Management", template: "%s | NOVALIDA" },
   description: "Digitalisation et automatisation, conseil, pilotage et organisation, accompagnement ISO et formations professionnelles au Maroc.",
   icons: { icon: "/nv-icon.png", shortcut: "/nv-icon.png" },
   robots: { index: true, follow: true },
@@ -34,7 +34,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
+  "@id": absoluteUrl("/#cabinet"),
+  alternateName: "NOVALIDA",
+  image: absoluteUrl("/novalida-social.jpg"),
+  founder: {"@type":"Person", name:"Adil ELHADDIOUI",url:absoluteUrl("/a-propos/adel-el-haddioui")},
   name: SITE_NAME,
   url: SITE_URL,
   logo: absoluteUrl("/novalida.webp"),

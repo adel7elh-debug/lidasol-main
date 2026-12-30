@@ -23,6 +23,9 @@ function ServiceGroups({ mobile, close }: { mobile: boolean; close: () => void }
     const items = pole.objectives.map(([, href], index) => (
       <Link key={href} href={href} onClick={close}>{pole.menu[index]}</Link>
     ));
+    if (pole.id==="conseil-performance") {
+      items.push(<Link key="daf" href="/prestations/daf-externalise" onClick={close}>DAF externalisé</Link>);
+    }
     const overview = <Link className="pole-title" href={"/#" + pole.id} onClick={close}>{pole.title}</Link>;
     return mobile ? (
       <details className="pole-mobile" key={pole.id} name="service-poles">

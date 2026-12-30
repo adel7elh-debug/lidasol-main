@@ -1,15 +1,16 @@
+import { pageMetadata } from "@/app/_lib/metadata";
 import type { Metadata } from "next";
 import { PageHero } from "@/app/_components/PageHero";
 import { RegistrationForm } from "@/app/_components/RegistrationForm";
 import { trainings } from "@/app/_data/trainings";
 import { whatsappMessages } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Demande de programme et devis de formation",
   description: "Préparez votre demande de programme et de devis pour une formation NOVALIDA en présentiel, à distance ou en intra-entreprise.",
   alternates: { canonical: "/formation/inscription" },
   openGraph: { title: "Programme et devis de formation NOVALIDA", description: "Préparez votre demande de formation professionnelle avec NOVALIDA.", url: "/formation/inscription", images: [{ url: "/photos/pages/inscription.webp", alt: "Demande de programme de formation NOVALIDA" }] },
-};
+});
 
 type Props = { searchParams: Promise<{ formation?: string }> };
 
