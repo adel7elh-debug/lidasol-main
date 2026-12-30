@@ -7,7 +7,6 @@ import { absoluteUrl, CONTACT_EMAIL, LOCATION, PHONE_LINK, SITE_NAME, SITE_URL }
 import "./globals.css";
 
 export const metadata: Metadata = {
-  verification: {google: ["tyiSwrXdlZlNPFicGMwE4gqXnhFMvmeyxJFNvD7lG8c", "RemzW-nkRxBzfQPoHTwBjGuguxoYTfBEsqLifaqJ3YM"]},
   metadataBase: new URL(SITE_URL),
   title: { default: "NOVALIDA Conseil & Management", template: "%s | NOVALIDA" },
   description: "Digitalisation et automatisation, conseil, pilotage et organisation, accompagnement ISO et formations professionnelles au Maroc.",
@@ -51,6 +50,10 @@ const organizationSchema = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr">
+      <head>
+        <meta name="google-site-verification" content="tyiSwrXdlZlNPFicGMwE4gqXnhFMvmeyxJFNvD7lG8c" />
+        <meta name="google-site-verification" content="RemzW-nkRxBzfQPoHTwBjGuguxoYTfBEsqLifaqJ3YM" />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Aller au contenu</a>
         <SiteHeader />
