@@ -204,6 +204,7 @@ export function SiteHeader() {
           <summary aria-label="Ouvrir le menu"><span /> Menu</summary>
           <nav aria-label="Navigation mobile">
             <Link href="/" onClick={closeMobileMenu}>Accueil</Link>
+            <Link href="/diagnostic-180" prefetch={false} onClick={closeMobileMenu}>Diagnostic 180° offert</Link>
             <MobileNavSection id="mobile-services" label="Services" links={serviceLinks} isOpen={activeMobileSection === "Services"} onToggle={() => toggleMobileSection("Services")} onLinkClick={closeMobileMenu} />
             {SHOW_REALISATIONS ? <Link href="/realisations" onClick={closeMobileMenu}>Cas pratiques</Link> : null}
             <MobileNavSection id="mobile-about" label="À propos" links={aboutLinks} isOpen={activeMobileSection === "À propos"} onToggle={() => toggleMobileSection("À propos")} onLinkClick={closeMobileMenu} />
@@ -223,7 +224,7 @@ export function SiteHeader() {
           <Link className={pathname.startsWith("/blog") ? "is-active" : undefined} href="/blog">Blog</Link>
         </nav>
 
-        <Link className="button button-gold header-cta" href="/contact#diagnostic-form">
+        <Link className="button button-gold header-cta" prefetch={false} href="/diagnostic-180">
           Diagnostic 180° offert
         </Link>
       </div>

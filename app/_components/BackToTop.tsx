@@ -9,7 +9,7 @@ export function BackToTop() {
   const pathname = usePathname();
   // Keep floating actions clear of inputs and interactive examples.
   useEffect(() => {
-    const targets = document.querySelectorAll("form.lead-form, #simulations, #priorites, [data-interactive-board]");
+    const targets = document.querySelectorAll("form.lead-form, #simulations, #diagnostic-180, #priorites, [data-interactive-board]");
     if (!targets.length || !("IntersectionObserver" in window)) return;
     const active = new Set<Element>();
     const observer = new IntersectionObserver(entries => {

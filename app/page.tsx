@@ -39,7 +39,7 @@ const examples = [
   ["facturation","Digitalisation","Comment éviter de saisir trois fois une commande ?", "Une référence unique relie le devis, le bon de commande et la facture."],
   ["indicateurs","Pilotage","Quelles décisions prendre en réunion ?", "Un tableau de bord associe chaque écart à une action, un responsable et une date."],
 ];
-const contactHref = "/contact#diagnostic-form";
+const contactHref = "/diagnostic-180";
 
 export default function Home() {
   return (
@@ -51,10 +51,10 @@ export default function Home() {
             <h1 id="home-title">Maîtrisez vos marges.<br /><span>Gagnez du temps.</span></h1>
             <p className={styles.heroLead}>À Marrakech et partout au Maroc, nous vous aidons à suivre votre trésorerie, à automatiser vos tâches et à former vos équipes.</p>
             <div className={styles.heroActions}>
-              <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander un diagnostic offert</Link>
+              <Link className={`button button-gold ${styles.button}`} prefetch={false} href={contactHref}>Faire le diagnostic 180°</Link>
               <Link className={styles.secondaryLink} href="#expertises">Explorer les services</Link>
             </div>
-            <p className={styles.promise}><ClipboardCheck aria-hidden="true" size={16} /> 30 minutes offertes · Sans engagement</p>
+            <p className={styles.promise}><ClipboardCheck aria-hidden="true" size={16} /> 30 questions · Bilan PDF gratuit · Sans inscription</p>
           </div>
           <FinanceHero />
         </div>
@@ -144,7 +144,7 @@ export default function Home() {
             <p>Un client paie en retard ? Vos devis laissent trop peu de marge ? Décrivez votre situation. Nous vous recontactons pour convenir d’un échange de 30 minutes.</p>
           </div>
           <div className={styles.contactActions}>
-            <Link className={`button button-gold ${styles.button}`} href={contactHref}>Demander mon Diagnostic 180° offert</Link>
+            <Link className={`button button-gold ${styles.button}`} href="/contact#diagnostic-form">Demander un échange de 30 min</Link>
             <WhatsAppButton message={whatsappMessages.general} label="Échanger sur WhatsApp" className={styles.whatsapp} />
             <a className={styles.phoneLink} href={`tel:${PHONE_LINK}`}><PhoneCall aria-hidden="true" size={17} />{PHONE_DISPLAY}</a>
           </div>
