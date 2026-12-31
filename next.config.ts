@@ -35,6 +35,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Match only the legacy URLs reported by Search Console. A raw colon
+      // starts a named parameter, so match the separator literally or encoded.
+      { source: "/formation/excel:suffix((?:\\x3a|%3A)6fp69u)", destination: "/formation/excel", permanent: true },
+      { source: "/formation/management:suffix((?:\\x3a|%3A)6r8fha)", destination: "/formation/management", permanent: true },
+      { source: "/formation/amelioration-continue:suffix((?:\\x3a|%3A)bg60e)", destination: "/formation/amelioration-continue", permanent: true },
+      { source: "/formation/axe-intelligence-artificielle:suffix((?:\\x3a|%3A)xa5rd4)", destination: "/formation/axe-intelligence-artificielle", permanent: true },
+      { source: "/blog/digitaliser-pme-sans-complexifier-quotidien:suffix((?:\\x3a|%3A)e8irfs)", destination: "/blog/digitaliser-pme-sans-complexifier-quotidien", permanent: true },
+      // The ISO 14001 offers were retired. Keep each visitor in the relevant catalogue.
+      { source: "/formation/iso-14001", destination: "/formation/axe-iso-qse", permanent: true },
+      { source: "/accompagnement-iso/iso-14001", destination: "/accompagnement-iso", permanent: true },
       {source:"/tarifs",destination:"/contact?devis=projet",permanent:true},
       {source:"/catalogue-novalida.pdf",destination:"/contact?devis=projet",permanent:true},
       { source: "/conseil-accompagnement/diagnostic-entreprise", destination: "/gestion-organisation/diagnostic-organisationnel-iso", permanent: true },
